@@ -1,0 +1,38 @@
+.desk-bar {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: max(0px, calc((100% - 860px) / 2));
+  width: auto;
+  height: 100px;
+  margin-inline: auto;
+
+  opacity: 1;
+  transition: opacity 800ms ease;
+}
+
+.mobile-bar {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: 100px;
+  margin-left: 0;
+
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+
+@media screen and (max-width: 530px) {
+  .desk-bar {
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 800ms;
+  }
+
+  .mobile-bar {
+    opacity: 1;
+    transition-delay: ms;
+  }
+}
