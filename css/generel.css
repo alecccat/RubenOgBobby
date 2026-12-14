@@ -1,5 +1,5 @@
 #btm-menu h3 {
-  position: absolute;
+  position: fixed;
   bottom: 75px;
   left: max(0px, calc((100% - 860px) / 2));
   margin: 0;
@@ -10,15 +10,15 @@
 .desk-bar {
   display: block;
   position: fixed;
-
   bottom: 0px;
-  left: max(0px, calc((100% - 860px) / 2));
-  width: auto;
+  left: max(0px, calc((100% - 862px) / 2));
+  width: 862px;
   height: 100px;
   margin-inline: auto;
+  pointer-events: auto;
 
   opacity: 1;
-  transition: opacity 800ms ease;
+  transition: opacity 100ms ease;
 }
 
 .mobile-bar {
@@ -27,12 +27,13 @@
 
   bottom: 0px;
   left: 0;
-  width: auto;
+  width: 3499;
   height: 100px;
   margin-left: 0;
+  pointer-events: none;
 
   opacity: 0;
-  transition: opacity 800ms ease;
+  transition: opacity 100ms ease;
 }
 
 @media screen and (max-width: 530px) {
@@ -41,12 +42,45 @@
   }
   .desk-bar {
     opacity: 0;
+    display: none;
     pointer-events: none;
-    transition-delay: 800ms;
+    transition-delay: 100ms;
   }
 
   .mobile-bar {
     opacity: 1;
-    transition-delay: ms;
+    pointer-events: auto;
+    transition-delay: 100ms;
   }
+}
+
+.desk-bar,
+.mobile-bar {
+  overflow: visible;
+}
+
+.desk-bar a,
+.mobile-bar a {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.desk-bar a use,
+.mobile-bar a use {
+  pointer-events: all;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    transform 100ms ease,
+    filter 100ms ease;
+}
+
+.desk-bar a:hover use,
+.mobile-bar a:hover use {
+  transform: scale(1.1);
+}
+
+.desk-bar a:active use,
+.mobile-bar a:active use {
+  filter: brightness(0.8);
 }
