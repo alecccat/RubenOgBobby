@@ -1,7 +1,17 @@
+#btm-menu h3 {
+  position: absolute;
+  bottom: 75px;
+  left: max(0px, calc((100% - 860px) / 2));
+  margin: 0;
+  padding-left: 10px;
+  z-index: 1;
+}
+
 .desk-bar {
   display: block;
-  position: absolute;
-  top: 0;
+  position: fixed;
+
+  bottom: 0px;
   left: max(0px, calc((100% - 860px) / 2));
   width: auto;
   height: 100px;
@@ -13,8 +23,9 @@
 
 .mobile-bar {
   display: block;
-  position: absolute;
-  top: 0;
+  position: fixed;
+
+  bottom: 0px;
   left: 0;
   width: auto;
   height: 100px;
@@ -25,6 +36,9 @@
 }
 
 @media screen and (max-width: 530px) {
+  #btm-menu h3 {
+    left: 0;
+  }
   .desk-bar {
     opacity: 0;
     pointer-events: none;

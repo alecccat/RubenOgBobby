@@ -1,0 +1,33 @@
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 750px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  box-sizing: border-box;
+
+  .om-mig,
+  .om-produkt {
+    grid-column: 1/-1;
+  }
+  .mini-gall {
+    grid-column: 1 / 2;
+  }
+  .om-arbejde {
+    grid-column: 2 / -1;
+  }
+  .fris-book {
+    grid-column: 2 / 3;
+    grid-column: 2 / 3;
+    width: 150%;
+    justify-self: center;
+  }
+  .fris-musik {
+    grid-column: 1 / 3;
+  }
+  .fris-misc {
+    grid-column: 3 / 4;
+  }
+}
