@@ -26,7 +26,6 @@
 html {
   --RBStroke: #f16c23; /* orange kant */
   --winxp: linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%); /* gul vinduesbjælke */
-  --color-box: #d8d8d8; /* grå boks */
   --color-pink: #ee36b4; /* pink knapper */
   --color-text: #1e1e1e;
   --space-05: 0.5rem;
@@ -104,7 +103,7 @@ main.butik > * {
   line-height: 1.5;
 }
 
-/* Billeder i vinduerne får runde hjørner og gul ramme som i Figma */
+/* Billeder i vinduerne får runde hjørner som i Figma */
 .butik .container img {
   border-radius: 10px;
 }
