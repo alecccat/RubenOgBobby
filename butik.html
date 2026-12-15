@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Se Ruben og Bobbys merch og retro legetøj, spil og konsoller fra butikken på Nørrebro. Få det lagt til side i salonen." />
+    <title>Butik – Ruben og Bobby</title>
+    <!-- Fælles styling (Alec): bundmenu og design-system. butik.css er kun til denne side -->
+    <link rel="stylesheet" href="css/generel.css" />
+    <link rel="stylesheet" href="css/frisor.css" />
+    <link rel="stylesheet" href="css/butik.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <!-- Tilbage til forsiden (gul « knap i Figma) -->
+      <nav class="tilbage">
+        <a href="index.html" aria-label="Tilbage til forsiden">«</a>
+      </nav>
+
+      <!-- Bundmenu med frisørerne, samme som på frisørsiderne -->
+      <section id="btm-menu">
+        <h3>Frisører</h3>
+        <div>
+          <svg class="desk-bar" viewBox="0 0 3499 406">
+            <use href="img/btmbarDesk.svg#btmbar"></use>
+
+            <use href="img/btmbarDesk.svg#paintpick"></use>
+
+            <a href="frisor1.html">
+              <use href="img/btmbarDesk.svg#Frisor1"></use>
+            </a>
+
+            <a href="frisor2.html">
+              <use href="img/btmbarDesk.svg#Frisor2"></use>
+            </a>
+
+            <a href="frisor3.html">
+              <use href="img/btmbarDesk.svg#Frisor3"></use>
+            </a>
+
+            <a href="frisor4.html">
+              <use href="img/btmbarDesk.svg#Frisor4"></use>
+            </a>
+
+            <a href="frisor5.html">
+              <use href="img/btmbarDesk.svg#Frisor5"></use>
+            </a>
+
+            <a href="frisor6.html">
+              <use href="img/btmbarDesk.svg#Frisor6"></use>
+            </a>
+
+            <a href="frisor7.html">
+              <use href="img/btmbarDesk.svg#Frisor7"></use>
+            </a>
+          </svg>
+
+          <svg class="mobile-bar" viewBox="0 0 3499 406">
+            <use href="img/btmbarMob.svg#btmbar"></use>
+
+            <a href="frisor1.html">
+              <use href="img/btmbarMob.svg#Frisor1"></use>
+            </a>
+
+            <a href="frisor2.html">
+              <use href="img/btmbarMob.svg#Frisor2"></use>
+            </a>
+
+            <a href="frisor3.html">
+              <use href="img/btmbarMob.svg#Frisor3"></use>
+            </a>
+
+            <a href="frisor4.html">
+              <use href="img/btmbarMob.svg#Frisor4"></use>
+            </a>
+
+            <a href="frisor5.html">
+              <use href="img/btmbarMob.svg#Frisor5"></use>
+            </a>
+
+            <a href="frisor6.html">
+              <use href="img/btmbarMob.svg#Frisor6"></use>
+            </a>
+
+            <a href="frisor7.html">
+              <use href="img/btmbarMob.svg#Frisor7"></use>
+            </a>
+          </svg>
+        </div>
+      </section>
+    </header>
+
+    <main class="butik">
+      <!-- 1. Hvad sælger vi? Billede af hylderne + kort tekst -->
+      <section class="hvad-saelger">
+        <div class="container">
+          <h1>Hvad sælger vi?</h1>
+
+          <div class="hvad-saelger-indhold">
+            <img src="img/butik/20261210_141533.webp" alt="Lange hylder fyldt med actionfigurer fra 80'erne og 90'erne i butikken på Nørrebro" />
+
+            <div class="hvad-saelger-tekst">
+              <p>
+                Se vores sygeste Ruben og Bobby merch, og få det lagt til side til dig i en af salonerne, så du kan gå derfra med ikke bare nyt sejt hår, men også et stilet outfit!
+              </p>
+              <p>Du kan også få et glimt af de skatte, der gemmer sig i butikken, så tag et kig og skynd dig at komme ned og få fingrene i det!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Merch. Hver vare er en article, fordi den står for sig selv -->
+      <section class="merch">
+        <div class="container">
+          <h2>Ruben og Bobby merch</h2>
+
+          <div class="merch-liste">
+            <article class="vare">
+              <img src="img/butik/20261210_144903.webp" alt="Grøn Ruben og Bobby t-shirt med gult logo, hængt op i butikken" />
+              <h3>T-shirt, grøn</h3>
+            </article>
+
+            <!-- TODO: billeder af resten af merchen mangler. Byt de grå bokse ud med <img>, når vi har billederne -->
+            <article class="vare">
+              <div class="vare-pladsholder" role="img" aria-label="Billede kommer: sort Ruben og Bobby t-shirt"></div>
+              <h3>T-shirt, sort</h3>
+            </article>
+
+            <article class="vare">
+              <div class="vare-pladsholder" role="img" aria-label="Billede kommer: grå Ruben og Bobby sweatshirt"></div>
+              <h3>Sweatshirt, grå</h3>
+            </article>
+
+            <article class="vare">
+              <div class="vare-pladsholder" role="img" aria-label="Billede kommer: Ruben og Bobby t-shirt til børn"></div>
+              <h3>Børne t-shirt</h3>
+            </article>
+
+            <article class="vare">
+              <div class="vare-pladsholder" role="img" aria-label="Billede kommer: sort Ruben og Bobby hoodie"></div>
+              <h3>Hoodie</h3>
+            </article>
+
+            <article class="vare">
+              <div class="vare-pladsholder" role="img" aria-label="Billede kommer: Ruben og Bobby bøllehat i denim"></div>
+              <h3>Bøllehat</h3>
+            </article>
+
+            <article class="vare">
+              <div class="vare-pladsholder" role="img" aria-label="Billede kommer: Ruben og Bobby kasket"></div>
+              <h3>Kasket</h3>
+            </article>
+
+            <article class="vare">
+              <div class="vare-pladsholder" role="img" aria-label="Billede kommer: Ruben og Bobby mulepose"></div>
+              <h3>Mulepose</h3>
+            </article>
+          </div>
+
+          <p>Spørg i salonen, så lægger vi det til side til dig.</p>
+        </div>
+      </section>
+
+      <!-- 3. Galleri fra butikken. Knappen viser alle billeder (js/script.js) -->
+      <section class="butik-galleri expandable">
+        <div class="container">
+          <h2>
+            Kig ind i butikken
+            <button class="expand-btn" type="button"><img src="img/expandicon.svg" alt="Expand" /></button>
+          </h2>
+
+          <div class="galleri-grid">
+            <img src="img/butik/20261210_141354.webp" alt="Væg fyldt med gamle Nintendo- og Sega-spil i æsker" />
+            <img src="img/butik/20261210_141409.webp" alt="Flipperspil i blåt lys, klar til at blive spillet" />
+            <img src="img/butik/20261210_141448.webp" alt="Arkademaskine med joystick og farvede knapper" />
+            <img src="img/butik/20261210_141452.webp" alt="Zelda til Nintendo 64 i original æske i en glasmontre" />
+            <img src="img/butik/20261210_141743.webp" alt="Salonen med lyserødt gulv, frisørstole og hylder med legetøj" />
+            <img src="img/butik/20261210_145510.webp" alt="Actionfigurer i originalpakning hængt op på en væg" />
+            <img src="img/butik/20261210_150433.webp" alt="Blå Game Boy Color på en hylde" />
+            <img src="img/butik/20261210_150606.webp" alt="Tomy Pocket Pearls håndholdt spil i original pakning" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Gør et godt kup! Tilbud. aside, fordi det er en ekstra reklame ved siden af resten -->
+      <aside class="kup">
+        <div class="container">
+          <h2>Gør et godt kup!</h2>
+
+          <div class="kup-indhold">
+            <img src="img/butik/IMG_0097.webp" alt="Kasse med vintage My Little Pony heste og et håndskrevet skilt: My Little Pony vintage 80,- styck" />
+
+            <div class="kup-tekst">
+              <p>Lige nu kan du blive mindet om, at My Little Pony engang lignede ... ja, ponier!</p>
+              <p>Kom ned og få fingrene i en af vores vintage, glamourøse heste på Vesterbro.</p>
+              <p class="kup-pris">80 kr. stykket</p>
+              <p>Skynd dig, inden de bliver opstaldet andetsteds!</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Dette er et studieprojekt for MMD</p>
+    </footer>
+  </body>
+</html>
