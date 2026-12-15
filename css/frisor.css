@@ -8,6 +8,16 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "DotGothic16";
+  src:
+    url("/fonts/DotGothic16-Regular.woff2") format("woff2"),
+    url("/fonts/DotGothic16-Regular.ttf") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 h1 {
   border: 1px solid var(--RBStroke, #f16c23);
   background: var(--winxp, linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%));
@@ -17,6 +27,8 @@ h1 {
   font-weight: 700;
   font-size: 20px;
   min-height: 25px;
+  display: flex;
+  justify-content: space-between;
 }
 h2 {
   border: 1px solid var(--RBStroke, #f16c23);
@@ -33,6 +45,24 @@ h3 {
   font-weight: 700;
   font-size: 14px;
   color: #f16c23;
+}
+h4 {
+  font-family: "Monospac821 BT", monospace;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+p {
+  font-family: "DotGothic16";
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+button {
+  border-radius: 13px;
+  border: 1px solid rgba(241, 108, 35, 0.75);
+  background: var(--Buttontopxp, radial-gradient(69.1% 69.08% at 50% 50%, #f7d342 40.38%, #f07c27 100%));
 }
 
 .container {
@@ -72,7 +102,7 @@ h3 {
   border: 1px solid var(--RBStroke, #f16c23);
   background: linear-gradient(180deg, #ffbcea 0%, #ee36b4 18.27%, #e999d0 100%);
   box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.75);
-  padding: 5px 15px;
+
   font-family: "Monospac821 BT", monospace;
   font-weight: 700;
   font-size: 14px;
@@ -82,10 +112,23 @@ h3 {
   display: block;
   width: fit-content;
   margin-inline: auto;
+
+  padding: 5px 15px;
+  line-height: 1.2;
+
+  p {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+  }
 }
 
-.button p {
-  margin: 0;
+body {
+  background-image: url("../img/idylicBG.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 main {
@@ -93,41 +136,148 @@ main {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   width: 100%;
-  max-width: 750px;
+  max-width: 850px;
   margin-inline: auto;
   padding-inline: 1rem;
   box-sizing: border-box;
   align-items: stretch;
+
   section {
     height: 100%;
   }
 
-  .om-mig,
+  .om-mig {
+    grid-column: 1 / -1;
+
+    .om-mig-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      align-items: stretch;
+
+      img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        display: block;
+        border-radius: 10px;
+      }
+
+      .om-mig-text {
+        h4 {
+          display: block;
+          margin-top: 0;
+          margin-bottom: 15px;
+        }
+
+        p {
+          margin-top: 0;
+        }
+      }
+    }
+  }
   .om-produkt {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
+
+    .produkt {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: auto;
+    }
+
+    img {
+      flex: 0 0 250px;
+      width: 250px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 10px;
+      scroll-snap-align: start;
+    }
   }
   .mini-gall {
     grid-column: 1 / 2;
+
+    div {
+      display: grid;
+      grid-template-rows: 1fr;
+      gap: 10px;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    position: relative;
+    z-index: 1;
   }
-  .om-arbejde {
-    grid-column: 2 / -1;
+
+  .mini-gall.expanded {
+    width: calc(300% + 2rem);
+    position: relative;
+    z-index: 2;
   }
-  .fris-book {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    box-sizing: border-box;
-    border-radius: 12px;
-  }
-  .fris-book button {
-    width: 100%;
-    border-radius: 25px;
-  }
-  .fris-musik {
-    grid-column: 1 / 3;
-  }
-  .fris-misc {
-    grid-column: 3 / 4;
-  }
+}
+.om-arbejde {
+  grid-column: 2 / -1;
+}
+.fris-book {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.fris-musik {
+  grid-column: 1 / 3;
+  position: relative;
+  z-index: 1;
+}
+
+.fris-musik.expanded {
+  width: calc(150% + 0.5rem);
+  position: relative;
+  z-index: 2;
+}
+
+.fris-misc {
+  grid-column: 3 / 4;
+  position: relative;
+  z-index: 1;
+}
+.fris-misc.expanded {
+  width: calc(300% + 2rem);
+  margin-left: calc(-200% - 2rem);
+  position: relative;
+  z-index: 5;
+}
+
+.expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 3px;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.expand-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 20px;
+  max-height: 20px;
+  object-fit: contain;
+}
+
+footer {
+  height: 200px;
 }

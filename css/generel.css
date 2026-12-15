@@ -4,7 +4,7 @@
   left: max(0px, calc((100% - 860px) / 2));
   margin: 0;
   padding-left: 10px;
-  z-index: 2;
+  z-index: 7;
 }
 
 .desk-bar {
@@ -20,7 +20,7 @@
   opacity: 1;
   transition: opacity 200ms ease;
   clip-path: inset(0 calc(100% - 850px) 0 0);
-  z-index: 1;
+  z-index: 6;
 }
 
 .mobile-bar {
@@ -36,7 +36,7 @@
 
   opacity: 0;
   transition: opacity 100ms ease;
-  z-index: 1;
+  z-index: 6;
 }
 
 @media screen and (max-width: 530px) {
