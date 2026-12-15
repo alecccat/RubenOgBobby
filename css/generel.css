@@ -1,10 +1,10 @@
 #btm-menu h3 {
   position: fixed;
-  bottom: 75px;
+  bottom: 125px;
   left: max(0px, calc((100% - 860px) / 2));
   margin: 0;
   padding-left: 10px;
-  z-index: 1;
+  z-index: 2;
 }
 
 .desk-bar {
@@ -12,13 +12,15 @@
   position: fixed;
   bottom: 0px;
   left: max(0px, calc((100% - 862px) / 2));
-  width: 862px;
-  height: 100px;
+  width: 1293.5px;
+  height: 150px;
   margin-inline: auto;
   pointer-events: auto;
 
   opacity: 1;
-  transition: opacity 100ms ease;
+  transition: opacity 200ms ease;
+  clip-path: inset(0 calc(100% - 850px) 0 0);
+  z-index: 1;
 }
 
 .mobile-bar {
@@ -27,13 +29,14 @@
 
   bottom: 0px;
   left: 0;
-  width: 3499;
-  height: 100px;
+  width: 5248.5;
+  height: 150px;
   margin-left: 0;
   pointer-events: none;
 
   opacity: 0;
   transition: opacity 100ms ease;
+  z-index: 1;
 }
 
 @media screen and (max-width: 530px) {
@@ -44,7 +47,7 @@
     opacity: 0;
     display: none;
     pointer-events: none;
-    transition-delay: 100ms;
+    transition-delay: 200ms;
   }
 
   .mobile-bar {
