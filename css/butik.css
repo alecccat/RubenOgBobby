@@ -135,8 +135,7 @@ main.butik > * {
   gap: var(--space-05);
 }
 
-.vare img,
-.vare-pladsholder {
+.vare img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -144,15 +143,16 @@ main.butik > * {
   border-radius: 10px;
 }
 
-/* Grå boks indtil vi har billeder af merchen */
-.vare-pladsholder {
-  background: repeating-linear-gradient(45deg, #fff 0 10px, #ececec 10px 20px);
-  border: 1px dashed #a0a0a0;
-}
-
 .vare h3 {
   margin: 0;
   color: var(--color-text);
+}
+
+/* Prisen i orange, som h3 i frisor.css */
+.butik .vare .vare-pris {
+  margin: 0;
+  color: var(--RBStroke);
+  font-weight: 700;
 }
 
 /* ---------- 3. Galleri ---------- */
