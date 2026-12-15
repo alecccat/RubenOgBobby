@@ -15,7 +15,11 @@
     <header>
       <!-- Tilbage til forsiden (gul « knap i Figma) -->
       <nav class="tilbage">
-        <a href="index.html" aria-label="Tilbage til forsiden">«</a>
+        <ul>
+          <li>
+            <a href="index.html">«<span class="visually-hidden"> Tilbage til forsiden</span></a>
+          </li>
+        </ul>
       </nav>
 
       <!-- Bundmenu med frisørerne, samme som på frisørsiderne -->
@@ -171,7 +175,7 @@
         </div>
       </section>
 
-      <!-- 3. Galleri fra butikken. Knappen viser alle billeder (js/script.js) -->
+      <!-- 3. Galleri fra butikken. Billederne med class="ekstra" vises, når man trykker på knappen (js/script.js) -->
       <section class="butik-galleri expandable">
         <div class="container">
           <h2>
@@ -184,10 +188,10 @@
             <img src="img/butik/flipperspil.webp" alt="Flipperspil i blåt lys" />
             <img src="img/butik/arkademaskine.webp" alt="Arkademaskine med joystick og farvede knapper" />
             <img src="img/butik/zelda-n64.webp" alt="Zelda til Nintendo 64 i originalæske i en glasmontre" />
-            <img src="img/butik/salonen.webp" alt="Salonen med lyserødt gulv, frisørstole og hylder med legetøj" />
-            <img src="img/butik/actionfigurer-i-pakning.webp" alt="Actionfigurer i originalpakning hængt op på en væg" />
-            <img src="img/butik/game-boy-color.webp" alt="Blå Game Boy Color på en hylde" />
-            <img src="img/butik/tomy-pocket-pearls.webp" alt="Tomy Pocket Pearls, et håndholdt spil i originalpakning" />
+            <img class="ekstra" src="img/butik/salonen.webp" alt="Salonen med lyserødt gulv, frisørstole og hylder med legetøj" />
+            <img class="ekstra" src="img/butik/actionfigurer-i-pakning.webp" alt="Actionfigurer i originalpakning hængt op på en væg" />
+            <img class="ekstra" src="img/butik/game-boy-color.webp" alt="Blå Game Boy Color på en hylde" />
+            <img class="ekstra" src="img/butik/tomy-pocket-pearls.webp" alt="Tomy Pocket Pearls, et håndholdt spil i originalpakning" />
           </div>
         </div>
       </section>
@@ -203,7 +207,7 @@
             <div class="kup-tekst">
               <p>Lige nu kan du blive mindet om, at My Little Pony engang lignede ... ja, ponier!</p>
               <p>Kom ned og få fingrene i en af vores vintage, glamourøse heste på Vesterbro.</p>
-              <p class="kup-pris">80 kr. stykket</p>
+              <p><span class="kup-pris">80 kr. stykket</span></p>
               <p>Skynd dig, inden de bliver opstaldet andetsteds!</p>
             </div>
           </div>

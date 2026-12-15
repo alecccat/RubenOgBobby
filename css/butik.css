@@ -1,11 +1,14 @@
-/* =========================================================
-   butik.css – kun til butik.html (Ronja)
-   Fælles design (vinduer, knapper, bundmenu) ligger i
-   generel.css og frisor.css (Alec). Mobile first.
-   ========================================================= */
+/* ==========================================================
+Ruben og Bobby - butik.css (kun til butik.html, Ronja)
+Palette: #f16c23 / #f5f56f / #f4b037 / #d8d8d8 / #ee36b4
+Fonte: Monospace 821 Bold til overskrifter og DotGothic16 til brødtekst
+Fælles design (vinduer, knapper, bundmenu) ligger i generel.css og frisor.css (Alec)
+Mobile first: først mobil, så desktop i en media query nederst
+ ========================================================== */
 
-/* Fonte: relative stier til .ttf-filerne i fonts/
-   (samme navne som i frisor.css, så overskrifter og brødtekst virker) */
+/* ---------- Fonte ---------- */
+
+/* Samme navne som i frisor.css, men med relative stier til filerne i fonts/ */
 @font-face {
   font-family: "Monospac821 BT";
   src: url("../fonts/MONOSPACE821BOLDBT.TTF") format("truetype");
@@ -22,12 +25,13 @@
   font-display: swap;
 }
 
-/* Variabler: farverne fra Figma Hi-Fi */
-html {
+/* ---------- Farver og grundopsætning ---------- */
+
+:root {
   --RBStroke: #f16c23; /* orange kant */
   --winxp: linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%); /* gul vinduesbjælke */
-  --color-pink: #ee36b4; /* pink knapper */
-  --color-text: #1e1e1e;
+  --pink: #ee36b4; /* pink knapper */
+  --tekst: #1e1e1e;
   --space-05: 0.5rem;
   --space-1: 1rem;
   --space-2: 2rem;
@@ -45,15 +49,29 @@ img {
 
 body {
   margin: 0;
-  color: var(--color-text);
+  color: var(--tekst);
 }
 
-/* Tilbage-knap øverst (gul « fra Figma) */
+/* Tekst kun til skærmlæsere */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(100%);
+}
+
+/* ---------- Tilbage til forsiden ---------- */
+
+.tilbage ul {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-1);
+}
+
+/* Gul « knap fra Figma */
 .tilbage a {
-  position: fixed;
-  top: var(--space-1);
-  left: var(--space-1);
-  z-index: 8;
   display: grid;
   place-items: center;
   width: 44px;
@@ -64,51 +82,52 @@ body {
   box-shadow: 2px 4px 3px 0 rgba(0, 0, 0, 0.25);
   color: #fff;
   font-family: "Monospac821 BT", monospace;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 700;
   text-decoration: none;
   text-shadow: 1px 1px 0 var(--RBStroke);
 }
 
 .tilbage a:hover {
-  filter: brightness(1.1);
+  box-shadow: none;
 }
 
-/* Layout: på mobil står alle vinduer under hinanden */
-main.butik {
+/* ---------- Layout ---------- */
+
+/* På mobil står alle vinduerne under hinanden */
+.butik {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-2);
-  padding-top: 4.5rem; /* plads til tilbage-knappen */
 }
 
-main.butik {
-  align-items: start; /* vinduerne bliver ikke strakt til samme højde */
-}
-
-main.butik > * {
-  grid-column: 1 / -1;
+/* frisor.css giver sektionerne fuld højde. Her skal de bare være så høje som indholdet */
+.hvad-saelger,
+.merch,
+.butik-galleri,
+.kup {
   height: auto;
 }
 
 /* Overskrift med knap: tekst til venstre, knap til højre */
-.butik .container h2 {
+.butik-galleri h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.butik .container p {
+.butik p {
   margin-top: 0;
   line-height: 1.5;
 }
 
-/* Billeder i vinduerne får runde hjørner som i Figma */
-.butik .container img {
+/* Runde hjørner på billederne som i Figma */
+.butik img {
   border-radius: 10px;
 }
 
 /* ---------- 1. Hvad sælger vi? ---------- */
+
 .hvad-saelger-indhold {
   display: grid;
   gap: var(--space-1);
@@ -122,6 +141,7 @@ main.butik > * {
 }
 
 /* ---------- 2. Merch ---------- */
+
 .merch-liste {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -139,22 +159,22 @@ main.butik > * {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background: #fff;
-  border-radius: 10px;
 }
 
 .vare h3 {
   margin: 0;
-  color: var(--color-text);
+  color: var(--tekst);
 }
 
 /* Prisen i orange, som h3 i frisor.css */
-.butik .vare .vare-pris {
+.vare .vare-pris {
   margin: 0;
   color: var(--RBStroke);
   font-weight: 700;
 }
 
 /* ---------- 3. Galleri ---------- */
+
 .galleri-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -167,16 +187,18 @@ main.butik > * {
   object-fit: cover;
 }
 
-/* Lukket: kun de første 4 billeder. Åben (.expanded fra script.js): alle */
-.butik-galleri .galleri-grid img:nth-child(n + 5) {
+/* Lukket galleri: billederne med class="ekstra" er skjult.
+   Når man trykker på knappen, får sektionen class="expanded" (js/script.js) */
+.galleri-grid .ekstra {
   display: none;
 }
 
-.butik-galleri.expanded .galleri-grid img:nth-child(n + 5) {
+.expanded .galleri-grid .ekstra {
   display: block;
 }
 
 /* ---------- 4. Gør et godt kup! ---------- */
+
 .kup-indhold {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -184,7 +206,7 @@ main.butik > * {
   align-items: center;
 }
 
-/* Klistermærket har gennemsigtig baggrund, så ingen ramme her */
+/* Klistermærket har gennemsigtig baggrund, så ingen runde hjørner her */
 .kup-indhold img {
   width: 100%;
   border-radius: 0;
@@ -192,67 +214,41 @@ main.butik > * {
 }
 
 .kup-pris {
-  width: fit-content;
   padding: 4px 10px;
   border-radius: 5px;
   border: 1px solid var(--RBStroke);
-  background: linear-gradient(180deg, #ffbcea 0%, var(--color-pink) 18.27%, #e999d0 100%);
+  background: linear-gradient(180deg, #ffbcea 0%, var(--pink) 18.27%, #e999d0 100%);
   color: #fff;
   font-weight: 700;
 }
 
-/* Plads til bundmenuen, så den ikke dækker sidste vindue */
+/* ---------- Footer ---------- */
+
+/* Plads i bunden, så bundmenuen ikke dækker det sidste vindue */
 footer {
   height: auto;
   padding: var(--space-2) var(--space-1) 170px;
   text-align: center;
 }
 
-/* =========================================================
-   Desktop
-   ========================================================= */
-@media (width >= 800px) {
-  main.butik {
-    grid-template-columns: 2fr 1fr;
-  }
+/* ---------- Desktop ---------- */
 
+@media (width >= 800px) {
   .hvad-saelger-indhold {
     grid-template-columns: 1fr 1fr;
     align-items: center;
   }
 
   .merch-liste {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  /* Galleri og kup ved siden af hinanden */
-  main.butik > .butik-galleri {
-    grid-column: 1 / 2;
-  }
-
-  main.butik > .kup {
-    grid-column: 2 / 3;
-  }
-
-  .kup-indhold {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
   }
 
   .galleri-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr 1fr 1fr 1fr;
   }
 
-  /* Åbent galleri fylder hele bredden */
-  main.butik > .butik-galleri.expanded {
-    grid-column: 1 / -1;
-  }
-
-  /* Når galleriet er åbent, rykker kup ned og fylder også hele bredden */
-  main.butik > .butik-galleri.expanded + .kup {
-    grid-column: 1 / -1;
-  }
-
-  .butik-galleri.expanded + .kup .kup-indhold {
+  /* Billede til venstre, tekst til højre */
+  .kup-indhold {
     grid-template-columns: 1fr 2fr;
   }
 }
