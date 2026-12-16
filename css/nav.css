@@ -1,17 +1,16 @@
 /* ==========================================================
-Ruben og Bobby - nav.css (fælles global navigation til alle sider)
-Logo + menu: på mobil gemt bag ☰, på desktop en gul sidebar
-med pink knapper, som kan klappes sammen med «
-Bundmenuen med frisørerne ligger i generel.css (Alec)
+Ruben og Bobby - nav.css (tilføjelser til den globale nav)
+Selve sidebaren, logo-boksen, vinduet og bundmenuen ligger i
+Alecs generel.css og frisor.css. Her er kun det, der mangler:
+links (a) i menuen, der ser ud som Alecs knapper, den aktive side
+og pixel-logoet.
  ========================================================== */
 
-/* ---------- Farver og afstande ---------- */
+/* ---------- Farver ---------- */
 
 html {
   --color-nav-kant: #f16c23; /* orange kant */
-  --color-nav-gul: linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%); /* gul XP-bjælke */
   --color-nav-pink: linear-gradient(180deg, #ffbcea 0%, #ee36b4 18.27%, #e999d0 100%); /* pink knap */
-  --space-nav: 0.5rem;
 }
 
 /* Tekst kun til skærmlæsere (fra skabelonen i tema 4) */
@@ -24,188 +23,45 @@ html {
   clip-path: inset(100%);
 }
 
-/* ---------- Global nav (mobil) ---------- */
+/* ---------- Menu-links ---------- */
 
-/* Logo og menuknap står ved siden af hinanden øverst */
-.global-nav {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: start;
-  gap: var(--space-nav);
-  padding: var(--space-nav);
-}
-
-/* R&B-logo, linker til forsiden */
-.logo {
+/* Samme pink firkant som [popover] button i generel.css */
+[popover] a {
   display: block;
-  width: 90px;
-}
-
-.logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Gul knap med ☰ på mobil og « på desktop */
-.menu-knap {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-top: 10px;
-  padding: 0;
-  border: 1px solid var(--color-nav-kant);
-  border-radius: 8px;
-  background: var(--color-nav-gul);
-  box-shadow: 2px 4px 3px 0 rgba(0, 0, 0, 0.25);
-  color: #fff;
-  font-size: 1.5rem;
-  font-weight: 700;
-  text-shadow: 1px 1px 0 var(--color-nav-kant);
-  cursor: pointer;
-}
-
-.menu-knap:hover {
-  box-shadow: none;
-}
-
-.ikon-desktop {
-  display: none;
-}
-
-/* Listen med sider. Skjult på mobil, indtil man trykker på ☰ */
-.global-menu {
-  display: none;
-  grid-column: 1 / -1;
-  gap: var(--space-nav);
-  margin: 0;
-  padding: var(--space-nav);
-  list-style: none;
-  border: 1px solid var(--color-nav-kant);
-  border-radius: 12px;
-  background: var(--color-nav-gul);
-}
-
-/* nav.js giver nav'en class="skift", når man trykker på knappen */
-.skift .global-menu {
-  display: grid;
-}
-
-/* Pink knapper */
-.global-menu a {
-  display: block;
-  padding: 10px 12px;
+  position: relative;
+  z-index: 2;
+  width: 45px;
+  height: 45px;
+  margin: 8px auto;
   border: 1px solid var(--color-nav-kant);
   border-radius: 5px;
   background: var(--color-nav-pink);
   box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.75);
-  color: #fff;
-  font-family: "Monospac821 BT", monospace;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
 }
 
-.global-menu a:hover {
+[popover] a:hover {
   box-shadow: none;
 }
 
+/* Navnet vises, når man holder musen over linket (ligesom Alecs knapper) */
+.menu-item:has(a:hover) p {
+  display: block;
+}
+
 /* Den side man står på */
-.global-menu .aktiv {
+[popover] .aktiv {
   background: #fff;
-  color: #ee36b4;
 }
 
-/* ---------- Global nav (desktop) ---------- */
+/* ---------- Pixel-logo ---------- */
 
-@media (width >= 800px) {
-  /* Plads til sidebaren i venstre side */
-  body {
-    padding-left: 110px;
-  }
-
-  /* Sidebaren står fast i venstre side, ligesom bundmenuen står fast i bunden.
-     Den stopper over bundmenuen (150px), så de ikke dækker hinanden */
-  .global-nav {
-    position: fixed;
-    top: 0;
-    bottom: 150px;
-    left: 0;
-    z-index: 7;
-    grid-template-columns: 1fr;
-    align-content: start; /* logo, knap og menu samlet øverst */
-    justify-items: center;
-    width: 100px;
-    border-right: 1px solid var(--color-nav-kant);
-    background: var(--color-nav-gul);
-  }
-
-  .menu-knap {
-    margin-top: 0;
-  }
-
-  .logo {
-    width: 84px;
-  }
-
-  .ikon-mobil {
-    display: none;
-  }
-
-  .ikon-desktop {
-    display: inline;
-  }
-
-  /* På desktop er listen vist fra start */
-  .global-menu {
-    display: grid;
-    width: 100%;
-    padding: 0;
-    border: none;
-    background: none;
-  }
-
-  .global-menu a {
-    padding: 10px 4px;
-    font-size: 0.75rem;
-    text-align: center;
-  }
-
-  /* Klappet sammen med «: listen skjules, og pilen vender */
-  .skift .global-menu {
-    display: none;
-  }
-
-  .skift .ikon-desktop {
-    display: inline-block;
-    transform: rotate(180deg);
-  }
+.top-bar .logo img {
+  image-rendering: pixelated; /* holder pixelkanterne skarpe */
 }
 
-/* ---------- Desktop-vindue ---------- */
+/* ---------- Plads til bundmenuen ---------- */
 
-/* På brede skærme står sitet som et gammelt vindue midt på skærmen,
-   med pink/orange baggrund udenom, som i Figma Hi-Fi desktop */
-@media (width >= 1000px) {
-  /* html er et grid, der centrerer body (vinduet) */
-  html {
-    display: grid;
-    justify-items: center;
-    min-height: 100%;
-    background: linear-gradient(180deg, #e60f9e 0%, #f4a63a 50%, #e60f9e 100%) fixed;
-  }
-
-  /* Selve vinduet: himmel- og græsbaggrunden fra frisor.css bliver inde i body */
-  body {
-    width: 100%;
-    max-width: 912px;
-    min-height: 100vh;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
-  }
-
-  /* Sidebaren står i vinduets venstre kant i stedet for skærmens */
-  .global-nav {
-    left: calc((100% - 912px) / 2);
-  }
+/* Footeren står over den faste Frisører-bar, så intet bliver skjult */
+footer {
+  padding-bottom: 170px;
 }

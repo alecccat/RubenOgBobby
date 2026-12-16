@@ -1,77 +1,96 @@
-# Global nav – sådan sætter du den ind på din side
+# Global nav og vindue – sådan sætter du det ind på din side
 
-Den globale nav (logo + menu) er ens på alle sider. Stylingen ligger i `css/nav.css` og knappen styres af `js/nav.js`. Du skal kun indsætte to ting i din HTML-fil og ændre én linje.
+Alle sider skal se ens ud: et "vindue i vinduet" (himmel og græs i midten, pink/gul baggrund udenom), sidebaren med pixel-logoet og de pink knapper i venstre side, og Frisører-baren i bunden.
 
-- **Mobil:** logo og en gul ☰-knap øverst. Knappen åbner en liste med pink knapper.
-- **Desktop (800px og bredere):** gul sidebar i venstre side. «-knappen klapper menuen sammen og ud igen.
-- **Brede skærme (1000px og bredere):** sitet står som et 912px bredt "vindue" midt på skærmen med pink/orange baggrund udenom.
-- Bundmenuen med frisørerne (Alecs `#btm-menu` i `generel.css`) er uændret og står stadig nederst.
+Designet er Alecs (`css/generel.css` og `css/frisor.css`). `css/nav.css` gør menuknapperne til rigtige links og giver pixel-logoet skarpe kanter. Der skal ikke bruges noget ekstra JavaScript: menuen åbnes og lukkes med `popovertarget` (popover-menuen fra tema 4).
 
 ## 1. I `<head>`
 
-Indsæt de to linjer under dine andre `<link>`- og `<script>`-linjer:
-
 ```html
+<link rel="stylesheet" href="css/generel.css" />
+<link rel="stylesheet" href="css/frisor.css" />
 <link rel="stylesheet" href="css/nav.css" />
-<script src="js/nav.js" defer></script>
+<!-- din egen sides CSS her, fx css/index.css -->
+<script src="js/script.js" defer></script>
 ```
 
-`nav.css` skal stå **før** din egen sides CSS (fx `index.css`), så din side kan overskrive den, hvis det er nødvendigt.
+## 2. Lige efter `<body>`
 
-## 2. Øverst i `<header>`
-
-Indsæt hele blokken som det første inde i `<header>` (før `#btm-menu`, hvis du har den):
+Indsæt hele blokken. Bagefter, stadig inde i `<header>`, kommer Frisører-baren (`<section id="btm-menu">`); kopiér den fra `frisor1.html` eller `butik.html`, så får du også det grå ikon (`#paintpick`).
 
 ```html
-<!-- Global nav: samme på alle sider (css/nav.css og js/nav.js). Kun class="aktiv" og aria-current skifter -->
-<nav class="global-nav">
-  <a class="logo" href="index.html"><img src="img/logo.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
+    <!-- Vinduet i vinduet: himmel og græs bag indholdet (Alecs .background i frisor.css) -->
+    <div class="background"></div>
+    <header>
+      <!-- Global nav: samme som på Alecs frisørsider, men med rigtige links (a) i stedet for knapper -->
+      <nav>
+        <section class="top-bar">
+          <a class="logo" href="index.html"><img src="img/pixel/logo-pixel.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
 
-  <button class="menu-knap" type="button" aria-expanded="false" aria-controls="global-menu">
-    <span class="ikon-mobil" aria-hidden="true">☰</span>
-    <span class="ikon-desktop" aria-hidden="true">«</span>
-    <span class="visually-hidden">Menu</span>
-  </button>
+          <button popovertarget="side-menu" type="button">
+            <img src="img/navbarmin.svg" alt="Vis og skjul menu" />
+          </button>
+        </section>
 
-  <ul class="global-menu" id="global-menu">
-    <li><a href="index.html">Forside</a></li>
-    <li><a href="frisor.html">Frisører</a></li>
-    <li><a href="butik.html">Butik</a></li>
-    <li><a href="event.html">Events</a></li>
-    <li><a href="galleri.html">Galleri</a></li>
-    <li><a href="kontakt.html">Kontakt</a></li>
-    <li><a href="om-os.html">Om os</a></li>
-  </ul>
-</nav>
+        <div id="side-menu" popover>
+          <div class="menu-item">
+            <a href="index.html"><span class="visually-hidden">Forside</span></a>
+            <p aria-hidden="true">Forside</p>
+          </div>
+          <div class="menu-item">
+            <a href="frisor.html"><span class="visually-hidden">Frisører</span></a>
+            <p aria-hidden="true">Frisører</p>
+          </div>
+          <div class="menu-item">
+            <a href="butik.html"><span class="visually-hidden">Butik</span></a>
+            <p aria-hidden="true">Butik</p>
+          </div>
+          <div class="menu-item">
+            <a href="galleri.html"><span class="visually-hidden">Galleri</span></a>
+            <p aria-hidden="true">Galleri</p>
+          </div>
+          <div class="menu-item">
+            <a href="om-os.html"><span class="visually-hidden">Om os</span></a>
+            <p aria-hidden="true">Om os</p>
+          </div>
+          <div class="menu-item">
+            <a href="event.html"><span class="visually-hidden">Events</span></a>
+            <p aria-hidden="true">Events</p>
+          </div>
+          <div class="menu-item">
+            <a href="kontakt.html"><span class="visually-hidden">Kontakt</span></a>
+            <p aria-hidden="true">Kontakt</p>
+          </div>
+        </div>
+      </nav>
 ```
+
+Husk at lukke `</header>` efter `#btm-menu`.
 
 ## 3. Markér den side, du står på
 
-Find linket til din egen side i listen og tilføj `class="aktiv"` og `aria-current="page"`. Så bliver knappen hvid med pink tekst.
+Find linket til din egen side og tilføj `class="aktiv" aria-current="page"`. Så bliver knappen hvid.
 
-**Sarah (forsiden, `index.html`):**
-
-```html
-<li><a class="aktiv" href="index.html" aria-current="page">Forside</a></li>
-```
-
-**Alec (`frisor.html` og `frisor1.html`, `frisor2.html` osv.):**
+Sarah (`index.html`):
 
 ```html
-<li><a class="aktiv" href="frisor.html" aria-current="page">Frisører</a></li>
+<a href="index.html" class="aktiv" aria-current="page"><span class="visually-hidden">Forside</span></a>
 ```
 
-Kun ét link pr. side må have `aktiv`.
+Alec (`frisor.html`, `frisor1.html` osv.):
+
+```html
+<a href="frisor.html" class="aktiv" aria-current="page"><span class="visually-hidden">Frisører</span></a>
+```
+
+## Til Alec
+
+- Menuen på frisørsiderne bruger `<button>` + `window.location.href = "#forside"` i `script.js`. Det sender ikke videre til andre sider, og `getElementById("om-mig-btn")` findes ikke (knappen hedder `om-os-btn`), så scriptet giver en fejl i konsollen på alle sider. Løsning: brug `<a href="...">` som ovenfor og slet `menuLinks`-delen i `script.js`.
+- Når menuen er åben, ligger den over logoet (popover ligger altid øverst).
 
 ## Tjek
 
 1. Åbn siden med Live Server.
-2. Mobil (smal skærm): tryk på ☰. Menuen skal folde ud, og din side skal være hvid.
-3. Desktop (bred skærm): sidebaren står i venstre side. Tryk på «, så klappes menuen sammen, og pilen vender.
-4. Klik på alle 7 links.
-
-## Hvis noget ser forkert ud
-
-- **Indholdet står under sidebaren på desktop:** `nav.css` giver `body` `padding-left: 110px` fra 800px. Hvis din egen CSS sætter `padding` på `body`, så brug `padding-left: 110px` dér også.
-- **Knappen gør ingenting:** tjek at `js/nav.js` er linket med `defer`, og at nav'en har `class="global-nav"`.
-- Skriv til Ronja, hvis noget skal ændres i `nav.css` – så er det ét sted, og alle sider følger med.
+2. Tryk på pilene ved logoet: menuen skal komme frem og forsvinde igen.
+3. Klik på alle 7 links.
+4. Scroll helt ned: footeren skal kunne ses over Frisører-baren.

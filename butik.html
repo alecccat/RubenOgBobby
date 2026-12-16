@@ -13,64 +13,77 @@
     <link rel="stylesheet" href="css/nav.css" />
     <link rel="stylesheet" href="css/butik.css" />
     <script src="js/script.js" defer></script>
-    <script src="js/nav.js" defer></script>
   </head>
   <body>
+    <!-- Vinduet i vinduet: himmel og græs bag indholdet (Alecs .background i frisor.css) -->
+    <div class="background"></div>
     <header>
-      <!-- Global nav: samme på alle sider (css/nav.css og js/nav.js). Kun class="aktiv" og aria-current skifter -->
-      <nav class="global-nav">
-        <a class="logo" href="index.html"><img src="img/logo.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
+      <!-- Global nav: samme som på Alecs frisørsider, men med rigtige links (a) i stedet for knapper -->
+      <nav>
+        <section class="top-bar">
+          <a class="logo" href="index.html"><img src="img/pixel/logo-pixel.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
 
-        <button class="menu-knap" type="button" aria-expanded="false" aria-controls="global-menu">
-          <span class="ikon-mobil" aria-hidden="true">☰</span>
-          <span class="ikon-desktop" aria-hidden="true">«</span>
-          <span class="visually-hidden">Menu</span>
-        </button>
+          <button popovertarget="side-menu" type="button">
+            <img src="img/navbarmin.svg" alt="Vis og skjul menu" />
+          </button>
+        </section>
 
-        <ul class="global-menu" id="global-menu">
-          <li><a href="index.html">Forside</a></li>
-          <li><a href="frisor.html">Frisører</a></li>
-          <li><a class="aktiv" href="butik.html" aria-current="page">Butik</a></li>
-          <li><a href="event.html">Events</a></li>
-          <li><a href="galleri.html">Galleri</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
-          <li><a href="om-os.html">Om os</a></li>
-        </ul>
+        <div id="side-menu" popover>
+          <div class="menu-item">
+            <a href="index.html"><span class="visually-hidden">Forside</span></a>
+            <p aria-hidden="true">Forside</p>
+          </div>
+          <div class="menu-item">
+            <a href="frisor.html"><span class="visually-hidden">Frisører</span></a>
+            <p aria-hidden="true">Frisører</p>
+          </div>
+          <div class="menu-item">
+            <a href="butik.html" class="aktiv" aria-current="page"><span class="visually-hidden">Butik</span></a>
+            <p aria-hidden="true">Butik</p>
+          </div>
+          <div class="menu-item">
+            <a href="galleri.html"><span class="visually-hidden">Galleri</span></a>
+            <p aria-hidden="true">Galleri</p>
+          </div>
+          <div class="menu-item">
+            <a href="om-os.html"><span class="visually-hidden">Om os</span></a>
+            <p aria-hidden="true">Om os</p>
+          </div>
+          <div class="menu-item">
+            <a href="event.html"><span class="visually-hidden">Events</span></a>
+            <p aria-hidden="true">Events</p>
+          </div>
+          <div class="menu-item">
+            <a href="kontakt.html"><span class="visually-hidden">Kontakt</span></a>
+            <p aria-hidden="true">Kontakt</p>
+          </div>
+        </div>
       </nav>
 
-      <!-- Bundmenu med frisørerne, samme som på frisørsiderne -->
       <section id="btm-menu">
         <h3>Frisører</h3>
         <div>
           <svg class="desk-bar" viewBox="0 0 3499 406">
             <use href="img/btmbarDesk.svg#btmbar"></use>
-
             <use href="img/btmbarDesk.svg#paintpick"></use>
-
             <a href="frisor1.html">
               <use href="img/btmbarDesk.svg#Frisor1"></use>
             </a>
-
             <a href="frisor2.html">
               <use href="img/btmbarDesk.svg#Frisor2"></use>
             </a>
-
             <a href="frisor3.html">
               <use href="img/btmbarDesk.svg#Frisor3"></use>
             </a>
-
             <a href="frisor4.html">
               <use href="img/btmbarDesk.svg#Frisor4"></use>
             </a>
-
             <a href="frisor5.html">
               <use href="img/btmbarDesk.svg#Frisor5"></use>
             </a>
-
             <a href="frisor6.html">
               <use href="img/btmbarDesk.svg#Frisor6"></use>
             </a>
-
             <a href="frisor7.html">
               <use href="img/btmbarDesk.svg#Frisor7"></use>
             </a>
@@ -78,31 +91,25 @@
 
           <svg class="mobile-bar" viewBox="0 0 3499 406">
             <use href="img/btmbarMob.svg#btmbar"></use>
-
+            <use href="img/btmbarMob.svg#paintpick"></use>
             <a href="frisor1.html">
               <use href="img/btmbarMob.svg#Frisor1"></use>
             </a>
-
             <a href="frisor2.html">
               <use href="img/btmbarMob.svg#Frisor2"></use>
             </a>
-
             <a href="frisor3.html">
               <use href="img/btmbarMob.svg#Frisor3"></use>
             </a>
-
             <a href="frisor4.html">
               <use href="img/btmbarMob.svg#Frisor4"></use>
             </a>
-
             <a href="frisor5.html">
               <use href="img/btmbarMob.svg#Frisor5"></use>
             </a>
-
             <a href="frisor6.html">
               <use href="img/btmbarMob.svg#Frisor6"></use>
             </a>
-
             <a href="frisor7.html">
               <use href="img/btmbarMob.svg#Frisor7"></use>
             </a>
