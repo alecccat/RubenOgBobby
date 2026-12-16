@@ -214,3 +214,38 @@ footer {
     grid-template-columns: 1fr 2fr;
   }
 }
+
+/* Inde i desktop-vinduet: to små bokse ved siden af hinanden øverst */
+@media (width >= 1000px) {
+  .butik {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  /* Merch og galleri går over begge kolonner */
+  .merch,
+  .butik-galleri {
+    grid-column: 1 / -1;
+  }
+
+  /* Kuppet står ved siden af "Hvad sælger vi?" */
+  .kup {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hvad-saelger-indhold,
+  .kup-indhold {
+    grid-template-columns: 140px 1fr;
+    gap: 0.75rem;
+  }
+
+  .merch-liste,
+  .galleri-grid {
+    gap: 0.75rem;
+  }
+
+  .galleri-grid img {
+    aspect-ratio: 1 / 1;
+  }
+}
