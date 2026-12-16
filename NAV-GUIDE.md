@@ -1,10 +1,17 @@
-# Global nav og vindue – sådan ser det ud på alle sider
+# Global nav og ramme – sådan ser det ud på alle sider
 
-Lavet midlertidigt på Ronjas branch (ronja-butik), så alle sider ser ens ud til præsentationen. 
+Opdateret 16. dec på main (Ronjas liste, punkt 1–7).
 
-- **Mobil:** himmel og græs i hele skærmen. Logo og pile-knap øverst til venstre; knappen åbner sidebaren med 7 pink pixel-knapper.
-- **Desktop (1000px og bredere):** siden står som et gammelt vindue (bredere end højt, tyk orange kant, runde hjørner) midt i en pink/gul baggrund. Indholdet scroller inde i vinduet.
-- **Frisører-baren** i bunden er kun på frisørsiderne (`frisor.html`, `frisor1.html` osv.). Det grå vindue-ikon først i baren fører tilbage til `frisor.html`.
+- **Rammen** går fra top til bund. På mobil fylder den hele skærmen. På desktop (1000px og bredere) er den 960px bred med orange kant i siderne og pink/gul baggrund udenom. Siden scroller som en almindelig side.
+- **Vinduestoppen** står fast øverst og ligner toppen på et gammelt vindue (gul/orange). Der er ikke noget luk-kryds.
+  - Til venstre: menuknappen. Menuen hænger ned lige under toppen som et tøjmærke, med 6 pink pixel-knapper.
+  - Til højre: tilbage og frem (`history.back()` og `history.forward()`, se `js/nav.js`).
+- **Frisør-baren** står fast i bunden på **alle** sider og er lige så bred som boksene.
+  - Til venstre: farvefeltet (current paint og past paint).
+  - I midten: de 7 frisører.
+  - Til højre: logoet, som fører til forsiden.
+  - Overskriften "Frisører" i fanen fører til `frisor.html`.
+- **Farvefeltet** virker som forgrunds- og baggrundsfarven i et tegneprogram. Den øverste firkant er siden, du er på. Den nederste er siden, du kom fra (gemt i `sessionStorage`, og den er et link tilbage). Frisørsider har frisørens farve, andre sider har deres pixel-ikon på pink. Første gang er den nederste grå.
 
 ## 1. I `<head>`
 
@@ -12,124 +19,91 @@ Lavet midlertidigt på Ronjas branch (ronja-butik), så alle sider ser ens ud ti
 <link rel="stylesheet" href="css/generel.css" />
 <link rel="stylesheet" href="css/frisor.css" />
 <link rel="stylesheet" href="css/nav.css" />
-<!-- din egen sides CSS her, fx css/index.css -->
+<!-- din egen sides CSS her, fx css/butik.css -->
 <script src="js/script.js" defer></script>
+<script src="js/nav.js" defer></script>
 ```
+
+`nav.css` har også `@font-face` til Monospace 821 Bold og DotGothic16 med relative stier, så fonten er ens på alle sider.
 
 ## 2. Lige efter `<body>`
 
+Kopiér `<div class="background"></div>` og hele `<header>` fra fx `butik.html`. Den indeholder:
+
 ```html
-    <!-- Vinduet i vinduet: himmel og græs bag indholdet på mobil (på desktop er body selve vinduet, se nav.css) -->
-    <div class="background"></div>
-    <header>
-      <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
-      <nav>
-        <section class="top-bar">
-          <a class="logo" href="index.html"><img src="img/pixel/logo-sky.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
-
-          <button popovertarget="side-menu" type="button">
-            <img src="img/navbarmin.svg" alt="Vis og skjul menu" />
-          </button>
-        </section>
-
-        <div id="side-menu" popover>
-          <div class="menu-item">
-            <a href="index.html">
-              <img class="ikon-hvid" src="img/pixel/forside-hvid.webp" alt="" />
-              <img class="ikon-pink" src="img/pixel/forside-pink.webp" alt="" />
-              <span class="visually-hidden">Forside</span>
-            </a>
-            <p aria-hidden="true">Forside</p>
-          </div>
-          <div class="menu-item">
-            <a href="frisor.html">
-              <img class="ikon-hvid" src="img/pixel/frisorer-hvid.webp" alt="" />
-              <img class="ikon-pink" src="img/pixel/frisorer-pink.webp" alt="" />
-              <span class="visually-hidden">Frisører</span>
-            </a>
-            <p aria-hidden="true">Frisører</p>
-          </div>
-          <div class="menu-item">
-            <a href="butik.html">
-              <img class="ikon-hvid" src="img/pixel/butik-hvid.webp" alt="" />
-              <img class="ikon-pink" src="img/pixel/butik-pink.webp" alt="" />
-              <span class="visually-hidden">Butik</span>
-            </a>
-            <p aria-hidden="true">Butik</p>
-          </div>
-          <div class="menu-item">
-            <a href="galleri.html">
-              <img class="ikon-hvid" src="img/pixel/galleri-hvid.webp" alt="" />
-              <img class="ikon-pink" src="img/pixel/galleri-pink.webp" alt="" />
-              <span class="visually-hidden">Galleri</span>
-            </a>
-            <p aria-hidden="true">Galleri</p>
-          </div>
-          <div class="menu-item">
-            <a href="om-os.html">
-              <img class="ikon-hvid" src="img/pixel/om-os-hvid.webp" alt="" />
-              <img class="ikon-pink" src="img/pixel/om-os-pink.webp" alt="" />
-              <span class="visually-hidden">Om os</span>
-            </a>
-            <p aria-hidden="true">Om os</p>
-          </div>
-          <div class="menu-item">
-            <a href="event.html">
-              <img class="ikon-hvid" src="img/pixel/events-hvid.webp" alt="" />
-              <img class="ikon-pink" src="img/pixel/events-pink.webp" alt="" />
-              <span class="visually-hidden">Events</span>
-            </a>
-            <p aria-hidden="true">Events</p>
-          </div>
-          <div class="menu-item">
-            <a href="kontakt.html">
-              <img class="ikon-hvid" src="img/pixel/kontakt-hvid.webp" alt="" />
-              <img class="ikon-pink" src="img/pixel/kontakt-pink.webp" alt="" />
-              <span class="visually-hidden">Kontakt</span>
-            </a>
-            <p aria-hidden="true">Kontakt</p>
-          </div>
-        </div>
-      </nav>
+<header>
+  <nav>
+    <div class="titel-bar">
+      <button class="menu-knap" popovertarget="side-menu" type="button">…</button>
+      <div class="historik">
+        <button class="historik-knap" type="button" data-historik="tilbage">…</button>
+        <button class="historik-knap" type="button" data-historik="frem">…</button>
+      </div>
+    </div>
+    <ul id="side-menu" popover>
+      <li class="menu-item"><a href="index.html">…</a><p aria-hidden="true">Forside</p></li>
+      …
+    </ul>
+  </nav>
+  <section id="btm-menu" aria-labelledby="frisor-titel">
+    <h3 id="frisor-titel"><a href="frisor.html">Frisører</a></h3>
+    <svg class="desk-bar">…</svg>
+    <svg class="mobile-bar">…</svg>
+    <div class="farvefelt">…</div>
+    <a class="logo" href="index.html">…</a>
+  </section>
+</header>
 ```
-
-På frisørsider kommer `<section id="btm-menu">` herefter (kopiér den fra `frisor.html`). Luk så `</header>`.
 
 ## 3. Markér den side, du står på
 
-Tilføj `class="aktiv" aria-current="page"` på linket til din egen side, fx på forsiden:
+Tilføj `class="aktiv" aria-current="page"` på linket til din egen side i menuen, fx på forsiden:
 
 ```html
 <a href="index.html" class="aktiv" aria-current="page">
 ```
 
-Den aktive knap er hvid med pinkt ikon, ligesom når man holder musen over.
+Frisørsiderne har ikke en knap i menuen længere. I stedet får frisørens knap i baren `aria-current="page"`.
+
+## 4. Ny side? Tilføj den i farvefeltet
+
+Øverst i farvefelt-delen af `js/nav.js` er der en liste (`sider`) med alle filnavne. En ny side skal stå der med enten et pixel-ikon eller en farve:
+
+```js
+"om-os.html": { navn: "Om os", ikon: "om-os" },
+"frisor4.html": { navn: "Frisør 4", farve: "#4bff50" },
+```
 
 ## Pixel-ikoner (`img/pixel/`)
 
 - Menu: `forside`, `frisorer`, `butik`, `galleri`, `om-os`, `events`, `kontakt`. Hver findes i en `-hvid` og en `-pink` udgave (16x16 pixels, gemt 8x større).
-- `logo-sky.webp`: det originale pixel-logo uden sloganet, til sidebaren.
-- `facebook.webp`, `instagram.webp`, `tiktok.webp`: klar til en "Følg os"-footer.
+- `logo-sky.webp`: det originale pixel-logo uden sloganet. Står nu til højre i Frisør-baren.
+- `facebook.webp`, `instagram.webp`, `tiktok.webp`: bruges på gallerisiden.
 
-## Ændringer i Alecs filer (så Alec kan tage dem over)
+## Til Alec
 
-- `js/script.js`: `menuLinks`-delen er slettet. Den gav en fejl ("om-mig-btn" findes ikke), og knapperne sendte kun til `#forside` osv. på samme side. Derfor virkede menuen ikke efter man havde klikket på en frisør. Nu er menuen rigtige `<a href>`-links.
-- `frisor.html`, `frisor1-3.html`: ny fælles header (vindue, nav med links og ikoner, Frisører-bar med link på det grå ikon), `nav.css` i `<head>` og rigtige `<title>`.
-- `generel.css`: `[popover]`, `[popover] button` og `[popovertarget]` er ændret til `#side-menu`, `#side-menu button` og `.top-bar [popovertarget]`. Før fik alle popovers sidebar-stilen, også Sarahs booking-vindue og billederne i galleriet. `frisor.css` er ikke ændret.
-- `frisor.css` beder om `fonts/MONOSPACE821BOLDBT.woff2` og `.woff`, som ikke findes (404 i konsollen). TTF-filen bruges i stedet, så det virker, men linjerne kan slettes.
+- **Pilene:** vinduestoppen og galleriets billedvindue bruger `img/arrow-left.svg` og `img/arrow-right.svg`. Indtil de ligger der, viser `nav.js` en pil skrevet med tekst (◀ ▶), og konsollen viser to 404-fejl for de filer. De forsvinder, når du har gemt filerne. Pilene skal være hvide eller lyse, fordi knapperne er orange.
+- **`frisor.css`:** `@font-face` bruger nu relative stier (`../fonts/MONOSPACE821BOLDBT.TTF` og `../fonts/DotGothic16-Regular.ttf`). `/RubenOgBobby/fonts/…` virkede kun på GitHub Pages, og `.woff2`/`.woff` findes ikke. De relative stier virker begge steder.
+- **Frisør-baren** er flyttet ind i en fast boks i bunden (`#btm-menu`, se `nav.css`). Svg'erne har `preserveAspectRatio="xMinYMax slice"`, så baren bliver skåret af til højre i stedet for at blive klippet med `clip-path`. Det grå ikon (`#paintpick`) bruges ikke længere. Farvefeltet er bygget i HTML/CSS ovenpå, samme sted.
+- **Frisør-knapperne** har fået en `<title>` (Frisør 1–7), så skærmlæsere kan læse dem. `frisor4.html`–`frisor7.html` findes ikke endnu.
+- **Farverne** til farvefeltet er de samme som Sarahs farvebar: rød `#ff5055`, orange `#ffa650`, gul `#ffeb58`, grøn `#4bff50`, cyan `#49eafa`, blå `#5952f8`, lilla `#ad4cf2`. Ret dem i `js/nav.js`, hvis de ikke passer til knapperne.
+- **`frisor.html`** (Sam) har ingen knap i baren. Den får Frisører-ikonet i farvefeltet og nås via "Frisører" i fanen.
+- `.top-bar`-reglerne i `generel.css` bruges ikke længere (vinduestoppen hedder `.titel-bar`). De kan slettes.
+
+## Til Sarah (forsiden)
+
+- Forsiden har den samme vinduestop og Frisør-bar som de andre sider. Din egen menu og farvebar er stadig kommenteret ud.
+- Nederst i `css/index.css` er der en lille del fra Ronja: samme pink/gule baggrund som de andre sider, og på desktop står forsiden i den samme 960px brede ramme.
+
+## Galleri (billedvinduet)
+
+- Et klik på et billede åbner det i et lille vindue med titellinje ("Billede 3 af 26") og et luk-kryds i hjørnet.
+- Under billedet er der knapper til forrige og næste billede. Piletasterne virker også (`js/galleri.js`).
 
 ## Tjek
 
 1. Åbn siden med Live Server.
-2. Tryk på pilene ved logoet: menuen kommer frem under logoet.
-3. Hold musen over en knap: den bliver hvid, ikonet pinkt, og navnet vises. Klik: knappen trykkes ned.
-4. Klik på alle 7 links og på frisørerne i bunden.
-
-## Til Sarah (forsiden, merget 16. dec)
-
-- Din forside er merget ind med alt indhold, billeder, booking-popover og `js/index.js`.
-- I `index.html` er din egen menu (`.toolbar`, `#collapse`) og farvebaren (`.palette`) **kommenteret ud**, ikke slettet. Forsiden bruger i stedet den fælles sidebar øverst i `<body>`, med Forside markeret. Farvebaren med frisørerne skal kun være på frisørsiderne.
-- I `<head>` er der tilføjet favicon, `meta robots` og `css/nav.css` (før `index.css`).
-- `js/index.js`: menuknappen bruges kun, hvis den findes (`if (collapse)`), så scriptet ikke stopper, og booking-vinduet stadig åbner.
-- `css/index.css`: nederst sat `--palette-height: 0px`, fordi farvebaren er væk.
-- På desktop står forsiden i det samme vindue som de andre sider.
+2. Tryk på menuknappen: menuen hænger ned under vinduestoppen.
+3. Gå til et par sider og se, at farvefeltet skifter (øverst: denne side, nederst: forrige side).
+4. Prøv tilbage og frem i vinduestoppen.
+5. Klik på frisørerne og på logoet i baren.
