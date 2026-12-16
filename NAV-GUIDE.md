@@ -115,7 +115,7 @@ Den aktive knap er hvid med pinkt ikon, ligesom når man holder musen over.
 
 - `js/script.js`: `menuLinks`-delen er slettet. Den gav en fejl ("om-mig-btn" findes ikke), og knapperne sendte kun til `#forside` osv. på samme side. Derfor virkede menuen ikke efter man havde klikket på en frisør. Nu er menuen rigtige `<a href>`-links.
 - `frisor.html`, `frisor1-3.html`: ny fælles header (vindue, nav med links og ikoner, Frisører-bar med link på det grå ikon), `nav.css` i `<head>` og rigtige `<title>`.
-- `generel.css` og `frisor.css` er ikke ændret. Alt det nye står i `nav.css`.
+- `generel.css`: `[popover]`, `[popover] button` og `[popovertarget]` er ændret til `#side-menu`, `#side-menu button` og `.top-bar [popovertarget]`. Før fik alle popovers sidebar-stilen, også Sarahs booking-vindue og billederne i galleriet. `frisor.css` er ikke ændret.
 - `frisor.css` beder om `fonts/MONOSPACE821BOLDBT.woff2` og `.woff`, som ikke findes (404 i konsollen). TTF-filen bruges i stedet, så det virker, men linjerne kan slettes.
 
 ## Tjek
@@ -124,3 +124,12 @@ Den aktive knap er hvid med pinkt ikon, ligesom når man holder musen over.
 2. Tryk på pilene ved logoet: menuen kommer frem under logoet.
 3. Hold musen over en knap: den bliver hvid, ikonet pinkt, og navnet vises. Klik: knappen trykkes ned.
 4. Klik på alle 7 links og på frisørerne i bunden.
+
+## Til Sarah (forsiden, merget 16. dec)
+
+- Din forside er merget ind med alt indhold, billeder, booking-popover og `js/index.js`.
+- I `index.html` er din egen menu (`.toolbar`, `#collapse`) og farvebaren (`.palette`) **kommenteret ud**, ikke slettet. Forsiden bruger i stedet den fælles sidebar øverst i `<body>`, med Forside markeret. Farvebaren med frisørerne skal kun være på frisørsiderne.
+- I `<head>` er der tilføjet favicon, `meta robots` og `css/nav.css` (før `index.css`).
+- `js/index.js`: menuknappen bruges kun, hvis den findes (`if (collapse)`), så scriptet ikke stopper, og booking-vinduet stadig åbner.
+- `css/index.css`: nederst sat `--palette-height: 0px`, fordi farvebaren er væk.
+- På desktop står forsiden i det samme vindue som de andre sider.

@@ -4,12 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ruben og Bobby – Responsiv forside</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/generel.css">
+  <!-- Fælles nav og vindue (Ronja). Skal stå før index.css -->
+  <link rel="stylesheet" href="css/nav.css">
   <link rel="stylesheet" href="css/index.css">
   
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 </head>
 <body>
+    <header>
+      <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
+      <nav>
+        <section class="top-bar">
+          <a class="logo" href="index.html"><img src="img/pixel/logo-sky.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
+
+          <button popovertarget="side-menu" type="button">
+            <img src="img/navbarmin.svg" alt="Vis og skjul menu" />
+          </button>
+        </section>
+
+        <div id="side-menu" popover>
+          <div class="menu-item">
+            <a href="index.html" class="aktiv" aria-current="page">
+              <img class="ikon-hvid" src="img/pixel/forside-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/forside-pink.webp" alt="" />
+              <span class="visually-hidden">Forside</span>
+            </a>
+            <p aria-hidden="true">Forside</p>
+          </div>
+          <div class="menu-item">
+            <a href="frisor.html">
+              <img class="ikon-hvid" src="img/pixel/frisorer-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/frisorer-pink.webp" alt="" />
+              <span class="visually-hidden">Frisører</span>
+            </a>
+            <p aria-hidden="true">Frisører</p>
+          </div>
+          <div class="menu-item">
+            <a href="butik.html">
+              <img class="ikon-hvid" src="img/pixel/butik-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/butik-pink.webp" alt="" />
+              <span class="visually-hidden">Butik</span>
+            </a>
+            <p aria-hidden="true">Butik</p>
+          </div>
+          <div class="menu-item">
+            <a href="galleri.html">
+              <img class="ikon-hvid" src="img/pixel/galleri-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/galleri-pink.webp" alt="" />
+              <span class="visually-hidden">Galleri</span>
+            </a>
+            <p aria-hidden="true">Galleri</p>
+          </div>
+          <div class="menu-item">
+            <a href="om-os.html">
+              <img class="ikon-hvid" src="img/pixel/om-os-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/om-os-pink.webp" alt="" />
+              <span class="visually-hidden">Om os</span>
+            </a>
+            <p aria-hidden="true">Om os</p>
+          </div>
+          <div class="menu-item">
+            <a href="event.html">
+              <img class="ikon-hvid" src="img/pixel/events-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/events-pink.webp" alt="" />
+              <span class="visually-hidden">Events</span>
+            </a>
+            <p aria-hidden="true">Events</p>
+          </div>
+          <div class="menu-item">
+            <a href="kontakt.html">
+              <img class="ikon-hvid" src="img/pixel/kontakt-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/kontakt-pink.webp" alt="" />
+              <span class="visually-hidden">Kontakt</span>
+            </a>
+            <p aria-hidden="true">Kontakt</p>
+          </div>
+        </div>
+      </nav>
+    </header>
   <div class="mobile-site" id="site">
     <main class="content" id="forside" aria-label="Ruben og Bobby">
       <section class="story intro" id="frisoer" aria-labelledby="intro-title">
@@ -46,7 +122,10 @@
       <footer class="source-note">Prototype · Baggrund: Shutterstock 2526893817</footer>
     </main>
 
-    <!-- Fast menu: links til gruppens undersider. -->
+    <!-- Midlertidigt udkommenteret af Ronja (16. dec): Sarahs egen menu og farvebar.
+         Siden bruger nu den fælles sidebar øverst i <body> (se NAV-GUIDE.md).
+         Farvebaren med frisørerne hører kun til frisørsiderne.
+    <!~~ Fast menu: links til gruppens undersider. ~~>
     <aside class="toolbar" id="toolbar" aria-label="Navigation">
       <a class="brand" href="#forside" aria-label="Til forsiden"><img src="images/sarah-forside-v2/logo.webp" alt="Ruben og Bobby"></a>
       <nav class="nav-buttons" id="nav-buttons" aria-label="Navigation">
@@ -60,7 +139,7 @@
       <div class="long-panel" aria-hidden="true"></div>
     </aside>
     <button class="collapse" id="collapse" type="button" aria-controls="toolbar" aria-expanded="true" aria-label="Fold menuen sammen"><span aria-hidden="true">❮❮</span></button>
-    <!-- Paletten forbliver fast over skærmens bund; farvevalg er en midlertidig demo. -->
+    <!~~ Paletten forbliver fast over skærmens bund; farvevalg er en midlertidig demo. ~~>
     <div class="palette" aria-label="Farvepalet">
       <div class="palette-tab">HEADER 3</div>
       <div class="palette-row">
@@ -76,6 +155,7 @@
         </div>
       </div>
     </div>
+    -->
   </div>
 <script src="js/index.js" defer></script></body>
 </html>

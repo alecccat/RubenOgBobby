@@ -27,8 +27,8 @@ html {
 
 /* ---------- Menu-links med pixel-ikoner ---------- */
 
-/* Samme pink firkant som Alecs [popover] button */
-[popover] a {
+/* Samme pink firkant som Alecs knapper i #side-menu */
+#side-menu a {
   display: grid;
   place-items: center;
   position: relative;
@@ -46,7 +46,7 @@ html {
 }
 
 /* Pixel-ikonet: hvidt på pink, pink på hvidt */
-[popover] a img {
+#side-menu a img {
   width: 32px;
   height: 32px;
   image-rendering: pixelated;
@@ -56,26 +56,26 @@ html {
   display: none;
 }
 
-[popover] a:hover,
-[popover] a:focus-visible,
-[popover] .aktiv {
+#side-menu a:hover,
+#side-menu a:focus-visible,
+#side-menu .aktiv {
   background: #fff;
 }
 
-[popover] a:hover .ikon-hvid,
-[popover] a:focus-visible .ikon-hvid,
-[popover] .aktiv .ikon-hvid {
+#side-menu a:hover .ikon-hvid,
+#side-menu a:focus-visible .ikon-hvid,
+#side-menu .aktiv .ikon-hvid {
   display: none;
 }
 
-[popover] a:hover .ikon-pink,
-[popover] a:focus-visible .ikon-pink,
-[popover] .aktiv .ikon-pink {
+#side-menu a:hover .ikon-pink,
+#side-menu a:focus-visible .ikon-pink,
+#side-menu .aktiv .ikon-pink {
   display: block;
 }
 
 /* Klik: knappen trykkes ned som en gammel Windows-knap */
-[popover] a:active {
+#side-menu a:active {
   transform: translateY(2px);
   box-shadow: 0 0 1px 0 rgba(0, 0, 0, 0.75);
 }
@@ -89,7 +89,7 @@ html {
 /* ---------- Menuen starter under logoet ---------- */
 
 /* En åben popover ligger altid øverst, så den må ikke dække logoet */
-[popover] {
+#side-menu {
   top: 70px;
   padding-top: 0;
 }
@@ -104,7 +104,7 @@ html {
 
 /* Menuen går helt ned og lægger sig hen over Frisører-baren,
    så alle 7 knapper altid kan være der */
-[popover] {
+#side-menu {
   bottom: 0;
 }
 
@@ -151,7 +151,7 @@ html {
 
   /* Alt, der står fast, flyttes ind i vinduet */
   .top-bar,
-  [popover] {
+  #side-menu {
     left: var(--vindue-x);
   }
 
@@ -159,11 +159,11 @@ html {
     top: var(--vindue-y);
   }
 
-  [popover] {
+  #side-menu {
     top: calc(var(--vindue-y) + 70px);
   }
 
-  [popover] {
+  #side-menu {
     bottom: var(--vindue-y);
     border-radius: 0 5px 5px 10px;
   }
@@ -191,7 +191,8 @@ html {
   }
 
   /* Mindre vinduer (bokse) inde i vinduet, som små programvinduer i Figma Hi-Fi */
-  main {
+  /* Sarahs forside (main.content) har sit eget layout */
+  main:not(.content) {
     max-width: var(--indhold-b); /* 680px, ca. 80 % af Alecs 850px */
     gap: 0.6rem;
   }
@@ -210,11 +211,11 @@ html {
     font-size: 11px;
   }
 
-  h3 {
+  .container h3 {
     font-size: 10px;
   }
 
-  p {
+  .container p {
     font-size: 10px;
     letter-spacing: 1px;
   }

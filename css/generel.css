@@ -101,14 +101,15 @@
   }
 }
 
-[popovertarget] {
+/* Kun sidebar-menuen (ændret af Ronja, så andre popovers ikke får sidebar-stilen) */
+.top-bar [popovertarget] {
   top: 0;
   border-radius: 0 5px 5px 0;
   border: 1px solid var(--RBStroke, #f16c23);
   background: linear-gradient(180deg, rgba(245, 245, 111, 0.75) 0%, rgba(244, 176, 55, 0.75) 14.9%, rgba(240, 240, 95, 0.75) 100%), #f16c23;
 }
 
-[popover] {
+#side-menu {
   position: fixed;
   top: 0px;
   bottom: 150px;
@@ -128,7 +129,7 @@
   isolation: isolate;
 }
 
-[popover] button {
+#side-menu button {
   top: 0;
   display: block;
   position: relative;

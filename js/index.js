@@ -1,7 +1,8 @@
 // 1. Fold den faste menu ind eller ud.
 const site = document.getElementById('site');
 const collapse = document.getElementById('collapse');
-collapse.addEventListener('click', () => {
+// Ronja: knappen er udkommenteret, fordi forsiden bruger den fælles sidebar
+if (collapse) collapse.addEventListener('click', () => {
   const closed = site.classList.toggle('menu-closed');
   collapse.setAttribute('aria-expanded', String(!closed));
   collapse.setAttribute('aria-label', closed ? 'Åbn menuen' : 'Fold menuen sammen');

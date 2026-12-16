@@ -249,3 +249,10 @@ button:focus-visible, a:focus-visible { outline: 3px solid #222; outline-offset:
 .nav-buttons a:nth-child(4) { --nav-label: url("../images/sarah-forside-v2/menu-om-os.png"); }
 .nav-buttons a:nth-child(5) { --nav-label: url("../images/sarah-forside-v2/menu-galleri.png"); }
 .nav-buttons a:nth-child(6) { --nav-label: url("../images/sarah-forside-v2/menu-kontakt.png"); }
+
+
+/* Midlertidigt (Ronja, 16. dec): farvebaren er udkommenteret i index.html,
+   så der skal ikke være plads til den i bunden. */
+:root {
+  --palette-height: 0px;
+}
