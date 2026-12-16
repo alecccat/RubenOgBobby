@@ -271,3 +271,18 @@ body {
   margin-inline: auto;
   border-inline: var(--ramme-kant) solid var(--color-nav-kant);
 }
+
+/* Ronja: baggrunden står stille, når man scroller, ligesom på de andre sider.
+   Sarahs landskab ligger i et fast lag bag indholdet i stedet for på .content */
+.content {
+  background: none;
+}
+.mobile-site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: var(--ramme-b);
+  margin-inline: auto;
+  background: #81a838 url("../images/sarah-forside-v2/landskab.webp") center top / cover no-repeat;
+}
