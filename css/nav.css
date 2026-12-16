@@ -112,8 +112,8 @@ body:not(:has(#btm-menu)) [popover] {
 @media (width >= 1000px) {
   /* Vinduets størrelse: bredere end højt */
   html {
-    --vindue-b: min(100vw - 4rem, 1100px);
-    --vindue-h: min(100vh - 4rem, 720px);
+    --vindue-b: min(100vw - 4rem, 912px); /* som Figma Hi-Fi desktop */
+    --vindue-h: min(100vh - 4rem, 630px);
     --vindue-kant: 6px;
     --vindue-x: calc((100vw - var(--vindue-b)) / 2 + var(--vindue-kant));
     --vindue-y: calc((100vh - var(--vindue-h)) / 2 + var(--vindue-kant));
