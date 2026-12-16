@@ -180,29 +180,30 @@ body:not(:has(#btm-menu)) [popover] {
 
   /* Mindre vinduer (bokse) inde i vinduet, som små programvinduer i Figma Hi-Fi */
   main {
-    gap: 0.75rem;
+    max-width: 680px; /* ca. 80 % af Alecs 850px */
+    gap: 0.6rem;
   }
 
   .container {
-    padding: 0 10px 10px;
-    border-radius: 12px;
+    padding: 0 8px 8px;
+    border-radius: 10px;
   }
 
   .container h1,
   .container h2 {
     min-height: 0;
-    margin: 0 -11px 10px;
-    padding: 5px 10px;
-    border-radius: 12px 12px 0 0;
-    font-size: 14px;
+    margin: 0 -9px 8px;
+    padding: 4px 8px;
+    border-radius: 10px 10px 0 0;
+    font-size: 11px;
   }
 
   h3 {
-    font-size: 12px;
+    font-size: 10px;
   }
 
   p {
-    font-size: 12px;
+    font-size: 10px;
     letter-spacing: 1px;
   }
 }
