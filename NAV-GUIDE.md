@@ -1,6 +1,6 @@
 # Global nav og vindue – sådan ser det ud på alle sider
 
-Lavet midlertidigt på Ronjas branch (ronja-butik), så alle sider ser ens ud til præsentationen. Alec og Sarah kan tage det over herfra.
+Lavet midlertidigt på Ronjas branch (ronja-butik), så alle sider ser ens ud til præsentationen. 
 
 - **Mobil:** himmel og græs i hele skærmen. Logo og pile-knap øverst til venstre; knappen åbner sidebaren med 7 pink pixel-knapper.
 - **Desktop (1000px og bredere):** siden står som et gammelt vindue (bredere end højt, tyk orange kant, runde hjørner) midt i en pink/gul baggrund. Indholdet scroller inde i vinduet.
