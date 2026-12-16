@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: "DotGothic16";
-  src: url("../fonts/DotGothic16-Regular.ttf") format("truetype");
+  src: url("/RubenOgBobby/fonts/DotGothic16-Regular.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -23,7 +23,7 @@ h1 {
   padding: 10px;
   font-family: "Monospac821 BT", monospace;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 16px;
   min-height: 25px;
   display: flex;
   justify-content: space-between;

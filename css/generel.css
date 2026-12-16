@@ -40,6 +40,9 @@
 }
 
 @media screen and (max-width: 530px) {
+  body {
+    zoom: 0.8;
+  }
   #btm-menu h3 {
     left: 0;
   }
