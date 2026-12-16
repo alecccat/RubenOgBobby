@@ -413,3 +413,59 @@ body:has(#side-menu:popover-open) .menu-knap img {
     letter-spacing: 1px;
   }
 }
+
+/* ---------- Farvefeltet: current paint og past paint (js/nav.js) ---------- */
+
+/* Står hvor Alecs grå ikon var i svg'en: x 61, y 162, 153 x 158 enheder */
+.farvefelt {
+  position: absolute;
+  left: calc(61.6 * var(--s));
+  bottom: calc(85.5 * var(--s));
+  z-index: 8;
+  width: calc(153 * var(--s));
+  height: calc(158 * var(--s));
+  border-radius: calc(20 * var(--s));
+  background: var(--color-boks); /* samme lysegrå som boksene */
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* De to firkanter. Grå, indtil nav.js maler dem */
+.current-paint,
+.past-paint {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: 22%;
+  background: #a9a9a9;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Øverst til venstre: siden du er på (gul kant) */
+.current-paint {
+  left: 7%;
+  top: 5%;
+  width: 66%;
+  height: 66%;
+  border: calc(18 * var(--s)) solid #f2c946;
+}
+
+/* Bagved, nederst til højre: siden du kom fra (orange kant) */
+.past-paint {
+  right: 4%;
+  bottom: 4%;
+  width: 66%;
+  height: 66%;
+  border: calc(18 * var(--s)) solid var(--color-nav-kant);
+}
+
+.current-paint img,
+.past-paint img {
+  width: 75%;
+  image-rendering: pixelated;
+}
+
+/* Past paint er et link tilbage til siden, når der er en */
+.past-paint[href]:hover {
+  filter: brightness(1.15);
+}
