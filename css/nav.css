@@ -1,11 +1,32 @@
 /* ==========================================================
 Ruben og Bobby - nav.css (global nav og vinduet på alle sider)
-Sidebaren, logo-boksen og Frisører-baren er Alecs design
-(generel.css og frisor.css). Her ligger:
-- menu-links (a) med pixel-ikoner
-- den aktive side
-- vinduet i vinduet på desktop
+Sidebaren og Frisør-baren er Alecs design (generel.css og frisor.css).
+Her ligger:
+- rammen, der går fra top til bund
+- vinduestoppen med menuknap og tilbage/frem
+- menuen, der hænger ned som et tøjmærke
+- Frisør-baren i bunden med farvefelt og logo
+Mobile first: først mobil, så større skærme i media queries nederst
  ========================================================== */
+
+/* ---------- Fonte (samme opsætning på alle sider) ---------- */
+
+/* Relative stier, så det virker både med Live Server og på GitHub Pages */
+@font-face {
+  font-family: "Monospac821 BT";
+  src: url("../fonts/MONOSPACE821BOLDBT.TTF") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DotGothic16";
+  src: url("../fonts/DotGothic16-Regular.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ---------- Farver og mål ---------- */
 
@@ -13,6 +34,16 @@ html {
   --color-nav-kant: #f16c23; /* orange kant */
   --color-nav-pink: linear-gradient(180deg, #ffbcea 0%, #ee36b4 18.27%, #e999d0 100%); /* pink knap */
   --color-baggrund: radial-gradient(69.1% 69.08% at 50% 50%, #f7d342 40.38%, #e2009b 100%); /* pink/gul udenom */
+  --color-boks: #d8d8d8; /* samme lysegrå som boksene */
+  --color-titel: linear-gradient(180deg, #fbfb9a 0%, #f5f56f 12%, #f4b037 55%, #f07c27 100%); /* gammel vinduestop */
+
+  --titel-h: 44px; /* højden på vinduestoppen */
+  --ramme-b: 100%; /* rammens bredde: hele skærmen på mobil */
+  --ramme-kant: 3px;
+  --ramme-x: calc((100% - var(--ramme-b)) / 2 + var(--ramme-kant)); /* rammens venstre kant */
+  --indhold-b: 850px; /* mains bredde (som Alecs main) */
+  --bar-h: 120px; /* højden på Frisør-baren */
+  --bar-b: min(100% - 2rem, var(--indhold-b) - 2rem); /* lige så bred som boksene */
 }
 
 /* Tekst kun til skærmlæsere (fra skabelonen i tema 4) */
@@ -23,6 +54,146 @@ html {
   overflow: hidden;
   white-space: nowrap;
   clip-path: inset(100%);
+}
+
+/* ---------- Rammen: fra top til bund ---------- */
+
+body {
+  margin: 0;
+  padding-top: var(--titel-h);
+  padding-bottom: var(--bar-h); /* så det sidste indhold ikke gemmer sig bag baren */
+}
+
+/* Alecs himmel-og-græs-baggrund er rammen. Den står fast og går fra top til bund */
+.background {
+  left: 0;
+  right: 0;
+  width: var(--ramme-b);
+  max-width: none;
+  margin-inline: auto;
+  transform: none;
+  box-sizing: border-box;
+  border: 0;
+  border-inline: var(--ramme-kant) solid var(--color-nav-kant);
+}
+
+/* Vinduestoppen erstatter den gamle top-bar, så main behøver ikke 80px luft */
+main {
+  padding-top: 1rem;
+}
+
+footer {
+  height: auto;
+}
+
+/* ---------- Vinduestoppen ---------- */
+
+.titel-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--ramme-b);
+  height: var(--titel-h);
+  margin-inline: auto;
+  padding-inline: 0.5rem;
+  box-sizing: border-box;
+  border: var(--ramme-kant) solid var(--color-nav-kant);
+  border-top: 0;
+  background: var(--color-titel);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Små knapper i vinduestoppen (Alecs orange knap fra frisor.css) */
+.titel-bar button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--color-nav-kant);
+  background: radial-gradient(69.1% 69.08% at 50% 50%, #f7d342 40.38%, #f07c27 100%);
+  box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.titel-bar button img {
+  width: 20px;
+  height: 20px;
+}
+
+.titel-bar button:hover {
+  filter: brightness(1.15);
+}
+
+/* Klik: knappen trykkes ned */
+.titel-bar button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Menuknappen viser en streg, når menuen er åben (som Alecs knap) */
+body:has(#side-menu:popover-open) .menu-knap img {
+  content: url("../img/minimizeicon.svg");
+}
+
+.historik {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Pilen som tekst bruges kun, hvis Alecs pile-svg ikke findes endnu (se nav.js) */
+.pil-reserve {
+  display: none;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  text-shadow: 0 0 2px var(--color-nav-kant);
+}
+
+.historik-knap.mangler img {
+  display: none;
+}
+
+.historik-knap.mangler .pil-reserve {
+  display: block;
+}
+
+/* ---------- Menuen: hænger ned under vinduestoppen som et tøjmærke ---------- */
+
+#side-menu {
+  top: var(--titel-h);
+  bottom: auto;
+  left: var(--ramme-x);
+  height: auto;
+  padding: 6px 0 12px;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  list-style: none;
+}
+
+/* Hullet i mærket */
+#side-menu::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 0 auto;
+  border: 2px solid var(--color-nav-kant);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Knapperne er ikke gennemsigtige, så baggrunden ikke skinner igennem */
+.menu-item {
+  opacity: 1;
 }
 
 /* ---------- Menu-links med pixel-ikoner ---------- */
@@ -86,114 +257,136 @@ html {
   display: block;
 }
 
-/* ---------- Menuen starter under logoet ---------- */
+/* ---------- Frisør-baren i bunden (på alle sider) ---------- */
 
-/* En åben popover ligger altid øverst, så den må ikke dække logoet */
-#side-menu {
-  top: 70px;
-  padding-top: 0;
+/* Baren er en boks i bunden. Alt i den placeres ud fra Alecs svg (406 enheder høj) */
+#btm-menu {
+  --s: calc(var(--bar-h) / 406); /* 1 enhed i svg'en */
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  width: var(--bar-b);
+  height: var(--bar-h);
+  margin-inline: auto;
 }
 
-/* ---------- Logo ---------- */
+/* "Frisører" står i fanen øverst til venstre og fører til frisør-forsiden */
+#btm-menu h3 {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: calc(58 * var(--s));
+  margin: 0;
+  padding-left: 8px;
+  font-family: "Monospac821 BT", monospace;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--color-nav-kant);
+}
 
-.top-bar .logo img {
+#btm-menu h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#btm-menu h3 a:hover,
+#btm-menu h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Svg'en fylder boksen. "slice" skærer resten af den lange bar væk til højre */
+.desk-bar,
+.mobile-bar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Mobil: smalle frisør-knapper */
+.desk-bar {
+  display: none;
+}
+
+.mobile-bar {
+  display: block;
+}
+
+/* Logoet til højre i baren, lige så højt som frisør-knapperne */
+#btm-menu .logo {
+  position: absolute;
+  right: 10px;
+  bottom: calc(90 * var(--s));
+  z-index: 8;
+  width: calc(165 * var(--s));
+  min-width: 0;
+  height: calc(165 * var(--s));
+  padding: 2px;
+  border-radius: 5px;
+  box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+#btm-menu .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   image-rendering: pixelated; /* logoet er pixel-art, så kanterne skal være skarpe */
 }
 
-/* ---------- Sider uden Frisører-bar ---------- */
-
-/* Menuen går helt ned og lægger sig hen over Frisører-baren,
-   så alle 7 knapper altid kan være der */
-#side-menu {
-  bottom: 0;
+#btm-menu .logo:hover {
+  filter: brightness(1.1);
 }
 
-/* Knapperne er ikke gennemsigtige, så baren ikke skinner igennem */
-.menu-item {
-  opacity: 1;
-}
+/* ---------- Tablet: brede frisør-knapper ---------- */
 
-/* ---------- Desktop: vinduet i vinduet ---------- */
-
-@media (width >= 1000px) {
-  /* Vinduets størrelse: bredere end højt */
+@media (width >= 700px) {
   html {
-    --vindue-b: min(100vw - 4rem, 912px); /* som Figma Hi-Fi desktop */
-    --vindue-h: min(100vh - 4rem, 630px);
-    --vindue-kant: 6px;
-    --vindue-x: calc((100vw - var(--vindue-b)) / 2 + var(--vindue-kant));
-    --vindue-y: calc((100vh - var(--vindue-h)) / 2 + var(--vindue-kant));
-
-    display: grid;
-    place-items: center;
-    height: 100%;
-    overflow: hidden;
-    background: var(--color-baggrund);
-  }
-
-  /* body er selve vinduet. Indholdet scroller inde i det */
-  body {
-    box-sizing: border-box;
-    width: var(--vindue-b);
-    height: var(--vindue-h);
-    margin: 0;
-    overflow-y: auto;
-    border: var(--vindue-kant) solid var(--color-nav-kant);
-    border-radius: 16px;
-    background: url("../img/idylicBG.webp") center / cover no-repeat;
-    box-shadow: 0 0 5px 6px rgba(0, 0, 0, 0.25);
-  }
-
-  /* Alecs mobil-baggrund behøves ikke, body har den */
-  .background {
-    display: none;
-  }
-
-  /* Alt, der står fast, flyttes ind i vinduet */
-  .top-bar,
-  #side-menu {
-    left: var(--vindue-x);
-  }
-
-  .top-bar {
-    top: var(--vindue-y);
-  }
-
-  #side-menu {
-    top: calc(var(--vindue-y) + 70px);
-  }
-
-  #side-menu {
-    bottom: var(--vindue-y);
-    border-radius: 0 5px 5px 10px;
-  }
-
-  /* Indholdet står i midten af vinduet, også når der er scrollbar */
-  body {
-    scrollbar-gutter: stable both-edges;
-  }
-
-  /* Frisører-baren er lige så bred som boksene (680px) og står under dem */
-  html {
-    --indhold-b: 680px;
-    --indhold-x: calc((100vw - var(--indhold-b)) / 2 + 1rem); /* + mains padding */
+    --bar-h: 150px;
   }
 
   #btm-menu h3 {
-    bottom: calc(var(--vindue-y) + 125px);
-    left: var(--indhold-x);
+    font-size: 14px;
   }
 
   .desk-bar {
-    bottom: var(--vindue-y);
-    left: var(--indhold-x);
-    clip-path: inset(0 calc(100% - var(--indhold-b) + 2rem) 0 0 round 0 12px 0 0);
+    display: block;
   }
 
-  /* Mindre vinduer (bokse) inde i vinduet, som små programvinduer i Figma Hi-Fi */
+  .mobile-bar {
+    display: none;
+  }
+}
+
+/* ---------- Desktop: rammen har en maks-bredde, men går stadig fra top til bund ---------- */
+
+@media (width >= 1000px) {
+  html {
+    --ramme-b: 960px;
+    --ramme-kant: 6px;
+    --indhold-b: 680px; /* boksene er ca. 80 % af Alecs 850px */
+  }
+
+  .background {
+    box-shadow: 0 0 5px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  #side-menu {
+    border-radius: 0 0 14px 14px;
+  }
+
+  /* Mindre vinduer (bokse), som små programvinduer i Figma Hi-Fi */
   /* Sarahs forside (main.content) har sit eget layout */
   main:not(.content) {
-    max-width: var(--indhold-b); /* 680px, ca. 80 % af Alecs 850px */
+    max-width: var(--indhold-b);
     gap: 0.6rem;
   }
 

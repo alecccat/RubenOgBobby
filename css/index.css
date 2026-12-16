@@ -256,3 +256,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid #222; outline-offset:
 :root {
   --palette-height: 0px;
 }
+
+/* Ronja (16. dec): forsiden står i den samme ramme som de andre sider.
+   Vinduestoppen og Frisør-baren ligger i nav.css. */
+body {
+  background: var(--color-baggrund);
+  background-attachment: fixed;
+}
+@media (min-width: 1000px) {
+  .mobile-site {
+    max-width: var(--ramme-b);
+    margin-inline: auto;
+    border-inline: var(--ramme-kant) solid var(--color-nav-kant);
+  }
+}
