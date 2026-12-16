@@ -222,9 +222,10 @@
 
   button {
     position: absolute;
-    left: 100%;
+    left: 0;
     top: 25px;
     height: 30px;
+
     padding: 0;
     margin: 0;
 
@@ -249,6 +250,14 @@
   button img {
     content: url("../img/navbarmin.svg");
   }
+}
+
+.top-bar button {
+  transition: transform 100ms ease;
+}
+
+body:has(#side-menu:popover-open) .top-bar button {
+  transform: translateX(65px);
 }
 
 body:has(#side-menu:popover-open) .top-bar button img {
