@@ -25,13 +25,14 @@ Mobile first: først mobil, så desktop i en media query nederst
   font-display: swap;
 }
 
-/* ---------- Farver og grundopsætning ---------- */
+/* ---------- Farver, afstande og grundopsætning ---------- */
 
-:root {
+/* Custom properties i html-reglen, som i skabelonen fra tema 4 */
+html {
   --RBStroke: #f16c23; /* orange kant */
   --winxp: linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%); /* gul vinduesbjælke */
-  --pink: #ee36b4; /* pink knapper */
-  --tekst: #1e1e1e;
+  --color-pink: #ee36b4; /* pink knapper */
+  --color-text: #1e1e1e;
   --space-05: 0.5rem;
   --space-1: 1rem;
   --space-2: 2rem;
@@ -49,7 +50,7 @@ img {
 
 body {
   margin: 0;
-  color: var(--tekst);
+  color: var(--color-text);
 }
 
 /* Tekst kun til skærmlæsere */
@@ -163,7 +164,7 @@ body {
 
 .vare h3 {
   margin: 0;
-  color: var(--tekst);
+  color: var(--color-text);
 }
 
 /* Prisen i orange, som h3 i frisor.css */
@@ -217,7 +218,7 @@ body {
   padding: 4px 10px;
   border-radius: 5px;
   border: 1px solid var(--RBStroke);
-  background: linear-gradient(180deg, #ffbcea 0%, var(--pink) 18.27%, #e999d0 100%);
+  background: linear-gradient(180deg, #ffbcea 0%, var(--color-pink) 18.27%, #e999d0 100%);
   color: #fff;
   font-weight: 700;
 }
