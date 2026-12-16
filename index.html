@@ -1,18 +1,81 @@
 <!doctype html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="icon" href="img/favicon.png" />
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-    <link rel="stylesheet" href="css/generel.css" />
-  </head>
-  <body>
-    <header></header>
-    <main></main>
-    <footer>
-      <p>Dette er et studieprojekt for MMD</p>
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruben og Bobby – Responsiv forside</title>
+  <link rel="stylesheet" href="css/generel.css">
+  <link rel="stylesheet" href="css/index.css">
+  
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+</head>
+<body>
+  <div class="mobile-site" id="site">
+    <main class="content" id="forside" aria-label="Ruben og Bobby">
+      <section class="story intro" id="frisoer" aria-labelledby="intro-title">
+        <img class="collage" src="images/sarah-forside-v2/frisoer.webp" alt="Indgangen til Ruben og Bobbys frisørsalon">
+        <div class="copy"><p>Leder du efter frisør Nørrebro eller frisør Vesterbro, så skal du tjekke “Ruben og Bobby”! Den mest unormale frisør, der også laver normalt hår :)</p></div>
+        <div class="window"><h1 id="intro-title">Ruben og Bobby</h1><div class="window-view"><img src="images/sarah-forside-v2/frisoer.webp" alt=""></div></div>
+      </section>
+      <section id="booking-popover" class="booking-card" popover="manual" role="region" aria-label="Er det tid til at få fikset frisuren?">
+        <img src="images/sarah-forside-v2/booking.webp" alt="Er det tid til at få fikset frisuren? Book her">
+        <canvas class="booking-fire-motion" width="464" height="66" aria-hidden="true"></canvas>
+        <a class="booking-link" href="https://ruben-og-bobby.planway.com/" target="_blank" rel="noopener noreferrer" aria-label="Book tid hos Ruben og Bobby"></a>
+        <button type="button" class="booking-close" id="booking-close" aria-label="Luk bookingvinduet"></button>
+      </section>
+      <section class="story shop" id="koeb" aria-labelledby="shop-title">
+        <img class="collage" src="images/sarah-forside-v2/retro.webp" alt="Retrolegetøj med figurer og køretøj">
+        <div class="copy"><p>Ikke nok med at vi har det sejeste merch i København, så køber, bytter og sælger vi 80er og 90er ting. Spil, legetøj, trommemaskiner, Transformers, He-man, Nintendo, Sega, Playstation, Turtles, Star Wars osv ...</p></div>
+        <div class="window"><h2 id="shop-title">Køb</h2><div class="window-view"><img src="images/sarah-forside-v2/retro.webp" alt=""></div></div>
+      </section>
+      <section class="story events" id="events" aria-labelledby="events-title">
+        <img class="collage" src="images/sarah-forside-v2/events.webp" alt="Gæster til et arrangement med arkadespil">
+        <div class="copy"><p>Her kommer information om events i salonen.</p></div>
+        <div class="window"><h2 id="events-title">Events</h2><div class="window-view"><img src="images/sarah-forside-v2/events.webp" alt=""></div></div>
+      </section>
+      <section class="story about" id="om-os" aria-labelledby="about-title">
+        <img class="collage" src="images/sarah-forside-v2/om-os.webp" alt="Gruppefoto fra salonen">
+        <div class="copy"><p>Hos Ruben og Bobby skaber vi et trygt og inkluderende rum, hvor alle kan være sig selv. Vores dygtige frisører er specialiseret i queer- og LGBTQ+-frisurer. Vi hjælper dig med at udtrykke din personlighed...</p></div>
+        <div class="window"><h2 id="about-title">Hvem er vi?</h2><div class="window-view"><img src="images/sarah-forside-v2/om-os.webp" alt=""></div></div>
+      </section>
+      <section class="story contact" id="kontakt" aria-labelledby="contact-title">
+        <img class="collage" src="images/sarah-forside-v2/kontakt.webp" alt="Retrotelefon og trackball-mus">
+        <div class="copy"><p>Hvis du har spørgsmål, eller skal ændre på din bookede tid, så kan vi kontaktes på telefon:<br>Vesterbro: <a href="tel:+4530488663">30488663</a><br>Nørrebro: <a href="tel:+4530488844">30488844</a><br>Du kan også sende os en mail på:<br><a href="mailto:rubenogbobby@gmail.com">rubenogbobby@gmail.com</a></p></div>
+        <div class="window"><h2 id="contact-title">Kontakt</h2><div class="window-view"><img src="images/sarah-forside-v2/kontakt.webp" alt=""></div></div>
+      </section>
+      <footer class="source-note">Prototype · Baggrund: Shutterstock 2526893817</footer>
+    </main>
+
+    <!-- Fast menu: links til gruppens undersider. -->
+    <aside class="toolbar" id="toolbar" aria-label="Navigation">
+      <a class="brand" href="#forside" aria-label="Til forsiden"><img src="images/sarah-forside-v2/logo.webp" alt="Ruben og Bobby"></a>
+      <nav class="nav-buttons" id="nav-buttons" aria-label="Navigation">
+        <a href="#forside" aria-label="Forside"><span aria-hidden="true">Forside</span></a>
+        <a href="butik.html" aria-label="Butik"><span aria-hidden="true">Butik</span></a>
+        <a href="event.html" aria-label="Events"><span aria-hidden="true">Events</span></a>
+        <a href="om-os.html" aria-label="Om Os"><span aria-hidden="true">Om Os</span></a>
+        <a href="galleri.html" aria-label="Galleri"><span aria-hidden="true">Galleri</span></a>
+        <a href="kontakt.html" aria-label="Kontakt"><span aria-hidden="true">Kontakt</span></a>
+      </nav>
+      <div class="long-panel" aria-hidden="true"></div>
+    </aside>
+    <button class="collapse" id="collapse" type="button" aria-controls="toolbar" aria-expanded="true" aria-label="Fold menuen sammen"><span aria-hidden="true">❮❮</span></button>
+    <!-- Paletten forbliver fast over skærmens bund; farvevalg er en midlertidig demo. -->
+    <div class="palette" aria-label="Farvepalet">
+      <div class="palette-tab">HEADER 3</div>
+      <div class="palette-row">
+        <div class="color-preview" aria-label="Valgt farve"><span class="secondary-color"></span><span class="primary-color" id="primary-color"></span></div>
+        <div class="swatches" aria-label="Vælg en farve">
+          <button type="button" style="--swatch:#ff5055" data-color="#ff5055" aria-label="Rød" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#ffa650" data-color="#ffa650" aria-label="Orange" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#ffeb58" data-color="#ffeb58" aria-label="Gul" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#4bff50" data-color="#4bff50" aria-label="Grøn" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#49eafa" data-color="#49eafa" aria-label="Lyseblå" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#5952f8" data-color="#5952f8" aria-label="Blå" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#ad4cf2" data-color="#ad4cf2" aria-label="Lilla" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="js/index.js" defer></script></body>
 </html>
