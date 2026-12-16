@@ -1,8 +1,10 @@
-# Global nav og vindue – sådan sætter du det ind på din side
+# Global nav og vindue – sådan ser det ud på alle sider
 
-Alle sider skal se ens ud: et "vindue i vinduet" (himmel og græs i midten, pink/gul baggrund udenom), sidebaren med pixel-logoet og de pink knapper i venstre side, og Frisører-baren i bunden.
+Lavet midlertidigt på Ronjas branch (ronja-butik), så alle sider ser ens ud til præsentationen. Alec og Sarah kan tage det over herfra.
 
-Designet er Alecs (`css/generel.css` og `css/frisor.css`). `css/nav.css` gør menuknapperne til rigtige links og giver pixel-logoet skarpe kanter. Der skal ikke bruges noget ekstra JavaScript: menuen åbnes og lukkes med `popovertarget` (popover-menuen fra tema 4).
+- **Mobil:** himmel og græs i hele skærmen. Logo og pile-knap øverst til venstre; knappen åbner sidebaren med 7 pink pixel-knapper.
+- **Desktop (1000px og bredere):** siden står som et gammelt vindue (bredere end højt, tyk orange kant, runde hjørner) midt i en pink/gul baggrund. Indholdet scroller inde i vinduet.
+- **Frisører-baren** i bunden er kun på frisørsiderne (`frisor.html`, `frisor1.html` osv.). Det grå vindue-ikon først i baren fører tilbage til `frisor.html`.
 
 ## 1. I `<head>`
 
@@ -16,16 +18,14 @@ Designet er Alecs (`css/generel.css` og `css/frisor.css`). `css/nav.css` gør me
 
 ## 2. Lige efter `<body>`
 
-Indsæt hele blokken. Bagefter, stadig inde i `<header>`, kommer Frisører-baren (`<section id="btm-menu">`); kopiér den fra `frisor1.html` eller `butik.html`, så får du også det grå ikon (`#paintpick`).
-
 ```html
-    <!-- Vinduet i vinduet: himmel og græs bag indholdet (Alecs .background i frisor.css) -->
+    <!-- Vinduet i vinduet: himmel og græs bag indholdet på mobil (på desktop er body selve vinduet, se nav.css) -->
     <div class="background"></div>
     <header>
-      <!-- Global nav: samme som på Alecs frisørsider, men med rigtige links (a) i stedet for knapper -->
+      <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
       <nav>
         <section class="top-bar">
-          <a class="logo" href="index.html"><img src="img/pixel/logo-pixel.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
+          <a class="logo" href="index.html"><img src="img/pixel/logo-sky.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
 
           <button popovertarget="side-menu" type="button">
             <img src="img/navbarmin.svg" alt="Vis og skjul menu" />
@@ -34,63 +34,93 @@ Indsæt hele blokken. Bagefter, stadig inde i `<header>`, kommer Frisører-baren
 
         <div id="side-menu" popover>
           <div class="menu-item">
-            <a href="index.html"><span class="visually-hidden">Forside</span></a>
+            <a href="index.html">
+              <img class="ikon-hvid" src="img/pixel/forside-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/forside-pink.webp" alt="" />
+              <span class="visually-hidden">Forside</span>
+            </a>
             <p aria-hidden="true">Forside</p>
           </div>
           <div class="menu-item">
-            <a href="frisor.html"><span class="visually-hidden">Frisører</span></a>
+            <a href="frisor.html">
+              <img class="ikon-hvid" src="img/pixel/frisorer-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/frisorer-pink.webp" alt="" />
+              <span class="visually-hidden">Frisører</span>
+            </a>
             <p aria-hidden="true">Frisører</p>
           </div>
           <div class="menu-item">
-            <a href="butik.html"><span class="visually-hidden">Butik</span></a>
+            <a href="butik.html">
+              <img class="ikon-hvid" src="img/pixel/butik-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/butik-pink.webp" alt="" />
+              <span class="visually-hidden">Butik</span>
+            </a>
             <p aria-hidden="true">Butik</p>
           </div>
           <div class="menu-item">
-            <a href="galleri.html"><span class="visually-hidden">Galleri</span></a>
+            <a href="galleri.html">
+              <img class="ikon-hvid" src="img/pixel/galleri-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/galleri-pink.webp" alt="" />
+              <span class="visually-hidden">Galleri</span>
+            </a>
             <p aria-hidden="true">Galleri</p>
           </div>
           <div class="menu-item">
-            <a href="om-os.html"><span class="visually-hidden">Om os</span></a>
+            <a href="om-os.html">
+              <img class="ikon-hvid" src="img/pixel/om-os-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/om-os-pink.webp" alt="" />
+              <span class="visually-hidden">Om os</span>
+            </a>
             <p aria-hidden="true">Om os</p>
           </div>
           <div class="menu-item">
-            <a href="event.html"><span class="visually-hidden">Events</span></a>
+            <a href="event.html">
+              <img class="ikon-hvid" src="img/pixel/events-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/events-pink.webp" alt="" />
+              <span class="visually-hidden">Events</span>
+            </a>
             <p aria-hidden="true">Events</p>
           </div>
           <div class="menu-item">
-            <a href="kontakt.html"><span class="visually-hidden">Kontakt</span></a>
+            <a href="kontakt.html">
+              <img class="ikon-hvid" src="img/pixel/kontakt-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/kontakt-pink.webp" alt="" />
+              <span class="visually-hidden">Kontakt</span>
+            </a>
             <p aria-hidden="true">Kontakt</p>
           </div>
         </div>
       </nav>
 ```
 
-Husk at lukke `</header>` efter `#btm-menu`.
+På frisørsider kommer `<section id="btm-menu">` herefter (kopiér den fra `frisor.html`). Luk så `</header>`.
 
 ## 3. Markér den side, du står på
 
-Find linket til din egen side og tilføj `class="aktiv" aria-current="page"`. Så bliver knappen hvid.
-
-Sarah (`index.html`):
+Tilføj `class="aktiv" aria-current="page"` på linket til din egen side, fx på forsiden:
 
 ```html
-<a href="index.html" class="aktiv" aria-current="page"><span class="visually-hidden">Forside</span></a>
+<a href="index.html" class="aktiv" aria-current="page">
 ```
 
-Alec (`frisor.html`, `frisor1.html` osv.):
+Den aktive knap er hvid med pinkt ikon, ligesom når man holder musen over.
 
-```html
-<a href="frisor.html" class="aktiv" aria-current="page"><span class="visually-hidden">Frisører</span></a>
-```
+## Pixel-ikoner (`img/pixel/`)
 
-## Til Alec
+- Menu: `forside`, `frisorer`, `butik`, `galleri`, `om-os`, `events`, `kontakt`. Hver findes i en `-hvid` og en `-pink` udgave (16x16 pixels, gemt 8x større).
+- `logo-sky.webp`: det originale pixel-logo uden sloganet, til sidebaren.
+- `facebook.webp`, `instagram.webp`, `tiktok.webp`: klar til en "Følg os"-footer.
 
-- Menuen på frisørsiderne bruger `<button>` + `window.location.href = "#forside"` i `script.js`. Det sender ikke videre til andre sider, og `getElementById("om-mig-btn")` findes ikke (knappen hedder `om-os-btn`), så scriptet giver en fejl i konsollen på alle sider. Løsning: brug `<a href="...">` som ovenfor og slet `menuLinks`-delen i `script.js`.
-- Når menuen er åben, ligger den over logoet (popover ligger altid øverst).
+## Ændringer i Alecs filer (så Alec kan tage dem over)
+
+- `js/script.js`: `menuLinks`-delen er slettet. Den gav en fejl ("om-mig-btn" findes ikke), og knapperne sendte kun til `#forside` osv. på samme side. Derfor virkede menuen ikke efter man havde klikket på en frisør. Nu er menuen rigtige `<a href>`-links.
+- `frisor.html`, `frisor1-3.html`: ny fælles header (vindue, nav med links og ikoner, Frisører-bar med link på det grå ikon), `nav.css` i `<head>` og rigtige `<title>`.
+- `generel.css` og `frisor.css` er ikke ændret. Alt det nye står i `nav.css`.
+- `frisor.css` beder om `fonts/MONOSPACE821BOLDBT.woff2` og `.woff`, som ikke findes (404 i konsollen). TTF-filen bruges i stedet, så det virker, men linjerne kan slettes.
 
 ## Tjek
 
 1. Åbn siden med Live Server.
-2. Tryk på pilene ved logoet: menuen skal komme frem og forsvinde igen.
-3. Klik på alle 7 links.
-4. Scroll helt ned: footeren skal kunne ses over Frisører-baren.
+2. Tryk på pilene ved logoet: menuen kommer frem under logoet.
+3. Hold musen over en knap: den bliver hvid, ikonet pinkt, og navnet vises. Klik: knappen trykkes ned.
+4. Klik på alle 7 links og på frisørerne i bunden.

@@ -1,16 +1,18 @@
 /* ==========================================================
-Ruben og Bobby - nav.css (tilføjelser til den globale nav)
-Selve sidebaren, logo-boksen, vinduet og bundmenuen ligger i
-Alecs generel.css og frisor.css. Her er kun det, der mangler:
-links (a) i menuen, der ser ud som Alecs knapper, den aktive side
-og pixel-logoet.
+Ruben og Bobby - nav.css (global nav og vinduet på alle sider)
+Sidebaren, logo-boksen og Frisører-baren er Alecs design
+(generel.css og frisor.css). Her ligger:
+- menu-links (a) med pixel-ikoner
+- den aktive side
+- vinduet i vinduet på desktop
  ========================================================== */
 
-/* ---------- Farver ---------- */
+/* ---------- Farver og mål ---------- */
 
 html {
   --color-nav-kant: #f16c23; /* orange kant */
   --color-nav-pink: linear-gradient(180deg, #ffbcea 0%, #ee36b4 18.27%, #e999d0 100%); /* pink knap */
+  --color-baggrund: radial-gradient(69.1% 69.08% at 50% 50%, #f7d342 40.38%, #e2009b 100%); /* pink/gul udenom */
 }
 
 /* Tekst kun til skærmlæsere (fra skabelonen i tema 4) */
@@ -23,11 +25,12 @@ html {
   clip-path: inset(100%);
 }
 
-/* ---------- Menu-links ---------- */
+/* ---------- Menu-links med pixel-ikoner ---------- */
 
-/* Samme pink firkant som [popover] button i generel.css */
+/* Samme pink firkant som Alecs [popover] button */
 [popover] a {
-  display: block;
+  display: grid;
+  place-items: center;
   position: relative;
   z-index: 2;
   width: 45px;
@@ -37,31 +40,141 @@ html {
   border-radius: 5px;
   background: var(--color-nav-pink);
   box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.75);
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
 }
 
-[popover] a:hover {
-  box-shadow: none;
+/* Pixel-ikonet: hvidt på pink, pink på hvidt */
+[popover] a img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
 }
 
-/* Navnet vises, når man holder musen over linket (ligesom Alecs knapper) */
-.menu-item:has(a:hover) p {
-  display: block;
+.ikon-pink {
+  display: none;
 }
 
-/* Den side man står på */
+[popover] a:hover,
+[popover] a:focus-visible,
 [popover] .aktiv {
   background: #fff;
 }
 
-/* ---------- Pixel-logo ---------- */
-
-.top-bar .logo img {
-  image-rendering: pixelated; /* holder pixelkanterne skarpe */
+[popover] a:hover .ikon-hvid,
+[popover] a:focus-visible .ikon-hvid,
+[popover] .aktiv .ikon-hvid {
+  display: none;
 }
 
-/* ---------- Plads til bundmenuen ---------- */
+[popover] a:hover .ikon-pink,
+[popover] a:focus-visible .ikon-pink,
+[popover] .aktiv .ikon-pink {
+  display: block;
+}
 
-/* Footeren står over den faste Frisører-bar, så intet bliver skjult */
-footer {
-  padding-bottom: 170px;
+/* Klik: knappen trykkes ned som en gammel Windows-knap */
+[popover] a:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 1px 0 rgba(0, 0, 0, 0.75);
+}
+
+/* Navnet vises ved siden af, når man holder musen over (ligesom Alecs knapper) */
+.menu-item:has(a:hover) p,
+.menu-item:has(a:focus-visible) p {
+  display: block;
+}
+
+/* ---------- Menuen starter under logoet ---------- */
+
+/* En åben popover ligger altid øverst, så den må ikke dække logoet */
+[popover] {
+  top: 70px;
+  padding-top: 0;
+}
+
+/* ---------- Logo ---------- */
+
+.top-bar .logo img {
+  image-rendering: pixelated; /* logoet er pixel-art, så kanterne skal være skarpe */
+}
+
+/* ---------- Sider uden Frisører-bar ---------- */
+
+/* Menuen går helt ned, når der ikke er en bundbar */
+body:not(:has(#btm-menu)) [popover] {
+  bottom: 0;
+}
+
+/* ---------- Desktop: vinduet i vinduet ---------- */
+
+@media (width >= 1000px) {
+  /* Vinduets størrelse: bredere end højt */
+  html {
+    --vindue-b: min(100vw - 4rem, 1100px);
+    --vindue-h: min(100vh - 4rem, 720px);
+    --vindue-kant: 6px;
+    --vindue-x: calc((100vw - var(--vindue-b)) / 2 + var(--vindue-kant));
+    --vindue-y: calc((100vh - var(--vindue-h)) / 2 + var(--vindue-kant));
+
+    display: grid;
+    place-items: center;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-baggrund);
+  }
+
+  /* body er selve vinduet. Indholdet scroller inde i det */
+  body {
+    box-sizing: border-box;
+    width: var(--vindue-b);
+    height: var(--vindue-h);
+    margin: 0;
+    overflow-y: auto;
+    border: var(--vindue-kant) solid var(--color-nav-kant);
+    border-radius: 16px;
+    background: url("../img/idylicBG.webp") center / cover no-repeat;
+    box-shadow: 0 0 5px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Alecs mobil-baggrund behøves ikke, body har den */
+  .background {
+    display: none;
+  }
+
+  /* Alt, der står fast, flyttes ind i vinduet */
+  .top-bar,
+  [popover] {
+    left: var(--vindue-x);
+  }
+
+  .top-bar {
+    top: var(--vindue-y);
+  }
+
+  [popover] {
+    top: calc(var(--vindue-y) + 70px);
+  }
+
+  [popover] {
+    bottom: calc(var(--vindue-y) + 150px);
+    border-radius: 0 5px 5px 0;
+  }
+
+  body:not(:has(#btm-menu)) [popover] {
+    bottom: var(--vindue-y);
+    border-radius: 0 5px 5px 10px;
+  }
+
+  #btm-menu h3 {
+    bottom: calc(var(--vindue-y) + 125px);
+    left: var(--vindue-x);
+  }
+
+  .desk-bar {
+    bottom: var(--vindue-y);
+    left: var(--vindue-x);
+    clip-path: inset(0 calc(100% - var(--vindue-b) + 2 * var(--vindue-kant)) 0 0 round 0 0 10px 10px);
+  }
 }

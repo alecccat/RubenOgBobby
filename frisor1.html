@@ -3,64 +3,97 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Frisør 1 – Ruben og Bobby</title>
     <link rel="stylesheet" href="css/generel.css" />
     <link rel="stylesheet" href="css/frisor.css" />
+    <link rel="stylesheet" href="css/nav.css" />
     <script src="js/script.js" defer></script>
   </head>
   <body>
+    <!-- Vinduet i vinduet: himmel og græs bag indholdet på mobil (på desktop er body selve vinduet, se nav.css) -->
     <div class="background"></div>
     <header>
+      <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
       <nav>
         <section class="top-bar">
-          <div class="logo">
-            <img src="img/rubenogbobby_logo_transparent.webp" alt="Logo" />
-          </div>
+          <a class="logo" href="index.html"><img src="img/pixel/logo-sky.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
 
           <button popovertarget="side-menu" type="button">
-            <img src="img\navbarmin.svg" alt="Toggle menu" />
+            <img src="img/navbarmin.svg" alt="Vis og skjul menu" />
           </button>
         </section>
 
         <div id="side-menu" popover>
           <div class="menu-item">
-            <button id="forside-btn" type="button"></button>
-            <p>Forside</p>
+            <a href="index.html">
+              <img class="ikon-hvid" src="img/pixel/forside-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/forside-pink.webp" alt="" />
+              <span class="visually-hidden">Forside</span>
+            </a>
+            <p aria-hidden="true">Forside</p>
           </div>
-
           <div class="menu-item">
-            <button id="butik-btn" type="button"></button>
-            <p>Butik</p>
+            <a href="frisor.html" class="aktiv" aria-current="page">
+              <img class="ikon-hvid" src="img/pixel/frisorer-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/frisorer-pink.webp" alt="" />
+              <span class="visually-hidden">Frisører</span>
+            </a>
+            <p aria-hidden="true">Frisører</p>
           </div>
-
           <div class="menu-item">
-            <button id="galleri-btn" type="button"></button>
-            <p>Galleri</p>
+            <a href="butik.html">
+              <img class="ikon-hvid" src="img/pixel/butik-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/butik-pink.webp" alt="" />
+              <span class="visually-hidden">Butik</span>
+            </a>
+            <p aria-hidden="true">Butik</p>
           </div>
-
           <div class="menu-item">
-            <button id="om-os-btn" type="button"></button>
-            <p>Om mig</p>
+            <a href="galleri.html">
+              <img class="ikon-hvid" src="img/pixel/galleri-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/galleri-pink.webp" alt="" />
+              <span class="visually-hidden">Galleri</span>
+            </a>
+            <p aria-hidden="true">Galleri</p>
           </div>
-
           <div class="menu-item">
-            <button id="events-btn" type="button"></button>
-            <p>Events</p>
+            <a href="om-os.html">
+              <img class="ikon-hvid" src="img/pixel/om-os-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/om-os-pink.webp" alt="" />
+              <span class="visually-hidden">Om os</span>
+            </a>
+            <p aria-hidden="true">Om os</p>
           </div>
-
           <div class="menu-item">
-            <button id="kontakt-btn" type="button"></button>
-            <p>Kontakt</p>
+            <a href="event.html">
+              <img class="ikon-hvid" src="img/pixel/events-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/events-pink.webp" alt="" />
+              <span class="visually-hidden">Events</span>
+            </a>
+            <p aria-hidden="true">Events</p>
+          </div>
+          <div class="menu-item">
+            <a href="kontakt.html">
+              <img class="ikon-hvid" src="img/pixel/kontakt-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/kontakt-pink.webp" alt="" />
+              <span class="visually-hidden">Kontakt</span>
+            </a>
+            <p aria-hidden="true">Kontakt</p>
           </div>
         </div>
       </nav>
 
+      <!-- Frisører-baren: kun på frisørsiderne -->
       <section id="btm-menu">
         <h3>Frisører</h3>
         <div>
           <svg class="desk-bar" viewBox="0 0 3499 406">
             <use href="img/btmbarDesk.svg#btmbar"></use>
-            <use href="img/btmbarDesk.svg#paintpick"></use>
+            <!-- Det grå vindue-ikon fører tilbage til frisør-forsiden -->
+            <a href="frisor.html">
+              <title>Alle frisører</title>
+              <use href="img/btmbarDesk.svg#paintpick"></use>
+            </a>
             <a href="frisor1.html">
               <use href="img/btmbarDesk.svg#Frisor1"></use>
             </a>
@@ -86,7 +119,11 @@
 
           <svg class="mobile-bar" viewBox="0 0 3499 406">
             <use href="img/btmbarMob.svg#btmbar"></use>
-            <use href="img/btmbarMob.svg#paintpick"></use>
+            <!-- Det grå vindue-ikon fører tilbage til frisør-forsiden -->
+            <a href="frisor.html">
+              <title>Alle frisører</title>
+              <use href="img/btmbarMob.svg#paintpick"></use>
+            </a>
             <a href="frisor1.html">
               <use href="img/btmbarMob.svg#Frisor1"></use>
             </a>
