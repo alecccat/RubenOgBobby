@@ -2,7 +2,8 @@
 Ruben og Bobby - butik.css (kun til butik.html, Ronja)
 Palette: #f16c23 / #f5f56f / #f4b037 / #d8d8d8 / #ee36b4
 Fonte: Monospace 821 Bold til overskrifter og DotGothic16 til brødtekst
-Fælles design (vinduer, knapper, bundmenu) ligger i generel.css og frisor.css (Alec)
+Fælles design (vinduer, knapper, bundmenu) ligger i generel.css og frisor.css (Alec),
+og den globale nav ligger i nav.css
 Mobile first: først mobil, så desktop i en media query nederst
  ========================================================== */
 
@@ -51,46 +52,6 @@ img {
 body {
   margin: 0;
   color: var(--color-text);
-}
-
-/* Tekst kun til skærmlæsere */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(100%);
-}
-
-/* ---------- Tilbage til forsiden ---------- */
-
-.tilbage ul {
-  list-style: none;
-  margin: 0;
-  padding: var(--space-1);
-}
-
-/* Gul « knap fra Figma */
-.tilbage a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--RBStroke);
-  border-radius: 8px;
-  background: var(--winxp);
-  box-shadow: 2px 4px 3px 0 rgba(0, 0, 0, 0.25);
-  color: #fff;
-  font-family: "Monospac821 BT", monospace;
-  font-size: 1.75rem;
-  font-weight: 700;
-  text-decoration: none;
-  text-shadow: 1px 1px 0 var(--RBStroke);
-}
-
-.tilbage a:hover {
-  box-shadow: none;
 }
 
 /* ---------- Layout ---------- */

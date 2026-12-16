@@ -1,0 +1,184 @@
+/* ==========================================================
+Ruben og Bobby - nav.css (fælles global navigation til alle sider)
+Logo + menu: på mobil gemt bag ☰, på desktop en gul sidebar
+med pink knapper, som kan klappes sammen med «
+Bundmenuen med frisørerne ligger i generel.css (Alec)
+ ========================================================== */
+
+/* ---------- Farver og afstande ---------- */
+
+html {
+  --color-nav-kant: #f16c23; /* orange kant */
+  --color-nav-gul: linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%); /* gul XP-bjælke */
+  --color-nav-pink: linear-gradient(180deg, #ffbcea 0%, #ee36b4 18.27%, #e999d0 100%); /* pink knap */
+  --space-nav: 0.5rem;
+}
+
+/* Tekst kun til skærmlæsere (fra skabelonen i tema 4) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(100%);
+}
+
+/* ---------- Global nav (mobil) ---------- */
+
+/* Logo og menuknap står ved siden af hinanden øverst */
+.global-nav {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: start;
+  gap: var(--space-nav);
+  padding: var(--space-nav);
+}
+
+/* R&B-logo, linker til forsiden */
+.logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--color-nav-kant);
+  border-radius: 50%;
+  background: #f5f56f;
+  color: #ee36b4;
+  font-family: "Monospac821 BT", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+/* Gul knap med ☰ på mobil og « på desktop */
+.menu-knap {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 10px;
+  padding: 0;
+  border: 1px solid var(--color-nav-kant);
+  border-radius: 8px;
+  background: var(--color-nav-gul);
+  box-shadow: 2px 4px 3px 0 rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 var(--color-nav-kant);
+  cursor: pointer;
+}
+
+.menu-knap:hover {
+  box-shadow: none;
+}
+
+.ikon-desktop {
+  display: none;
+}
+
+/* Listen med sider. Skjult på mobil, indtil man trykker på ☰ */
+.global-menu {
+  display: none;
+  grid-column: 1 / -1;
+  gap: var(--space-nav);
+  margin: 0;
+  padding: var(--space-nav);
+  list-style: none;
+  border: 1px solid var(--color-nav-kant);
+  border-radius: 12px;
+  background: var(--color-nav-gul);
+}
+
+/* nav.js giver nav'en class="skift", når man trykker på knappen */
+.skift .global-menu {
+  display: grid;
+}
+
+/* Pink knapper */
+.global-menu a {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--color-nav-kant);
+  border-radius: 5px;
+  background: var(--color-nav-pink);
+  box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.75);
+  color: #fff;
+  font-family: "Monospac821 BT", monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.global-menu a:hover {
+  box-shadow: none;
+}
+
+/* Den side man står på */
+.global-menu .aktiv {
+  background: #fff;
+  color: #ee36b4;
+}
+
+/* ---------- Global nav (desktop) ---------- */
+
+@media (width >= 800px) {
+  /* Plads til sidebaren i venstre side */
+  body {
+    padding-left: 110px;
+  }
+
+  /* Sidebaren står fast i venstre side, ligesom bundmenuen står fast i bunden */
+  .global-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 7;
+    grid-template-columns: 1fr;
+    align-content: start; /* logo, knap og menu samlet øverst */
+    justify-items: center;
+    width: 100px;
+    height: 100vh;
+    border-right: 1px solid var(--color-nav-kant);
+    background: var(--color-nav-gul);
+  }
+
+  .menu-knap {
+    margin-top: 0;
+  }
+
+  .ikon-mobil {
+    display: none;
+  }
+
+  .ikon-desktop {
+    display: inline;
+  }
+
+  /* På desktop er listen vist fra start */
+  .global-menu {
+    display: grid;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  .global-menu a {
+    padding: 10px 4px;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  /* Klappet sammen med «: listen skjules, og pilen vender */
+  .skift .global-menu {
+    display: none;
+  }
+
+  .skift .ikon-desktop {
+    display: inline-block;
+    transform: rotate(180deg);
+  }
+}

@@ -10,19 +10,34 @@
     <!-- Fælles styling (Alec): bundmenu og design-system. butik.css er kun til denne side -->
     <link rel="stylesheet" href="css/generel.css" />
     <link rel="stylesheet" href="css/frisor.css" />
+    <link rel="stylesheet" href="css/nav.css" />
     <link rel="stylesheet" href="css/butik.css" />
     <script src="js/script.js" defer></script>
+    <script src="js/nav.js" defer></script>
   </head>
   <body>
     <header>
-      <!-- Tilbage til forsiden (gul « knap i Figma) -->
-      <nav class="tilbage">
-        <ul>
-          <li>
-            <a href="index.html">«<span class="visually-hidden"> Tilbage til forsiden</span></a>
-          </li>
+      <!-- Global nav: samme på alle sider (css/nav.css og js/nav.js). Kun class="aktiv" og aria-current skifter -->
+      <nav class="global-nav">
+        <a class="logo" href="index.html">R&amp;B<span class="visually-hidden"> Ruben og Bobby, forside</span></a>
+
+        <button class="menu-knap" type="button" aria-expanded="false" aria-controls="global-menu">
+          <span class="ikon-mobil" aria-hidden="true">☰</span>
+          <span class="ikon-desktop" aria-hidden="true">«</span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+
+        <ul class="global-menu" id="global-menu">
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="frisor.html">Frisører</a></li>
+          <li><a class="aktiv" href="butik.html" aria-current="page">Butik</a></li>
+          <li><a href="event.html">Events</a></li>
+          <li><a href="galleri.html">Galleri</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="om-os.html">Om os</a></li>
         </ul>
       </nav>
+
 
       <!-- Bundmenu med frisørerne, samme som på frisørsiderne -->
       <section id="btm-menu">
