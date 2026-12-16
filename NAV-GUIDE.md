@@ -10,7 +10,7 @@ Opdateret 16. dec på main (Ronjas liste, punkt 1–7).
   - Til venstre: farvefeltet (current paint og past paint).
   - I midten: de 7 frisører.
   - Til højre: logoet, som fører til forsiden.
-  - Overskriften "Frisører" i fanen fører til `frisor.html`.
+  - Der er ingen fælles frisørside. Hver frisør har sin egen side (`frisor1.html`, `frisor2.html` …).
 - **Farvefeltet** virker som forgrunds- og baggrundsfarven i et tegneprogram. Den øverste firkant er siden, du er på. Den nederste er siden, du kom fra (gemt i `sessionStorage`, og den er et link tilbage). Frisørsider har frisørens farve, andre sider har deres pixel-ikon på pink. Første gang er den nederste grå.
 
 ## 1. I `<head>`
@@ -46,7 +46,7 @@ Kopiér `<div class="background"></div>` og hele `<header>` fra fx `butik.html`.
     </ul>
   </nav>
   <section id="btm-menu" aria-labelledby="frisor-titel">
-    <h3 id="frisor-titel"><a href="frisor.html">Frisører</a></h3>
+    <h3 id="frisor-titel">Frisører</h3>
     <svg class="desk-bar">…</svg>
     <svg class="mobile-bar">…</svg>
     <div class="farvefelt">…</div>
@@ -87,7 +87,7 @@ Frisørsiderne har ikke en knap i menuen længere. I stedet får frisørens knap
 - **Frisør-baren** er flyttet ind i en fast boks i bunden (`#btm-menu`, se `nav.css`). Svg'erne har `preserveAspectRatio="xMinYMax slice"`, så baren bliver skåret af til højre i stedet for at blive klippet med `clip-path`. Det grå ikon (`#paintpick`) bruges ikke længere. Farvefeltet er bygget i HTML/CSS ovenpå, samme sted.
 - **Frisør-knapperne** har fået en `<title>` (Frisør 1–7), så skærmlæsere kan læse dem. `frisor4.html`–`frisor7.html` findes ikke endnu.
 - **Farverne** til farvefeltet er de samme som Sarahs farvebar: rød `#ff5055`, orange `#ffa650`, gul `#ffeb58`, grøn `#4bff50`, cyan `#49eafa`, blå `#5952f8`, lilla `#ad4cf2`. Ret dem i `js/nav.js`, hvis de ikke passer til knapperne.
-- **`frisor.html`** (Sam) har ingen knap i baren. Den får Frisører-ikonet i farvefeltet og nås via "Frisører" i fanen.
+- **`frisor.html` er slettet** (16. dec): der skal ikke være en fælles frisørside. Den var en ældre kopi af Sams side, og alt indholdet findes i `frisor3.html`. Den kan hentes tilbage fra git, hvis der bliver brug for den.
 - `.top-bar`-reglerne i `generel.css` bruges ikke længere (vinduestoppen hedder `.titel-bar`). De kan slettes.
 
 ## Til Sarah (forsiden)

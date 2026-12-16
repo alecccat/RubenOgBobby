@@ -40,7 +40,6 @@ const sider = {
   "om-os.html": { navn: "Om os", ikon: "om-os" },
   "event.html": { navn: "Events", ikon: "events" },
   "kontakt.html": { navn: "Kontakt", ikon: "kontakt" },
-  "frisor.html": { navn: "Frisører", ikon: "frisorer" },
   "frisor1.html": { navn: "Frisør 1", farve: "#ff5055" }, // rød
   "frisor2.html": { navn: "Frisør 2", farve: "#ffa650" }, // orange
   "frisor3.html": { navn: "Frisør 3", farve: "#ffeb58" }, // gul

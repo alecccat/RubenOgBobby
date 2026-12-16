@@ -272,7 +272,7 @@ body:has(#side-menu:popover-open) .menu-knap img {
   margin-inline: auto;
 }
 
-/* "Frisører" står i fanen øverst til venstre og fører til frisør-forsiden */
+/* "Frisører" står i fanen øverst til venstre */
 #btm-menu h3 {
   position: absolute;
   top: 0;
@@ -289,15 +289,6 @@ body:has(#side-menu:popover-open) .menu-knap img {
   color: var(--color-nav-kant);
 }
 
-#btm-menu h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-#btm-menu h3 a:hover,
-#btm-menu h3 a:focus-visible {
-  text-decoration: underline;
-}
 
 /* Svg'en fylder boksen. "slice" skærer resten af den lange bar væk til højre */
 .desk-bar,
