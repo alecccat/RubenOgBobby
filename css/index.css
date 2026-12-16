@@ -273,7 +273,7 @@ body {
 }
 
 /* Ronja: baggrunden står stille, når man scroller, ligesom på de andre sider.
-   Sarahs landskab ligger i et fast lag bag indholdet i stedet for på .content */
+   Baggrunden ligger i et fast lag bag indholdet i stedet for på .content */
 .content {
   background: none;
 }
@@ -284,5 +284,5 @@ body {
   z-index: -1;
   width: var(--ramme-b);
   margin-inline: auto;
-  background: #81a838 url("../images/sarah-forside-v2/landskab.webp") center top / cover no-repeat;
+  background: url("../img/idylicBG.webp") center top / cover no-repeat; /* samme billede som på de andre sider */
 }
