@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Billeder fra Ruben og Bobbys butik og salon, frisørernes klipninger og videoer fra deres YouTube-kanal." />
+    <title>Galleri – Ruben og Bobby</title>
+    <!-- Skjul siden for søgemaskiner, mens den er et skoleprojekt (tema 5, 4. dec) -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Fælles styling (Alec) og nav. galleri.css er kun til denne side -->
+    <link rel="icon" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/generel.css" />
+    <link rel="stylesheet" href="css/frisor.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/galleri.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <!-- Vinduet i vinduet: himmel og græs bag indholdet på mobil (på desktop er body selve vinduet, se nav.css) -->
+    <div class="background"></div>
+    <header>
+      <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
+      <nav>
+        <section class="top-bar">
+          <a class="logo" href="index.html"><img src="img/pixel/logo-sky.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
+
+          <button popovertarget="side-menu" type="button">
+            <img src="img/navbarmin.svg" alt="Vis og skjul menu" />
+          </button>
+        </section>
+
+        <div id="side-menu" popover>
+          <div class="menu-item">
+            <a href="index.html">
+              <img class="ikon-hvid" src="img/pixel/forside-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/forside-pink.webp" alt="" />
+              <span class="visually-hidden">Forside</span>
+            </a>
+            <p aria-hidden="true">Forside</p>
+          </div>
+          <div class="menu-item">
+            <a href="frisor.html">
+              <img class="ikon-hvid" src="img/pixel/frisorer-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/frisorer-pink.webp" alt="" />
+              <span class="visually-hidden">Frisører</span>
+            </a>
+            <p aria-hidden="true">Frisører</p>
+          </div>
+          <div class="menu-item">
+            <a href="butik.html">
+              <img class="ikon-hvid" src="img/pixel/butik-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/butik-pink.webp" alt="" />
+              <span class="visually-hidden">Butik</span>
+            </a>
+            <p aria-hidden="true">Butik</p>
+          </div>
+          <div class="menu-item">
+            <a href="galleri.html" class="aktiv" aria-current="page">
+              <img class="ikon-hvid" src="img/pixel/galleri-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/galleri-pink.webp" alt="" />
+              <span class="visually-hidden">Galleri</span>
+            </a>
+            <p aria-hidden="true">Galleri</p>
+          </div>
+          <div class="menu-item">
+            <a href="om-os.html">
+              <img class="ikon-hvid" src="img/pixel/om-os-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/om-os-pink.webp" alt="" />
+              <span class="visually-hidden">Om os</span>
+            </a>
+            <p aria-hidden="true">Om os</p>
+          </div>
+          <div class="menu-item">
+            <a href="event.html">
+              <img class="ikon-hvid" src="img/pixel/events-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/events-pink.webp" alt="" />
+              <span class="visually-hidden">Events</span>
+            </a>
+            <p aria-hidden="true">Events</p>
+          </div>
+          <div class="menu-item">
+            <a href="kontakt.html">
+              <img class="ikon-hvid" src="img/pixel/kontakt-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/kontakt-pink.webp" alt="" />
+              <span class="visually-hidden">Kontakt</span>
+            </a>
+            <p aria-hidden="true">Kontakt</p>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="galleri">
+      <!-- 1. Billeder fra butikken -->
+      <section class="galleri-butik container">
+        <h1>Billeder fra butikken</h1>
+        <p>Tryk på et billede for at se det større.</p>
+        <div class="galleri-liste">
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-1">
+            <img src="img/butik/turtlecade-arkade.webp" alt="Arkademaskinen Turtlecade i blåt lys" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-1" popover>
+            <img src="img/butik/turtlecade-arkade.webp" alt="Arkademaskinen Turtlecade i blåt lys" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-1" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-2">
+            <img src="img/butik/flipperspil-og-plakater.webp" alt="Flipperspil og plakater fra flipperautomater" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-2" popover>
+            <img src="img/butik/flipperspil-og-plakater.webp" alt="Flipperspil og plakater fra flipperautomater" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-2" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-3">
+            <img src="img/butik/street-fighter-arkade.webp" alt="Arkademaskine med Street Fighter II Champion Edition" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-3" popover>
+            <img src="img/butik/street-fighter-arkade.webp" alt="Arkademaskine med Street Fighter II Champion Edition" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-3" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-4">
+            <img src="img/butik/vitrine-med-spil.webp" alt="Glasmontre med gamle spil og konsoller" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-4" popover>
+            <img src="img/butik/vitrine-med-spil.webp" alt="Glasmontre med gamle spil og konsoller" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-4" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-5">
+            <img src="img/butik/hylder-med-spil.webp" alt="Hylder fyldt med retrospil" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-5" popover>
+            <img src="img/butik/hylder-med-spil.webp" alt="Hylder fyldt med retrospil" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-5" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-6">
+            <img src="img/butik/gammel-computer-med-dinosaur.webp" alt="Gammel computer med legetøjsdinosaurer ovenpå" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-6" popover>
+            <img src="img/butik/gammel-computer-med-dinosaur.webp" alt="Gammel computer med legetøjsdinosaurer ovenpå" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-6" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-7">
+            <img src="img/butik/he-man-figurer.webp" alt="Actionfigurer fra He-Man på en hylde" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-7" popover>
+            <img src="img/butik/he-man-figurer.webp" alt="Actionfigurer fra He-Man på en hylde" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-7" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-8">
+            <img src="img/butik/legetoejsfort.webp" alt="Legetøjsfort med actionfigurer" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-8" popover>
+            <img src="img/butik/legetoejsfort.webp" alt="Legetøjsfort med actionfigurer" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-8" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-9">
+            <img src="img/butik/space-robot-legetoej.webp" alt="Space Robot-legetøj i original æske" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-9" popover>
+            <img src="img/butik/space-robot-legetoej.webp" alt="Space Robot-legetøj i original æske" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-9" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-10">
+            <img src="img/butik/lcd-spil.webp" alt="Gamle LCD-spil på en hylde" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-10" popover>
+            <img src="img/butik/lcd-spil.webp" alt="Gamle LCD-spil på en hylde" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-10" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-11">
+            <img src="img/butik/haandholdte-spil.webp" alt="Håndholdte elektroniske spil fra 80erne" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-11" popover>
+            <img src="img/butik/haandholdte-spil.webp" alt="Håndholdte elektroniske spil fra 80erne" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-11" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-12">
+            <img src="img/butik/tv-med-kassettebaandoptager.webp" alt="Lille tv med indbygget kassettebåndoptager" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-12" popover>
+            <img src="img/butik/tv-med-kassettebaandoptager.webp" alt="Lille tv med indbygget kassettebåndoptager" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-12" popovertargetaction="hide">Luk</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Salonen og frisørernes klipninger -->
+      <section class="galleri-salon container">
+        <h2>Salonen og frisørerne</h2>
+        <div class="galleri-liste">
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-13">
+            <img src="img/butik/facaden.webp" alt="Facaden med Ruben og Bobby-skiltet og frisørskiltet" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-13" popover>
+            <img src="img/butik/facaden.webp" alt="Facaden med Ruben og Bobby-skiltet og frisørskiltet" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-13" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-14">
+            <img src="img/butik/holdet-foran-butikken.webp" alt="Holdet bag Ruben og Bobby foran butikken" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-14" popover>
+            <img src="img/butik/holdet-foran-butikken.webp" alt="Holdet bag Ruben og Bobby foran butikken" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-14" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-15">
+            <img src="img/butik/salonen.webp" alt="Salonen med frisørstole" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-15" popover>
+            <img src="img/butik/salonen.webp" alt="Salonen med frisørstole" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-15" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-16">
+            <img src="img/butik/salon-med-tv.webp" alt="Salonen med gamle fjernsyn og planter" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-16" popover>
+            <img src="img/butik/salon-med-tv.webp" alt="Salonen med gamle fjernsyn og planter" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-16" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-17">
+            <img src="img/butik/salonen-med-frisoerstol.webp" alt="Frisørstol foran spejl med retro-ting på hylderne" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-17" popover>
+            <img src="img/butik/salonen-med-frisoerstol.webp" alt="Frisørstol foran spejl med retro-ting på hylderne" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-17" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-18">
+            <img src="img/kiagal1.webp" alt="Klipning af Kira: rødt hår med pink pandehår" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-18" popover>
+            <img src="img/kiagal1.webp" alt="Klipning af Kira: rødt hår med pink pandehår" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-18" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-19">
+            <img src="img/kiragal2.webp" alt="Klipning af Kira: kort mørkt hår med lys lok foran" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-19" popover>
+            <img src="img/kiragal2.webp" alt="Klipning af Kira: kort mørkt hår med lys lok foran" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-19" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-20">
+            <img src="img/kiragal3.webp" alt="Klipning af Kira: kort, krøllet hår" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-20" popover>
+            <img src="img/kiragal3.webp" alt="Klipning af Kira: kort, krøllet hår" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-20" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-21">
+            <img src="img/markogal1.webp" alt="Klipning af Marko: gult hår med pandehår" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-21" popover>
+            <img src="img/markogal1.webp" alt="Klipning af Marko: gult hår med pandehår" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-21" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-22">
+            <img src="img/markogal2.webp" alt="Klipning af Marko: sort hår med barberede sider" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-22" popover>
+            <img src="img/markogal2.webp" alt="Klipning af Marko: sort hår med barberede sider" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-22" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-23">
+            <img src="img/markogal3.webp" alt="Klipning af Marko: kort, lyst hår" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-23" popover>
+            <img src="img/markogal3.webp" alt="Klipning af Marko: kort, lyst hår" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-23" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-24">
+            <img src="img/samgal1.webp" alt="Klipning af Sam: mørkerødt krøllet hår" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-24" popover>
+            <img src="img/samgal1.webp" alt="Klipning af Sam: mørkerødt krøllet hår" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-24" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-25">
+            <img src="img/samgal2.webp" alt="Klipning af Sam: kort orange hår" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-25" popover>
+            <img src="img/samgal2.webp" alt="Klipning af Sam: kort orange hår" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-25" popovertargetaction="hide">Luk</button>
+          </div>
+          <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
+          <button class="galleri-knap" type="button" popovertarget="stort-26">
+            <img src="img/samgal3.webp" alt="Klipning af Sam: langt, krøllet shag" loading="lazy" />
+          </button>
+          <div class="stort-billede" id="stort-26" popover>
+            <img src="img/samgal3.webp" alt="Klipning af Sam: langt, krøllet shag" loading="lazy" />
+            <button class="luk-knap" type="button" popovertarget="stort-26" popovertargetaction="hide">Luk</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Videoer fra Ruben og Bobbys YouTube-kanal -->
+      <section class="galleri-video container">
+        <h2>Video</h2>
+        <div class="video-liste">
+          <iframe src="https://www.youtube-nocookie.com/embed/YEkZiKGtoDE" title="Ruben og Bobby - Frisør, retrospil og legetøjsbutik på Nørrebro og Vesterbro" loading="lazy" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/P7IvxVAHSIo" title="Frisører i Ruben og Bobby 2023" loading="lazy" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/00eprdpT7NI" title="Glenn-Land Arkade Marathon konkurrence" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <!-- 4. Sociale medier -->
+      <aside class="galleri-some container">
+        <h2>Se mere på vores sociale medier</h2>
+        <ul class="some-liste">
+          <li><a href="https://www.tiktok.com/@rubenogbobby"><img src="img/pixel/tiktok.webp" alt="" />TikTok</a></li>
+          <li><a href="https://www.instagram.com/rubenogbobby/"><img src="img/pixel/instagram.webp" alt="" />Instagram</a></li>
+          <li><a href="https://www.facebook.com/rubenogbobby/"><img src="img/pixel/facebook.webp" alt="" />Facebook</a></li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Dette er et studieprojekt for MMD</p>
+    </footer>
+  </body>
+</html>
