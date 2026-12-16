@@ -263,10 +263,11 @@ body {
   background: var(--color-baggrund);
   background-attachment: fixed;
 }
-@media (min-width: 1000px) {
-  .mobile-site {
-    max-width: var(--ramme-b);
-    margin-inline: auto;
-    border-inline: var(--ramme-kant) solid var(--color-nav-kant);
-  }
+/* Forsiden fylder hele rammen, ligesom de andre sider (Sarahs layout skalerer med cqw) */
+.mobile-site {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ramme-b);
+  margin-inline: auto;
+  border-inline: var(--ramme-kant) solid var(--color-nav-kant);
 }

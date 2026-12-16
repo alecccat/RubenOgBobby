@@ -38,12 +38,12 @@ html {
   --color-titel: linear-gradient(180deg, #fbfb9a 0%, #f5f56f 12%, #f4b037 55%, #f07c27 100%); /* gammel vinduestop */
 
   --titel-h: 44px; /* højden på vinduestoppen */
-  --ramme-b: 100%; /* rammens bredde: hele skærmen på mobil */
-  --ramme-kant: 3px;
+  --ramme-b: min(100%, 960px); /* rammens bredde: hele skærmen, højst 960px */
+  --ramme-kant: clamp(3px, 0.6vw, 6px); /* tykkere kant på store skærme, uden hop */
   --ramme-x: calc((100% - var(--ramme-b)) / 2 + var(--ramme-kant)); /* rammens venstre kant */
   --indhold-b: 850px; /* mains bredde (som Alecs main) */
-  --bar-h: 120px; /* højden på Frisør-baren */
-  --bar-b: min(100% - 2rem, var(--indhold-b) - 2rem); /* lige så bred som boksene */
+  --bar-h: clamp(105px, 10vw + 70px, 150px); /* Frisør-baren vokser jævnt med skærmen */
+  --bar-b: calc(var(--ramme-b) - 2 * var(--ramme-kant)); /* hele rammens bredde */
 }
 
 /* Tekst kun til skærmlæsere (fra skabelonen i tema 4) */
@@ -82,6 +82,11 @@ main {
   padding-top: 1rem;
 }
 
+/* Plads til menufanen, så den ikke dækker den første boks */
+main:not(.content) {
+  padding-top: calc(36px + 0.75rem);
+}
+
 footer {
   height: auto;
 }
@@ -95,7 +100,7 @@ footer {
   right: 0;
   z-index: 20;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end; /* tilbage og frem til højre */
   align-items: center;
   width: var(--ramme-b);
   height: var(--titel-h);
@@ -139,6 +144,40 @@ footer {
   box-shadow: none;
 }
 
+/* ---------- Menuknappen: hænger under vinduestoppen som et tøjmærke ---------- */
+
+.menu-knap {
+  position: fixed;
+  top: var(--titel-h);
+  left: var(--ramme-x);
+  z-index: 19;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-nav-kant);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%); /* Alecs gule fane */
+  box-shadow: 1px 2px 2px 0 rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.menu-knap img {
+  width: 22px;
+  height: 22px;
+}
+
+.menu-knap:hover {
+  filter: brightness(1.1);
+}
+
+/* Når menuen er åben, hænger fanen ved siden af den (65px er menuens bredde) */
+body:has(#side-menu:popover-open) .menu-knap {
+  left: calc(var(--ramme-x) + 65px);
+}
+
 /* Menuknappen viser en streg, når menuen er åben (som Alecs knap) */
 body:has(#side-menu:popover-open) .menu-knap img {
   content: url("../img/minimizeicon.svg");
@@ -166,29 +205,17 @@ body:has(#side-menu:popover-open) .menu-knap img {
   display: block;
 }
 
-/* ---------- Menuen: hænger ned under vinduestoppen som et tøjmærke ---------- */
+/* ---------- Menuen: Alecs sidebar fra vinduestoppen ned til Frisør-baren ---------- */
 
 #side-menu {
   top: var(--titel-h);
-  bottom: auto;
+  bottom: var(--bar-h);
   left: var(--ramme-x);
   height: auto;
-  padding: 6px 0 12px;
+  padding: 4px 0 0;
   border-top: 0;
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 5px 0;
   list-style: none;
-}
-
-/* Hullet i mærket */
-#side-menu::before {
-  content: "";
-  display: block;
-  width: 10px;
-  height: 10px;
-  margin: 0 auto;
-  border: 2px solid var(--color-nav-kant);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.7);
 }
 
 /* Knapperne er ikke gennemsigtige, så baggrunden ikke skinner igennem */
@@ -287,7 +314,7 @@ body:has(#side-menu:popover-open) .menu-knap img {
   padding-left: 8px;
   font-family: "Monospac821 BT", monospace;
   font-weight: 700;
-  font-size: 12px;
+  font-size: clamp(10px, 38 * var(--s), 14px); /* vokser med baren */
   letter-spacing: 0;
   color: var(--color-nav-kant);
 }
@@ -343,14 +370,6 @@ body:has(#side-menu:popover-open) .menu-knap img {
 /* ---------- Tablet: brede frisør-knapper ---------- */
 
 @media (width >= 700px) {
-  html {
-    --bar-h: 150px;
-  }
-
-  #btm-menu .bar-titel {
-    font-size: 14px;
-  }
-
   .desk-bar {
     display: block;
   }
@@ -364,8 +383,6 @@ body:has(#side-menu:popover-open) .menu-knap img {
 
 @media (width >= 1000px) {
   html {
-    --ramme-b: 960px;
-    --ramme-kant: 6px;
     --indhold-b: 680px; /* boksene er ca. 80 % af Alecs 850px */
   }
 
@@ -373,13 +390,10 @@ body:has(#side-menu:popover-open) .menu-knap img {
     box-shadow: 0 0 5px 6px rgba(0, 0, 0, 0.25);
   }
 
-  #side-menu {
-    border-radius: 0 0 14px 14px;
-  }
-
   /* Mindre vinduer (bokse), som små programvinduer i Figma Hi-Fi */
   /* Sarahs forside (main.content) har sit eget layout */
   main:not(.content) {
+    padding-top: 1rem; /* boksene står i midten, så fanen er ikke i vejen */
     max-width: var(--indhold-b);
     gap: 0.6rem;
   }

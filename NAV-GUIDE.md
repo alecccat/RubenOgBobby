@@ -3,10 +3,9 @@
 Opdateret 16. dec på main (Ronjas liste, punkt 1–7).
 
 - **Rammen** går fra top til bund. På mobil fylder den hele skærmen. På desktop (1000px og bredere) er den 960px bred med orange kant i siderne og pink/gul baggrund udenom. Siden scroller som en almindelig side.
-- **Vinduestoppen** står fast øverst og ligner toppen på et gammelt vindue (gul/orange). Der er ikke noget luk-kryds.
-  - Til venstre: menuknappen. Menuen hænger ned lige under toppen som et tøjmærke, med 6 pink pixel-knapper.
-  - Til højre: tilbage og frem (`history.back()` og `history.forward()`, se `js/nav.js`).
-- **Frisør-baren** står fast i bunden på **alle** sider og er lige så bred som boksene.
+- **Vinduestoppen** står fast øverst og ligner toppen på et gammelt vindue (gul/orange). Der er ikke noget luk-kryds. Til højre er tilbage og frem (`history.back()` og `history.forward()`, se `js/nav.js`).
+- **Menuknappen** er en gul fane, der hænger under vinduestoppen i venstre side, som et tøjmærke. Menuen (Alecs sidebar med 6 pink pixel-knapper) går fra vinduestoppen ned til Frisør-baren, og fanen hænger så ved siden af den.
+- **Frisør-baren** står fast i bunden på **alle** sider og er lige så bred som rammen (hele himmel-og-græs-baggrunden). Højden vokser jævnt med skærmen (`--bar-h` med `clamp()`), så den ikke hopper. Ved 700px skifter den fra Alecs mobil-svg til desktop-svg.
   - Til venstre: farvefeltet (current paint og past paint).
   - I midten: de 7 frisører.
   - Til højre: logoet, som fører til forsiden.
@@ -34,12 +33,12 @@ Kopiér `<div class="background"></div>` og hele `<header>` fra fx `butik.html`.
 <header>
   <nav>
     <div class="titel-bar">
-      <button class="menu-knap" popovertarget="side-menu" type="button">…</button>
       <div class="historik">
         <button class="historik-knap" type="button" data-historik="tilbage">…</button>
         <button class="historik-knap" type="button" data-historik="frem">…</button>
       </div>
     </div>
+    <button class="menu-knap" popovertarget="side-menu" type="button">…</button>
     <ul id="side-menu" popover>
       <li class="menu-item"><a href="index.html">…</a><p aria-hidden="true">Forside</p></li>
       …

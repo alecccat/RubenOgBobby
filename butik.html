@@ -23,13 +23,8 @@
     <header>
       <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
       <nav>
-        <!-- Vinduestoppen: menuknap til venstre, tilbage og frem til højre (intet luk-kryds) -->
+        <!-- Vinduestoppen: tilbage og frem til højre (intet luk-kryds) -->
         <div class="titel-bar">
-          <button class="menu-knap" popovertarget="side-menu" type="button">
-            <img src="img/navbarmin.svg" alt="" />
-            <span class="visually-hidden">Vis og skjul menu</span>
-          </button>
-
           <div class="historik">
             <button class="historik-knap" type="button" data-historik="tilbage">
               <img src="img/arrow-left.svg" alt="" />
@@ -44,7 +39,13 @@
           </div>
         </div>
 
-        <!-- Sidebaren hænger ned under vinduestoppen som et tøjmærke -->
+        <!-- Menuknappen hænger under vinduestoppen som et tøjmærke -->
+        <button class="menu-knap" popovertarget="side-menu" type="button">
+          <img src="img/navbarmin.svg" alt="" />
+          <span class="visually-hidden">Vis og skjul menu</span>
+        </button>
+
+        <!-- Sidebaren starter under vinduestoppen -->
         <ul id="side-menu" popover>
           <li class="menu-item">
             <a href="index.html">
