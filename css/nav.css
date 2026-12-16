@@ -37,19 +37,14 @@ html {
 
 /* R&B-logo, linker til forsiden */
 .logo {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border: 2px solid var(--color-nav-kant);
-  border-radius: 50%;
-  background: #f5f56f;
-  color: #ee36b4;
-  font-family: "Monospac821 BT", monospace;
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-decoration: none;
-  text-shadow: 1px 1px 0 #fff;
+  display: block;
+  width: 90px;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Gul knap med ☰ på mobil og « på desktop */
@@ -130,23 +125,28 @@ html {
     padding-left: 110px;
   }
 
-  /* Sidebaren står fast i venstre side, ligesom bundmenuen står fast i bunden */
+  /* Sidebaren står fast i venstre side, ligesom bundmenuen står fast i bunden.
+     Den stopper over bundmenuen (150px), så de ikke dækker hinanden */
   .global-nav {
     position: fixed;
     top: 0;
+    bottom: 150px;
     left: 0;
     z-index: 7;
     grid-template-columns: 1fr;
     align-content: start; /* logo, knap og menu samlet øverst */
     justify-items: center;
     width: 100px;
-    height: 100vh;
     border-right: 1px solid var(--color-nav-kant);
     background: var(--color-nav-gul);
   }
 
   .menu-knap {
     margin-top: 0;
+  }
+
+  .logo {
+    width: 84px;
   }
 
   .ikon-mobil {
@@ -180,5 +180,32 @@ html {
   .skift .ikon-desktop {
     display: inline-block;
     transform: rotate(180deg);
+  }
+}
+
+/* ---------- Desktop-vindue ---------- */
+
+/* På brede skærme står sitet som et gammelt vindue midt på skærmen,
+   med pink/orange baggrund udenom, som i Figma Hi-Fi desktop */
+@media (width >= 1000px) {
+  /* html er et grid, der centrerer body (vinduet) */
+  html {
+    display: grid;
+    justify-items: center;
+    min-height: 100%;
+    background: linear-gradient(180deg, #e60f9e 0%, #f4a63a 50%, #e60f9e 100%) fixed;
+  }
+
+  /* Selve vinduet: himmel- og græsbaggrunden fra frisor.css bliver inde i body */
+  body {
+    width: 100%;
+    max-width: 912px;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Sidebaren står i vinduets venstre kant i stedet for skærmens */
+  .global-nav {
+    left: calc((100% - 912px) / 2);
   }
 }

@@ -4,6 +4,7 @@ Den globale nav (logo + menu) er ens på alle sider. Stylingen ligger i `css/nav
 
 - **Mobil:** logo og en gul ☰-knap øverst. Knappen åbner en liste med pink knapper.
 - **Desktop (800px og bredere):** gul sidebar i venstre side. «-knappen klapper menuen sammen og ud igen.
+- **Brede skærme (1000px og bredere):** sitet står som et 912px bredt "vindue" midt på skærmen med pink/orange baggrund udenom.
 - Bundmenuen med frisørerne (Alecs `#btm-menu` i `generel.css`) er uændret og står stadig nederst.
 
 ## 1. I `<head>`
@@ -24,7 +25,7 @@ Indsæt hele blokken som det første inde i `<header>` (før `#btm-menu`, hvis d
 ```html
 <!-- Global nav: samme på alle sider (css/nav.css og js/nav.js). Kun class="aktiv" og aria-current skifter -->
 <nav class="global-nav">
-  <a class="logo" href="index.html">R&amp;B<span class="visually-hidden"> Ruben og Bobby, forside</span></a>
+  <a class="logo" href="index.html"><img src="img/logo.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
 
   <button class="menu-knap" type="button" aria-expanded="false" aria-controls="global-menu">
     <span class="ikon-mobil" aria-hidden="true">☰</span>
