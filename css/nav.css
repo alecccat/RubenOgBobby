@@ -102,9 +102,15 @@ html {
 
 /* ---------- Sider uden Frisører-bar ---------- */
 
-/* Menuen går helt ned, når der ikke er en bundbar */
-body:not(:has(#btm-menu)) [popover] {
+/* Menuen går helt ned og lægger sig hen over Frisører-baren,
+   så alle 7 knapper altid kan være der */
+[popover] {
   bottom: 0;
+}
+
+/* Knapperne er ikke gennemsigtige, så baren ikke skinner igennem */
+.menu-item {
+  opacity: 1;
 }
 
 /* ---------- Desktop: vinduet i vinduet ---------- */
@@ -158,29 +164,35 @@ body:not(:has(#btm-menu)) [popover] {
   }
 
   [popover] {
-    bottom: calc(var(--vindue-y) + 150px);
-    border-radius: 0 5px 5px 0;
-  }
-
-  body:not(:has(#btm-menu)) [popover] {
     bottom: var(--vindue-y);
     border-radius: 0 5px 5px 10px;
   }
 
+  /* Indholdet står i midten af vinduet, også når der er scrollbar */
+  body {
+    scrollbar-gutter: stable both-edges;
+  }
+
+  /* Frisører-baren er lige så bred som boksene (680px) og står under dem */
+  html {
+    --indhold-b: 680px;
+    --indhold-x: calc((100vw - var(--indhold-b)) / 2 + 1rem); /* + mains padding */
+  }
+
   #btm-menu h3 {
     bottom: calc(var(--vindue-y) + 125px);
-    left: var(--vindue-x);
+    left: var(--indhold-x);
   }
 
   .desk-bar {
     bottom: var(--vindue-y);
-    left: var(--vindue-x);
-    clip-path: inset(0 calc(100% - var(--vindue-b) + 2 * var(--vindue-kant)) 0 0 round 0 0 10px 10px);
+    left: var(--indhold-x);
+    clip-path: inset(0 calc(100% - var(--indhold-b) + 2rem) 0 0 round 0 12px 0 0);
   }
 
   /* Mindre vinduer (bokse) inde i vinduet, som små programvinduer i Figma Hi-Fi */
   main {
-    max-width: 680px; /* ca. 80 % af Alecs 850px */
+    max-width: var(--indhold-b); /* 680px, ca. 80 % af Alecs 850px */
     gap: 0.6rem;
   }
 
