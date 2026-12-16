@@ -104,7 +104,7 @@ body {
 
 /* ---------- Stort billede (popover) ---------- */
 
-/* Alecs [popover] er sidebaren, så her overskrives det til et billedvindue midt på skærmen */
+/* Et lille vindue midt på skærmen med titellinje og luk-kryds, som et gammelt programvindue */
 .stort-billede[popover] {
   position: fixed;
   inset: 0;
@@ -113,41 +113,99 @@ body {
   height: fit-content;
   max-height: 90vh;
   margin: auto;
-  padding: var(--space-05);
-  border: 4px solid var(--RBStroke);
-  border-radius: 12px;
+  padding: 0;
+  border: 3px solid var(--RBStroke);
+  border-radius: 10px;
   background: #d8d8d8;
-  overflow: visible;
+  overflow: hidden;
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.5);
 }
 
 .stort-billede::backdrop {
   background: rgba(0, 0, 0, 0.6);
 }
 
-.stort-billede img {
-  max-height: calc(90vh - 4rem);
-  border-radius: 8px;
+/* Titellinjen: tekst til venstre, krydset til højre */
+.lille-titel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 4px 4px 10px;
+  border-bottom: 1px solid var(--RBStroke);
+  background: var(--color-titel);
 }
 
-/* Luk-knappen: pink knap som i menuen */
-.stort-billede[popover] .luk-knap {
-  display: block;
-  width: auto;
-  height: auto;
-  margin: var(--space-05) auto 0;
-  padding: 5px 15px;
-  border: 1px solid var(--RBStroke);
-  border-radius: 5px;
-  background: var(--color-pink);
-  box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.75);
-  color: #fff;
+.lille-titel p {
+  margin: 0;
   font-family: "Monospac821 BT", monospace;
   font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0;
 }
 
-.stort-billede[popover] .luk-knap:active {
-  transform: translateY(2px);
-  box-shadow: none;
+/* Luk-krydset: rød-orange knap som i et gammelt vindue */
+.stort-billede .luk-kryds {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #b8340f;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fbb08c 0%, #ee5a2a 45%, #d83c12 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stort-billede .luk-kryds:hover {
+  filter: brightness(1.15);
+}
+
+/* Klik: knappen trykkes ned */
+.stort-billede .luk-kryds:active,
+.bladre-knap:active {
+  transform: translateY(1px);
+}
+
+/* Selve billedet */
+.stort-billede > img {
+  max-height: calc(90vh - 6rem);
+  margin: var(--space-05) var(--space-05) 0;
+  border-radius: 6px;
+}
+
+/* Forrige og næste billede */
+.bladre {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-05);
+}
+
+.bladre-knap {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--RBStroke);
+  border-radius: 6px;
+  background: radial-gradient(69.1% 69.08% at 50% 50%, #f7d342 40.38%, #f07c27 100%);
+  box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.bladre-knap img {
+  width: 20px;
+  height: 20px;
+}
+
+.bladre-knap:hover {
+  filter: brightness(1.15);
 }
 
 /* ---------- 3. Video ---------- */

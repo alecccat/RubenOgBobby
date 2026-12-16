@@ -14,9 +14,11 @@ document.querySelectorAll(".historik-knap").forEach((knap) => {
       history.forward();
     }
   });
+});
 
-  // Hvis Alecs pil (img/arrow-left.svg eller arrow-right.svg) ikke findes endnu,
-  // vises en pil skrevet med tekst i stedet
+// Hvis Alecs pile (img/arrow-left.svg og arrow-right.svg) ikke findes endnu,
+// vises en pil skrevet med tekst i stedet (også i galleriets billedvindue)
+document.querySelectorAll(".historik-knap, .bladre-knap").forEach((knap) => {
   const pil = knap.querySelector("img");
   const mangler = () => knap.classList.add("mangler");
   pil.addEventListener("error", mangler);

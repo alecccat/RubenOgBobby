@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/galleri.css" />
     <script src="js/script.js" defer></script>
     <script src="js/nav.js" defer></script>
+    <script src="js/galleri.js" defer></script>
   </head>
   <body>
     <!-- Vinduet i vinduet: himmel og græs bag indholdet på mobil (på desktop er body selve vinduet, se nav.css) -->
@@ -190,96 +191,324 @@
             <img src="img/butik/turtlecade-arkade.webp" alt="Arkademaskinen Turtlecade i blåt lys" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-1" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 1 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-1" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/turtlecade-arkade.webp" alt="Arkademaskinen Turtlecade i blåt lys" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-1" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-26">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-2">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-2">
             <img src="img/butik/flipperspil-og-plakater.webp" alt="Flipperspil og plakater fra flipperautomater" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-2" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 2 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-2" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/flipperspil-og-plakater.webp" alt="Flipperspil og plakater fra flipperautomater" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-2" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-1">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-3">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-3">
             <img src="img/butik/street-fighter-arkade.webp" alt="Arkademaskine med Street Fighter II Champion Edition" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-3" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 3 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-3" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/street-fighter-arkade.webp" alt="Arkademaskine med Street Fighter II Champion Edition" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-3" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-2">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-4">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-4">
             <img src="img/butik/vitrine-med-spil.webp" alt="Glasmontre med gamle spil og konsoller" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-4" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 4 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-4" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/vitrine-med-spil.webp" alt="Glasmontre med gamle spil og konsoller" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-4" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-3">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-5">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-5">
             <img src="img/butik/hylder-med-spil.webp" alt="Hylder fyldt med retrospil" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-5" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 5 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-5" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/hylder-med-spil.webp" alt="Hylder fyldt med retrospil" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-5" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-4">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-6">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-6">
             <img src="img/butik/gammel-computer-med-dinosaur.webp" alt="Gammel computer med legetøjsdinosaurer ovenpå" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-6" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 6 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-6" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/gammel-computer-med-dinosaur.webp" alt="Gammel computer med legetøjsdinosaurer ovenpå" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-6" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-5">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-7">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-7">
             <img src="img/butik/he-man-figurer.webp" alt="Actionfigurer fra He-Man på en hylde" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-7" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 7 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-7" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/he-man-figurer.webp" alt="Actionfigurer fra He-Man på en hylde" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-7" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-6">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-8">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-8">
             <img src="img/butik/legetoejsfort.webp" alt="Legetøjsfort med actionfigurer" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-8" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 8 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-8" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/legetoejsfort.webp" alt="Legetøjsfort med actionfigurer" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-8" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-7">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-9">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-9">
             <img src="img/butik/space-robot-legetoej.webp" alt="Space Robot-legetøj i original æske" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-9" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 9 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-9" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/space-robot-legetoej.webp" alt="Space Robot-legetøj i original æske" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-9" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-8">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-10">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-10">
             <img src="img/butik/lcd-spil.webp" alt="Gamle LCD-spil på en hylde" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-10" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 10 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-10" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/lcd-spil.webp" alt="Gamle LCD-spil på en hylde" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-10" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-9">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-11">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-11">
             <img src="img/butik/haandholdte-spil.webp" alt="Håndholdte elektroniske spil fra 80erne" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-11" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 11 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-11" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/haandholdte-spil.webp" alt="Håndholdte elektroniske spil fra 80erne" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-11" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-10">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-12">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-12">
             <img src="img/butik/tv-med-kassettebaandoptager.webp" alt="Lille tv med indbygget kassettebåndoptager" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-12" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 12 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-12" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/tv-med-kassettebaandoptager.webp" alt="Lille tv med indbygget kassettebåndoptager" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-12" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-11">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-13">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -293,112 +522,378 @@
             <img src="img/butik/facaden.webp" alt="Facaden med Ruben og Bobby-skiltet og frisørskiltet" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-13" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 13 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-13" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/facaden.webp" alt="Facaden med Ruben og Bobby-skiltet og frisørskiltet" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-13" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-12">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-14">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-14">
             <img src="img/butik/holdet-foran-butikken.webp" alt="Holdet bag Ruben og Bobby foran butikken" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-14" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 14 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-14" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/holdet-foran-butikken.webp" alt="Holdet bag Ruben og Bobby foran butikken" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-14" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-13">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-15">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-15">
             <img src="img/butik/salonen.webp" alt="Salonen med frisørstole" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-15" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 15 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-15" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/salonen.webp" alt="Salonen med frisørstole" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-15" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-14">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-16">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-16">
             <img src="img/butik/salon-med-tv.webp" alt="Salonen med gamle fjernsyn og planter" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-16" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 16 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-16" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/salon-med-tv.webp" alt="Salonen med gamle fjernsyn og planter" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-16" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-15">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-17">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-17">
             <img src="img/butik/salonen-med-frisoerstol.webp" alt="Frisørstol foran spejl med retro-ting på hylderne" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-17" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 17 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-17" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/butik/salonen-med-frisoerstol.webp" alt="Frisørstol foran spejl med retro-ting på hylderne" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-17" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-16">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-18">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-18">
             <img src="img/kiagal1.webp" alt="Klipning af Kira: rødt hår med pink pandehår" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-18" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 18 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-18" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/kiagal1.webp" alt="Klipning af Kira: rødt hår med pink pandehår" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-18" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-17">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-19">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-19">
             <img src="img/kiragal2.webp" alt="Klipning af Kira: kort mørkt hår med lys lok foran" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-19" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 19 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-19" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/kiragal2.webp" alt="Klipning af Kira: kort mørkt hår med lys lok foran" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-19" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-18">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-20">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-20">
             <img src="img/kiragal3.webp" alt="Klipning af Kira: kort, krøllet hår" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-20" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 20 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-20" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/kiragal3.webp" alt="Klipning af Kira: kort, krøllet hår" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-20" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-19">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-21">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-21">
             <img src="img/markogal1.webp" alt="Klipning af Marko: gult hår med pandehår" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-21" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 21 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-21" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/markogal1.webp" alt="Klipning af Marko: gult hår med pandehår" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-21" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-20">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-22">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-22">
             <img src="img/markogal2.webp" alt="Klipning af Marko: sort hår med barberede sider" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-22" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 22 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-22" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/markogal2.webp" alt="Klipning af Marko: sort hår med barberede sider" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-22" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-21">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-23">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-23">
             <img src="img/markogal3.webp" alt="Klipning af Marko: kort, lyst hår" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-23" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 23 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-23" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/markogal3.webp" alt="Klipning af Marko: kort, lyst hår" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-23" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-22">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-24">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-24">
             <img src="img/samgal1.webp" alt="Klipning af Sam: mørkerødt krøllet hår" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-24" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 24 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-24" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/samgal1.webp" alt="Klipning af Sam: mørkerødt krøllet hår" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-24" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-23">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-25">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-25">
             <img src="img/samgal2.webp" alt="Klipning af Sam: kort orange hår" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-25" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 25 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-25" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/samgal2.webp" alt="Klipning af Sam: kort orange hår" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-25" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-24">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-26">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
           <!-- Klik på billedet: popover med det store billede (som popover-menuen fra tema 4) -->
           <button class="galleri-knap" type="button" popovertarget="stort-26">
             <img src="img/samgal3.webp" alt="Klipning af Sam: langt, krøllet shag" loading="lazy" />
           </button>
           <div class="stort-billede" id="stort-26" popover>
+            <!-- Lille vindue: titellinje med luk-kryds, billedet og knapper til forrige/næste -->
+            <div class="lille-titel">
+              <p>Billede 26 af 26</p>
+              <button class="luk-kryds" type="button" popovertarget="stort-26" popovertargetaction="hide">
+                <span aria-hidden="true">&#10005;</span>
+                <span class="visually-hidden">Luk</span>
+              </button>
+            </div>
             <img src="img/samgal3.webp" alt="Klipning af Sam: langt, krøllet shag" loading="lazy" />
-            <button class="luk-knap" type="button" popovertarget="stort-26" popovertargetaction="hide">Luk</button>
+            <div class="bladre">
+              <button class="bladre-knap" type="button" data-til="stort-25">
+                <img src="img/arrow-left.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+                <span class="visually-hidden">Forrige billede</span>
+              </button>
+              <button class="bladre-knap" type="button" data-til="stort-1">
+                <img src="img/arrow-right.svg" alt="" />
+                <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+                <span class="visually-hidden">Næste billede</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>

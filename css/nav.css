@@ -158,11 +158,11 @@ body:has(#side-menu:popover-open) .menu-knap img {
   text-shadow: 0 0 2px var(--color-nav-kant);
 }
 
-.historik-knap.mangler img {
+.mangler img {
   display: none;
 }
 
-.historik-knap.mangler .pil-reserve {
+.mangler .pil-reserve {
   display: block;
 }
 
