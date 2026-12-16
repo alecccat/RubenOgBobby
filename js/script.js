@@ -9,7 +9,7 @@ document.querySelectorAll(".expand-btn").forEach((button) => {
 
     icon.src = isExpanded ? "img/minimizeicon.svg" : "img/expandicon.svg";
 
-    icon.alt = isExpanded ? "Minimize" : "Expand";
+    icon.alt = isExpanded ? "Fold sammen" : "Fold ud";
   });
 });
 

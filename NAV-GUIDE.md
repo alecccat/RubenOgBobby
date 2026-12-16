@@ -46,7 +46,7 @@ Kopiér `<div class="background"></div>` og hele `<header>` fra fx `butik.html`.
     </ul>
   </nav>
   <section id="btm-menu" aria-labelledby="frisor-titel">
-    <h3 id="frisor-titel">Frisører</h3>
+    <p class="bar-titel" id="frisor-titel">Frisører</p>
     <svg class="desk-bar">…</svg>
     <svg class="mobile-bar">…</svg>
     <div class="farvefelt">…</div>

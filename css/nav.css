@@ -272,9 +272,11 @@ body:has(#side-menu:popover-open) .menu-knap img {
   margin-inline: auto;
 }
 
-/* "Frisører" står i fanen øverst til venstre */
-#btm-menu h3 {
+/* "Frisører" står i fanen øverst til venstre. Det er et afsnit, ikke en overskrift,
+   fordi baren står før sidens h1 */
+#btm-menu .bar-titel {
   position: absolute;
+  z-index: 7; /* over svg'en */
   top: 0;
   bottom: auto;
   left: 0;
@@ -286,6 +288,7 @@ body:has(#side-menu:popover-open) .menu-knap img {
   font-family: "Monospac821 BT", monospace;
   font-weight: 700;
   font-size: 12px;
+  letter-spacing: 0;
   color: var(--color-nav-kant);
 }
 
@@ -344,7 +347,7 @@ body:has(#side-menu:popover-open) .menu-knap img {
     --bar-h: 150px;
   }
 
-  #btm-menu h3 {
+  #btm-menu .bar-titel {
     font-size: 14px;
   }
 
