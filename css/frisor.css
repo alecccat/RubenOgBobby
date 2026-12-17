@@ -1,8 +1,7 @@
 @font-face {
   font-family: "Monospac821 BT";
-  src:
-    url("/fonts/MONOSPACE821BOLDBT.woff2") format("woff2"),
-    url("/fonts/MONOSPACE821BOLDBT.woff") format("woff");
+  /* Relativ sti til TTF-filen (woff-filerne findes ikke). Ens på alle sider, se nav.css */
+  src: url("../fonts/MONOSPACE821BOLDBT.TTF") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -10,7 +9,8 @@
 
 @font-face {
   font-family: "DotGothic16";
-  src: url("/RubenOgBobby/fonts/DotGothic16-Regular.ttf") format("truetype");
+  /* Relativ sti, så den virker både med Live Server og på GitHub Pages */
+  src: url("../fonts/DotGothic16-Regular.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;

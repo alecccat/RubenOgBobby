@@ -9,23 +9,8 @@ document.querySelectorAll(".expand-btn").forEach((button) => {
 
     icon.src = isExpanded ? "img/minimizeicon.svg" : "img/expandicon.svg";
 
-    icon.alt = isExpanded ? "Minimize" : "Expand";
+    icon.alt = isExpanded ? "Fold sammen" : "Fold ud";
   });
 });
 
-const menuLinks = {
-  "forside-btn": "#forside",
-  "butik-btn": "#butik",
-  "galleri-btn": "#galleri",
-  "om-mig-btn": "#om-mig",
-  "arbejde-btn": "#arbejde",
-  "musik-btn": "#musik",
-  "events-btn": "#events",
-  "kontakt-btn": "#kontakt",
-};
-
-Object.entries(menuLinks).forEach(([buttonId, url]) => {
-  document.getElementById(buttonId).addEventListener("click", () => {
-    window.location.href = url;
-  });
-});
+// Menuen bruger nu rigtige links (a href) i stedet for knapper, se nav.css

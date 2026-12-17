@@ -1,16 +1,274 @@
 <!doctype html>
 <html lang="da">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ruben og Bobby – Responsiv forside</title>
+    <meta name="description" content="Ruben og Bobby er en frisør og retrobutik på Nørrebro og Vesterbro. Book tid, se merch og retroting, events og kontakt." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <link rel="stylesheet" href="css/generel.css" />
+    <!-- Fælles nav og vindue (Ronja). Skal stå før index.css -->
+    <link rel="stylesheet" href="css/nav.css" />
+    <script src="js/nav.js" defer></script>
+    <link rel="stylesheet" href="css/index.css" />
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" />
   </head>
   <body>
-    <header></header>
-    <main></main>
-    <footer>
-      <p>Dette er et studieprojekt for MMD</p>
-    </footer>
+    <header>
+      <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
+      <nav>
+        <!-- Vinduestoppen: tilbage og frem til højre (intet luk-kryds) -->
+        <div class="titel-bar">
+          <div class="historik">
+            <button class="historik-knap" type="button" data-historik="tilbage">
+              <img src="img/arrow-left.svg" alt="" />
+              <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+              <span class="visually-hidden">Tilbage</span>
+            </button>
+            <button class="historik-knap" type="button" data-historik="frem">
+              <img src="img/arrow-right.svg" alt="" />
+              <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+              <span class="visually-hidden">Frem</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Menuknappen hænger under vinduestoppen som et tøjmærke -->
+        <button class="menu-knap" popovertarget="side-menu" type="button">
+          <img src="img/navbarmin.svg" alt="" />
+          <span class="visually-hidden">Vis og skjul menu</span>
+        </button>
+
+        <!-- Sidebaren starter under vinduestoppen -->
+        <ul id="side-menu" popover>
+          <li class="menu-item">
+            <a href="index.html" class="aktiv" aria-current="page">
+              <img class="ikon-hvid" src="img/pixel/forside-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/forside-pink.webp" alt="" />
+              <span class="visually-hidden">Forside</span>
+            </a>
+            <p aria-hidden="true">Forside</p>
+          </li>
+          <li class="menu-item">
+            <a href="butik.html">
+              <img class="ikon-hvid" src="img/pixel/butik-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/butik-pink.webp" alt="" />
+              <span class="visually-hidden">Butik</span>
+            </a>
+            <p aria-hidden="true">Butik</p>
+          </li>
+          <li class="menu-item">
+            <a href="galleri.html">
+              <img class="ikon-hvid" src="img/pixel/galleri-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/galleri-pink.webp" alt="" />
+              <span class="visually-hidden">Galleri</span>
+            </a>
+            <p aria-hidden="true">Galleri</p>
+          </li>
+          <li class="menu-item">
+            <a href="om-os.html">
+              <img class="ikon-hvid" src="img/pixel/om-os-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/om-os-pink.webp" alt="" />
+              <span class="visually-hidden">Om os</span>
+            </a>
+            <p aria-hidden="true">Om os</p>
+          </li>
+          <li class="menu-item">
+            <a href="event.html">
+              <img class="ikon-hvid" src="img/pixel/events-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/events-pink.webp" alt="" />
+              <span class="visually-hidden">Events</span>
+            </a>
+            <p aria-hidden="true">Events</p>
+          </li>
+          <li class="menu-item">
+            <a href="kontakt.html">
+              <img class="ikon-hvid" src="img/pixel/kontakt-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/kontakt-pink.webp" alt="" />
+              <span class="visually-hidden">Kontakt</span>
+            </a>
+            <p aria-hidden="true">Kontakt</p>
+          </li>
+          <div class="filler"></div>
+        </ul>
+      </nav>
+
+      <!-- Frisør-baren: på alle sider. Farvefeltet til venstre, frisørerne i midten, logoet til højre -->
+      <section id="btm-menu" aria-labelledby="frisor-titel">
+        <p class="bar-titel" id="frisor-titel">Frisører</p>
+        <svg class="desk-bar" viewBox="0 0 3499 406" preserveAspectRatio="xMinYMax slice">
+          <use href="img/btmbarDesk.svg#btmbar"></use>
+          <a href="frisor1.html">
+            <title>Frisør 1</title>
+            <use href="img/btmbarDesk.svg#Frisor1"></use>
+          </a>
+          <a href="frisor2.html">
+            <title>Frisør 2</title>
+            <use href="img/btmbarDesk.svg#Frisor2"></use>
+          </a>
+          <a href="frisor3.html">
+            <title>Frisør 3</title>
+            <use href="img/btmbarDesk.svg#Frisor3"></use>
+          </a>
+          <a href="frisor4.html">
+            <title>Frisør 4</title>
+            <use href="img/btmbarDesk.svg#Frisor4"></use>
+          </a>
+          <a href="frisor5.html">
+            <title>Frisør 5</title>
+            <use href="img/btmbarDesk.svg#Frisor5"></use>
+          </a>
+          <a href="frisor6.html">
+            <title>Frisør 6</title>
+            <use href="img/btmbarDesk.svg#Frisor6"></use>
+          </a>
+          <a href="frisor7.html">
+            <title>Frisør 7</title>
+            <use href="img/btmbarDesk.svg#Frisor7"></use>
+          </a>
+        </svg>
+        <svg class="mobile-bar" viewBox="0 0 3499 406" preserveAspectRatio="xMinYMax slice">
+          <use href="img/btmbarMob.svg#btmbar"></use>
+          <a href="frisor1.html">
+            <title>Frisør 1</title>
+            <use href="img/btmbarMob.svg#Frisor1"></use>
+          </a>
+          <a href="frisor2.html">
+            <title>Frisør 2</title>
+            <use href="img/btmbarMob.svg#Frisor2"></use>
+          </a>
+          <a href="frisor3.html">
+            <title>Frisør 3</title>
+            <use href="img/btmbarMob.svg#Frisor3"></use>
+          </a>
+          <a href="frisor4.html">
+            <title>Frisør 4</title>
+            <use href="img/btmbarMob.svg#Frisor4"></use>
+          </a>
+          <a href="frisor5.html">
+            <title>Frisør 5</title>
+            <use href="img/btmbarMob.svg#Frisor5"></use>
+          </a>
+          <a href="frisor6.html">
+            <title>Frisør 6</title>
+            <use href="img/btmbarMob.svg#Frisor6"></use>
+          </a>
+          <a href="frisor7.html">
+            <title>Frisør 7</title>
+            <use href="img/btmbarMob.svg#Frisor7"></use>
+          </a>
+        </svg>
+
+        <!-- Farvefeltet som i et tegneprogram (current paint og past paint i Alecs svg).
+             Øverst: siden du er på. Nederst: siden du kom fra. Udfyldes af js/nav.js -->
+        <div class="farvefelt">
+          <a class="past-paint">
+            <img alt="" hidden />
+            <span class="visually-hidden">Forrige side</span>
+          </a>
+          <span class="current-paint">
+            <img alt="" hidden />
+          </span>
+        </div>
+
+        <a class="logo" href="index.html"><img src="img/pixel/logo-sky.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
+      </section>
+    </header>
+    <div class="mobile-site" id="site">
+      <main class="content" id="forside" aria-label="Ruben og Bobby">
+        <section class="story intro" id="frisoer" aria-labelledby="intro-title">
+          <img class="collage" src="images/sarah-forside-v2/frisoer.webp" alt="Indgangen til Ruben og Bobbys frisørsalon" />
+          <div class="copy"><p>Leder du efter frisør Nørrebro eller frisør Vesterbro, så skal du tjekke “Ruben og Bobby”! Den mest unormale frisør, der også laver normalt hår :)</p></div>
+          <div class="window">
+            <h1 id="intro-title">Ruben og Bobby</h1>
+            <div class="window-view"><img src="images/sarah-forside-v2/frisoer.webp" alt="" /></div>
+          </div>
+        </section>
+        <section id="booking-popover" class="booking-card" popover="manual" role="region" aria-label="Er det tid til at få fikset frisuren?">
+          <img src="images/sarah-forside-v2/booking.webp" alt="Er det tid til at få fikset frisuren? Book her" />
+          <canvas class="booking-fire-motion" width="464" height="66" aria-hidden="true"></canvas>
+          <a class="booking-link" href="https://ruben-og-bobby.planway.com/" target="_blank" rel="noopener noreferrer" aria-label="Book tid hos Ruben og Bobby"></a>
+          <button type="button" class="booking-close" id="booking-close" aria-label="Luk bookingvinduet"></button>
+        </section>
+        <section class="story shop" id="koeb" aria-labelledby="shop-title">
+          <img class="collage" src="images/sarah-forside-v2/retro.webp" alt="Retrolegetøj med figurer og køretøj" />
+          <div class="copy">
+            <p>Ikke nok med at vi har det sejeste merch i København, så køber, bytter og sælger vi 80er og 90er ting. Spil, legetøj, trommemaskiner, Transformers, He-man, Nintendo, Sega, Playstation, Turtles, Star Wars osv ...</p>
+          </div>
+          <div class="window">
+            <h2 id="shop-title">Køb</h2>
+            <div class="window-view"><img src="images/sarah-forside-v2/retro.webp" alt="" /></div>
+          </div>
+        </section>
+        <section class="story events" id="events" aria-labelledby="events-title">
+          <img class="collage" src="images/sarah-forside-v2/events.webp" alt="Gæster til et arrangement med arkadespil" />
+          <div class="copy"><p>Her kommer information om events i salonen.</p></div>
+          <div class="window">
+            <h2 id="events-title">Events</h2>
+            <div class="window-view"><img src="images/sarah-forside-v2/events.webp" alt="" /></div>
+          </div>
+        </section>
+        <section class="story about" id="om-os" aria-labelledby="about-title">
+          <img class="collage" src="images/sarah-forside-v2/om-os.webp" alt="Gruppefoto fra salonen" />
+          <div class="copy"><p>Hos Ruben og Bobby skaber vi et trygt og inkluderende rum, hvor alle kan være sig selv. Vores dygtige frisører er specialiseret i queer- og LGBTQ+-frisurer. Vi hjælper dig med at udtrykke din personlighed...</p></div>
+          <div class="window">
+            <h2 id="about-title">Hvem er vi?</h2>
+            <div class="window-view"><img src="images/sarah-forside-v2/om-os.webp" alt="" /></div>
+          </div>
+        </section>
+        <section class="story contact" id="kontakt" aria-labelledby="contact-title">
+          <img class="collage" src="images/sarah-forside-v2/kontakt.webp" alt="Retrotelefon og trackball-mus" />
+          <div class="copy">
+            <p>
+              Hvis du har spørgsmål, eller skal ændre på din bookede tid, så kan vi kontaktes på telefon:<br />Vesterbro: <a href="tel:+4530488663">30488663</a><br />Nørrebro: <a href="tel:+4530488844">30488844</a><br />Du kan også sende os en mail
+              på:<br /><a href="mailto:rubenogbobby@gmail.com">rubenogbobby@gmail.com</a>
+            </p>
+          </div>
+          <div class="window">
+            <h2 id="contact-title">Kontakt</h2>
+            <div class="window-view"><img src="images/sarah-forside-v2/kontakt.webp" alt="" /></div>
+          </div>
+        </section>
+        <footer class="source-note"></footer>
+      </main>
+
+      <!-- Midlertidigt udkommenteret af Ronja (16. dec): Sarahs egen menu og farvebar.
+         Siden bruger nu den fælles sidebar øverst i <body> (se NAV-GUIDE.md).
+         Farvebaren med frisørerne hører kun til frisørsiderne.
+    <!~~ Fast menu: links til gruppens undersider. ~~>
+    <aside class="toolbar" id="toolbar" aria-label="Navigation">
+      <a class="brand" href="#forside" aria-label="Til forsiden"><img src="images/sarah-forside-v2/logo.webp" alt="Ruben og Bobby"></a>
+      <nav class="nav-buttons" id="nav-buttons" aria-label="Navigation">
+        <a href="#forside" aria-label="Forside"><span aria-hidden="true">Forside</span></a>
+        <a href="butik.html" aria-label="Butik"><span aria-hidden="true">Butik</span></a>
+        <a href="event.html" aria-label="Events"><span aria-hidden="true">Events</span></a>
+        <a href="om-os.html" aria-label="Om Os"><span aria-hidden="true">Om Os</span></a>
+        <a href="galleri.html" aria-label="Galleri"><span aria-hidden="true">Galleri</span></a>
+        <a href="kontakt.html" aria-label="Kontakt"><span aria-hidden="true">Kontakt</span></a>
+      </nav>
+      <div class="long-panel" aria-hidden="true"></div>
+    </aside>
+    <button class="collapse" id="collapse" type="button" aria-controls="toolbar" aria-expanded="true" aria-label="Fold menuen sammen"><span aria-hidden="true">❮❮</span></button>
+    <!~~ Paletten forbliver fast over skærmens bund; farvevalg er en midlertidig demo. ~~>
+    <div class="palette" aria-label="Farvepalet">
+      <div class="palette-tab">HEADER 3</div>
+      <div class="palette-row">
+        <div class="color-preview" aria-label="Valgt farve"><span class="secondary-color"></span><span class="primary-color" id="primary-color"></span></div>
+        <div class="swatches" aria-label="Vælg en farve">
+          <button type="button" style="--swatch:#ff5055" data-color="#ff5055" aria-label="Rød" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#ffa650" data-color="#ffa650" aria-label="Orange" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#ffeb58" data-color="#ffeb58" aria-label="Gul" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#4bff50" data-color="#4bff50" aria-label="Grøn" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#49eafa" data-color="#49eafa" aria-label="Lyseblå" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#5952f8" data-color="#5952f8" aria-label="Blå" aria-pressed="false"></button>
+          <button type="button" style="--swatch:#ad4cf2" data-color="#ad4cf2" aria-label="Lilla" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+    --></div>
+    <script src="js/index.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,296 @@
+/* ==========================================================
+Ruben og Bobby - galleri.css (kun til galleri.html, Ronja)
+Fælles design (vinduer, knapper) ligger i generel.css og frisor.css (Alec),
+og den globale nav og vinduet ligger i nav.css
+Mobile first: først mobil, så desktop i en media query nederst
+ ========================================================== */
+
+/* ---------- Fonte ---------- */
+
+/* Samme navne som i frisor.css, men med relative stier til filerne i fonts/ */
+@font-face {
+  font-family: "Monospac821 BT";
+  src: url("../fonts/MONOSPACE821BOLDBT.TTF") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DotGothic16";
+  src: url("../fonts/DotGothic16-Regular.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Farver, afstande og grundopsætning ---------- */
+
+html {
+  --RBStroke: #f16c23; /* orange kant */
+  --color-pink: linear-gradient(180deg, #ffbcea 0%, #ee36b4 18.27%, #e999d0 100%); /* pink knap */
+  --color-text: #1e1e1e;
+  --space-05: 0.5rem;
+  --space-1: 1rem;
+  --space-2: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+}
+
+/* ---------- Layout ---------- */
+
+/* På mobil står alle vinduerne under hinanden */
+.galleri {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+/* frisor.css giver sektionerne fuld højde. Her skal de bare være så høje som indholdet */
+.galleri-butik,
+.galleri-salon,
+.galleri-video,
+.galleri-some {
+  height: auto;
+}
+
+/* ---------- 1 og 2. Billeder ---------- */
+
+.galleri-liste {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-05);
+}
+
+/* Billedet er en knap, der åbner det store billede */
+.galleri-liste .galleri-knap {
+  position: static;
+  display: block;
+  padding: 0;
+  border: 3px solid #f5d33d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+  transition: transform 80ms;
+}
+
+.galleri-knap:hover {
+  border-color: var(--RBStroke);
+}
+
+/* Klik: billedet trykkes lidt ned */
+.galleri-knap:active {
+  transform: translateY(2px);
+}
+
+.galleri-knap img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* ---------- Stort billede (popover) ---------- */
+
+/* Et lille vindue midt på skærmen med titellinje og luk-kryds, som et gammelt programvindue */
+.stort-billede[popover] {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  max-width: 90vw;
+  height: fit-content;
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 3px solid var(--RBStroke);
+  border-radius: 10px;
+  background: #d8d8d8;
+  overflow: hidden;
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.stort-billede::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Titellinjen: tekst til venstre, krydset til højre */
+.lille-titel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 4px 4px 10px;
+  border-bottom: 1px solid var(--RBStroke);
+  background: var(--color-titel);
+}
+
+.lille-titel p {
+  margin: 0;
+  font-family: "Monospac821 BT", monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+/* Luk-krydset: rød-orange knap som i et gammelt vindue */
+.stort-billede .luk-kryds {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #b8340f;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fbb08c 0%, #ee5a2a 45%, #d83c12 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stort-billede .luk-kryds:hover {
+  filter: brightness(1.15);
+}
+
+/* Klik: knappen trykkes ned */
+.stort-billede .luk-kryds:active,
+.bladre-knap:active {
+  transform: translateY(1px);
+}
+
+/* Selve billedet */
+.stort-billede > img {
+  max-height: calc(90vh - 6rem);
+  margin: var(--space-05) var(--space-05) 0;
+  border-radius: 6px;
+}
+
+/* Forrige og næste billede */
+.bladre {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-05);
+}
+
+.bladre-knap {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--RBStroke);
+  border-radius: 6px;
+  background: radial-gradient(69.1% 69.08% at 50% 50%, #f7d342 40.38%, #f07c27 100%);
+  box-shadow: 1px 1px 2px 0 rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.bladre-knap img {
+  width: 20px;
+  height: 20px;
+}
+
+.bladre-knap:hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- 3. Video ---------- */
+
+.video-liste {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* ---------- 4. Sociale medier ---------- */
+
+.some-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.some-liste a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-05);
+  font-family: "Monospac821 BT", monospace;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.some-liste img {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  height: auto;
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+}
+
+/* ---------- Desktop ---------- */
+
+@media (width >= 800px) {
+  .galleri-liste {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .video-liste {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Inde i desktop-vinduet: små bokse ligesom på butiksiden */
+@media (width >= 1000px) {
+  .galleri {
+    grid-template-columns: 1fr 1fr;
+    align-items: start; /* boksene er kun så høje som indholdet */
+    gap: 0.6rem;
+  }
+
+  /* Billederne går over begge kolonner, video og sociale medier står side om side */
+  .galleri-butik,
+  .galleri-salon {
+    grid-column: 1 / -1;
+  }
+
+  .galleri-liste {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .video-liste {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .some-liste {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .some-liste img {
+    width: 24px;
+    height: 24px;
+  }
+}

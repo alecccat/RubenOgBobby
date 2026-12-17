@@ -3,113 +3,178 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Frisør 3 – Ruben og Bobby</title>
+    <meta name="description" content="Mød frisøren Sam hos Ruben og Bobby: om Sam, klipninger, produkter og booking." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
     <link rel="stylesheet" href="css/generel.css" />
     <link rel="stylesheet" href="css/frisor.css" />
+    <link rel="stylesheet" href="css/nav.css" />
     <script src="js/script.js" defer></script>
+    <script src="js/nav.js" defer></script>
   </head>
   <body>
+    <!-- Vinduet i vinduet: himmel og græs bag indholdet på mobil (på desktop er body selve vinduet, se nav.css) -->
     <div class="background"></div>
     <header>
+      <!-- Global nav: ens på alle sider. Kun class="aktiv" og aria-current skifter -->
       <nav>
-        <section class="top-bar">
-          <div class="logo">
-            <img src="img/rubenogbobby_logo_transparent.webp" alt="Logo" />
-          </div>
-
-          <button popovertarget="side-menu" type="button">
-            <img src="img\navbarmin.svg" alt="Toggle menu" />
-          </button>
-        </section>
-
-        <div id="side-menu" popover>
-          <div class="menu-item">
-            <button id="forside-btn" type="button"></button>
-            <p>Forside</p>
-          </div>
-
-          <div class="menu-item">
-            <button id="butik-btn" type="button"></button>
-            <p>Butik</p>
-          </div>
-
-          <div class="menu-item">
-            <button id="galleri-btn" type="button"></button>
-            <p>Galleri</p>
-          </div>
-
-          <div class="menu-item">
-            <button id="om-os-btn" type="button"></button>
-            <p>Om mig</p>
-          </div>
-
-          <div class="menu-item">
-            <button id="events-btn" type="button"></button>
-            <p>Events</p>
-          </div>
-
-          <div class="menu-item">
-            <button id="kontakt-btn" type="button"></button>
-            <p>Kontakt</p>
+        <!-- Vinduestoppen: tilbage og frem til højre (intet luk-kryds) -->
+        <div class="titel-bar">
+          <div class="historik">
+            <button class="historik-knap" type="button" data-historik="tilbage">
+              <img src="img/arrow-left.svg" alt="" />
+              <span class="pil-reserve" aria-hidden="true">&#9664;</span>
+              <span class="visually-hidden">Tilbage</span>
+            </button>
+            <button class="historik-knap" type="button" data-historik="frem">
+              <img src="img/arrow-right.svg" alt="" />
+              <span class="pil-reserve" aria-hidden="true">&#9654;</span>
+              <span class="visually-hidden">Frem</span>
+            </button>
           </div>
         </div>
+
+        <!-- Menuknappen hænger under vinduestoppen som et tøjmærke -->
+        <button class="menu-knap" popovertarget="side-menu" type="button">
+          <img src="img/navbarmin.svg" alt="" />
+          <span class="visually-hidden">Vis og skjul menu</span>
+        </button>
+
+        <!-- Sidebaren starter under vinduestoppen -->
+        <ul id="side-menu" popover>
+          <li class="menu-item">
+            <a href="index.html">
+              <img class="ikon-hvid" src="img/pixel/forside-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/forside-pink.webp" alt="" />
+              <span class="visually-hidden">Forside</span>
+            </a>
+            <p aria-hidden="true">Forside</p>
+          </li>
+          <li class="menu-item">
+            <a href="butik.html">
+              <img class="ikon-hvid" src="img/pixel/butik-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/butik-pink.webp" alt="" />
+              <span class="visually-hidden">Butik</span>
+            </a>
+            <p aria-hidden="true">Butik</p>
+          </li>
+          <li class="menu-item">
+            <a href="galleri.html">
+              <img class="ikon-hvid" src="img/pixel/galleri-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/galleri-pink.webp" alt="" />
+              <span class="visually-hidden">Galleri</span>
+            </a>
+            <p aria-hidden="true">Galleri</p>
+          </li>
+          <li class="menu-item">
+            <a href="om-os.html">
+              <img class="ikon-hvid" src="img/pixel/om-os-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/om-os-pink.webp" alt="" />
+              <span class="visually-hidden">Om os</span>
+            </a>
+            <p aria-hidden="true">Om os</p>
+          </li>
+          <li class="menu-item">
+            <a href="event.html">
+              <img class="ikon-hvid" src="img/pixel/events-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/events-pink.webp" alt="" />
+              <span class="visually-hidden">Events</span>
+            </a>
+            <p aria-hidden="true">Events</p>
+          </li>
+          <li class="menu-item">
+            <a href="kontakt.html">
+              <img class="ikon-hvid" src="img/pixel/kontakt-hvid.webp" alt="" />
+              <img class="ikon-pink" src="img/pixel/kontakt-pink.webp" alt="" />
+              <span class="visually-hidden">Kontakt</span>
+            </a>
+            <p aria-hidden="true">Kontakt</p>
+          </li>
+          <div class="filler"></div>
+        </ul>
       </nav>
 
-      <section id="btm-menu">
-        <h3>Frisører</h3>
-        <div>
-          <svg class="desk-bar" viewBox="0 0 3499 406">
-            <use href="img/btmbarDesk.svg#btmbar"></use>
-            <use href="img/btmbarDesk.svg#paintpick"></use>
-            <a href="frisor1.html">
-              <use href="img/btmbarDesk.svg#Frisor1"></use>
-            </a>
-            <a href="frisor2.html">
-              <use href="img/btmbarDesk.svg#Frisor2"></use>
-            </a>
-            <a href="frisor3.html">
-              <use href="img/btmbarDesk.svg#Frisor3"></use>
-            </a>
-            <a href="frisor4.html">
-              <use href="img/btmbarDesk.svg#Frisor4"></use>
-            </a>
-            <a href="frisor5.html">
-              <use href="img/btmbarDesk.svg#Frisor5"></use>
-            </a>
-            <a href="frisor6.html">
-              <use href="img/btmbarDesk.svg#Frisor6"></use>
-            </a>
-            <a href="frisor7.html">
-              <use href="img/btmbarDesk.svg#Frisor7"></use>
-            </a>
-          </svg>
+      <!-- Frisør-baren: på alle sider. Farvefeltet til venstre, frisørerne i midten, logoet til højre -->
+      <section id="btm-menu" aria-labelledby="frisor-titel">
+        <p class="bar-titel" id="frisor-titel">Frisører</p>
+        <svg class="desk-bar" viewBox="0 0 3499 406" preserveAspectRatio="xMinYMax slice">
+          <use href="img/btmbarDesk.svg#btmbar"></use>
+          <a href="frisor1.html">
+            <title>Frisør 1</title>
+            <use href="img/btmbarDesk.svg#Frisor1"></use>
+          </a>
+          <a href="frisor2.html">
+            <title>Frisør 2</title>
+            <use href="img/btmbarDesk.svg#Frisor2"></use>
+          </a>
+          <a href="frisor3.html" aria-current="page">
+            <title>Frisør 3</title>
+            <use href="img/btmbarDesk.svg#Frisor3"></use>
+          </a>
+          <a href="frisor4.html">
+            <title>Frisør 4</title>
+            <use href="img/btmbarDesk.svg#Frisor4"></use>
+          </a>
+          <a href="frisor5.html">
+            <title>Frisør 5</title>
+            <use href="img/btmbarDesk.svg#Frisor5"></use>
+          </a>
+          <a href="frisor6.html">
+            <title>Frisør 6</title>
+            <use href="img/btmbarDesk.svg#Frisor6"></use>
+          </a>
+          <a href="frisor7.html">
+            <title>Frisør 7</title>
+            <use href="img/btmbarDesk.svg#Frisor7"></use>
+          </a>
+        </svg>
+        <svg class="mobile-bar" viewBox="0 0 3499 406" preserveAspectRatio="xMinYMax slice">
+          <use href="img/btmbarMob.svg#btmbar"></use>
+          <a href="frisor1.html">
+            <title>Frisør 1</title>
+            <use href="img/btmbarMob.svg#Frisor1"></use>
+          </a>
+          <a href="frisor2.html">
+            <title>Frisør 2</title>
+            <use href="img/btmbarMob.svg#Frisor2"></use>
+          </a>
+          <a href="frisor3.html" aria-current="page">
+            <title>Frisør 3</title>
+            <use href="img/btmbarMob.svg#Frisor3"></use>
+          </a>
+          <a href="frisor4.html">
+            <title>Frisør 4</title>
+            <use href="img/btmbarMob.svg#Frisor4"></use>
+          </a>
+          <a href="frisor5.html">
+            <title>Frisør 5</title>
+            <use href="img/btmbarMob.svg#Frisor5"></use>
+          </a>
+          <a href="frisor6.html">
+            <title>Frisør 6</title>
+            <use href="img/btmbarMob.svg#Frisor6"></use>
+          </a>
+          <a href="frisor7.html">
+            <title>Frisør 7</title>
+            <use href="img/btmbarMob.svg#Frisor7"></use>
+          </a>
+        </svg>
 
-          <svg class="mobile-bar" viewBox="0 0 3499 406">
-            <use href="img/btmbarMob.svg#btmbar"></use>
-            <use href="img/btmbarMob.svg#paintpick"></use>
-            <a href="frisor1.html">
-              <use href="img/btmbarMob.svg#Frisor1"></use>
-            </a>
-            <a href="frisor2.html">
-              <use href="img/btmbarMob.svg#Frisor2"></use>
-            </a>
-            <a href="frisor3.html">
-              <use href="img/btmbarMob.svg#Frisor3"></use>
-            </a>
-            <a href="frisor4.html">
-              <use href="img/btmbarMob.svg#Frisor4"></use>
-            </a>
-            <a href="frisor5.html">
-              <use href="img/btmbarMob.svg#Frisor5"></use>
-            </a>
-            <a href="frisor6.html">
-              <use href="img/btmbarMob.svg#Frisor6"></use>
-            </a>
-            <a href="frisor7.html">
-              <use href="img/btmbarMob.svg#Frisor7"></use>
-            </a>
-          </svg>
+        <!-- Farvefeltet som i et tegneprogram (current paint og past paint i Alecs svg).
+             Øverst: siden du er på. Nederst: siden du kom fra. Udfyldes af js/nav.js -->
+        <div class="farvefelt">
+          <a class="past-paint">
+            <img alt="" hidden />
+            <span class="visually-hidden">Forrige side</span>
+          </a>
+          <span class="current-paint">
+            <img alt="" hidden />
+          </span>
         </div>
+
+        <a class="logo" href="index.html"><img src="img/pixel/logo-sky.webp" alt="Ruben og Bobby logo, gå til forsiden" /></a>
       </section>
     </header>
     <main>

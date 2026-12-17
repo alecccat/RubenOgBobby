@@ -1,0 +1,860 @@
+/* Sarahs responsive forside. Billedfiler ligger i images/sarah-forside-v2. */
+:root {
+  --page-width: min(100vw, 479px);
+  --sidebar-width: calc(var(--page-width) * 0.184);
+  --palette-height: 14dvh;
+  --peek-height: 9dvh;
+  --gold: linear-gradient(180deg, #f5ab36 0%, #ffda55 35%, #f2ef55 100%);
+  --outline: #e78b31;
+  --text: #252525;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #191919;
+  color: var(--text);
+  font-family: "Monospac821 BT", monospace;
+  font-weight: 700;
+  font-size: 16px;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #222;
+  outline-offset: 3px;
+}
+.mobile-site {
+  width: var(--page-width);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+.content {
+  position: relative;
+  overflow: hidden;
+  min-height: 428cqw;
+  background: #81a838 url("../images/sarah-forside-v2/landskab.webp") center top / auto 108% no-repeat;
+}
+/* Hver sektion bruger samme genanvendelige vindue og tekstboks. Placeringer er
+   relative til mobilforsidens bredde. Det giver samme komposition på små skærme. */
+.story {
+  position: absolute;
+  width: 100%;
+  height: var(--section-h);
+  top: var(--section-y);
+  scroll-margin-top: 5dvh;
+  --border: max(2px, 1.35cqw);
+  --title-h: 6.7cqw;
+}
+.intro {
+  --section-y: 0cqw;
+  --section-h: 90cqw;
+  --art-x: 29cqw;
+  --art-y: -1cqw;
+  --art-w: 74cqw;
+  --frame-x: 57.4cqw;
+  --frame-y: 18cqw;
+  --frame-w: 38.5cqw;
+  --frame-h: 37cqw;
+  --copy-x: 11cqw;
+  --copy-y: 25cqw;
+  --copy-w: 52cqw;
+  --copy-h: 35cqw;
+}
+.shop {
+  --section-y: 78cqw;
+  --section-h: 86cqw;
+  --art-x: -4cqw;
+  --art-y: -15cqw;
+  --art-w: 83cqw;
+  --frame-x: 12cqw;
+  --frame-y: 21.5cqw;
+  --frame-w: 41.5cqw;
+  --frame-h: 38cqw;
+  --copy-x: 50cqw;
+  --copy-y: 28.5cqw;
+  --copy-w: 48cqw;
+  --copy-h: 35cqw;
+}
+.events {
+  --section-y: 158cqw;
+  --section-h: 85cqw;
+  --art-x: 25cqw;
+  --art-y: 1cqw;
+  --art-w: 69cqw;
+  --frame-x: 42cqw;
+  --frame-y: 14cqw;
+  --frame-w: 39cqw;
+  --frame-h: 37cqw;
+  --copy-x: 7cqw;
+  --copy-y: 21cqw;
+  --copy-w: 45cqw;
+  --copy-h: 29cqw;
+}
+.about {
+  --section-y: 241cqw;
+  --section-h: 76cqw;
+  --art-x: 5cqw;
+  --art-y: 1cqw;
+  --art-w: 70cqw;
+  --frame-x: 20cqw;
+  --frame-y: 5cqw;
+  --frame-w: 39cqw;
+  --frame-h: 37cqw;
+  --copy-x: 56cqw;
+  --copy-y: 12cqw;
+  --copy-w: 45cqw;
+  --copy-h: 35cqw;
+}
+.contact {
+  --section-y: 310cqw;
+  --section-h: 93cqw;
+  --art-x: 35cqw;
+  --art-y: -15cqw;
+  --art-w: 65cqw;
+  --frame-x: 59.5cqw;
+  --frame-y: 10cqw;
+  --frame-w: 39cqw;
+  --frame-h: 37cqw;
+  --copy-x: 17cqw;
+  --copy-y: 17cqw;
+  --copy-w: 49cqw;
+  --copy-h: 35cqw;
+}
+.collage {
+  position: absolute;
+  top: var(--art-y);
+  left: var(--art-x);
+  width: var(--art-w);
+  height: auto;
+  display: block;
+}
+.copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--copy-x);
+  top: var(--copy-y);
+  width: var(--copy-w);
+  min-height: var(--copy-h);
+  padding: 3cqw 2.5cqw;
+  border: 1px solid var(--outline);
+  border-radius: 3.8cqw;
+  background: #d6d6d6;
+  box-shadow: 1px 3px 4px #0004;
+  font-size: 2.65cqw;
+  line-height: 1.33;
+}
+.copy p {
+  margin: 0;
+}
+.copy a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.intro .copy {
+  padding-left: 3cqw;
+  padding-right: 5cqw;
+}
+.shop .copy,
+.about .copy {
+  padding-left: 4cqw;
+}
+.window {
+  position: absolute;
+  z-index: 2;
+  left: var(--frame-x);
+  top: var(--frame-y);
+  width: var(--frame-w);
+}
+.window h1,
+.window h2 {
+  position: relative;
+  margin: 0 0 -1px 10%;
+  height: var(--title-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 3.05cqw/1 "Monospac821 BT",
+    "Monospace 821 BT",
+    "Monospac821 BT Bold",
+    "Menlo",
+    "DejaVu Sans Mono",
+    "Lucida Console",
+    monospace;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  background: var(--gold);
+  border: 1px solid var(--outline);
+  border-radius: 4cqw 4cqw 0 0;
+}
+.window-view {
+  position: relative;
+  height: var(--frame-h);
+  overflow: hidden;
+  background: transparent;
+  border: var(--border) solid #f4cb44;
+  border-radius: 1cqw;
+  outline: 1px solid var(--outline);
+  box-shadow: 2px 3px 4px #0003;
+}
+.window-view img {
+  position: absolute;
+  display: block;
+  width: var(--art-w);
+  max-width: none;
+  height: auto;
+  left: calc(var(--art-x) - var(--frame-x) - var(--border));
+  top: calc(var(--art-y) - var(--frame-y) - var(--title-h) - var(--border));
+}
+.source-note {
+  position: absolute;
+  bottom: 1cqw;
+  left: 0;
+  width: 100%;
+  padding: 1cqw;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+  font:
+    10px/1.2 Arial,
+    sans-serif;
+  text-align: center;
+}
+/* Fast placering i browserens synlige område. Paletten efterlader 9 % nedenunder. */
+.toolbar {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: max(0px, calc((100vw - var(--page-width)) / 2));
+  bottom: calc(var(--palette-height) + var(--peek-height));
+  width: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #f0f14e 0%, #f4ec50 43%, #f7ac39 100%);
+  border: 1px solid #e78b31;
+  transition: transform 0.24s;
+}
+.brand {
+  width: 98%;
+  height: 12%;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 2%;
+}
+.brand img {
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+.nav-buttons {
+  display: flex;
+  width: 63%;
+  height: 37%;
+  flex-direction: column;
+  gap: 0.35dvh;
+  margin-top: 2%;
+}
+.nav-buttons a {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid #ed934b;
+  background: linear-gradient(90deg, #ffb5d7, #f866bc 42%, #e71392);
+  box-shadow:
+    inset 1px 1px 3px #fff9,
+    inset -2px -2px 3px #9a146968,
+    1px 2px 2px #55390a75;
+  text-decoration: none;
+  color: #331027;
+}
+/* Etiketterne er midlertidige, fordi de ikke er angivet i Figma. */
+.nav-buttons span {
+  font-size: clamp(8px, 2.1cqw, 10px);
+  text-align: center;
+  font-weight: bold;
+}
+.nav-buttons a:hover,
+.nav-buttons a:focus-visible {
+  filter: brightness(1.13);
+}
+.long-panel {
+  width: 63%;
+  flex: 1;
+  min-height: 0;
+  margin: 7% 0 12%;
+  border: 1px solid #e78b31;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f4f45b, #f5ac35 17%, #f0ef54 100%);
+  box-shadow: inset 2px 2px 5px #9f660965;
+}
+.collapse {
+  position: fixed;
+  z-index: 11;
+  top: 5dvh;
+  left: calc(max(0px, (100vw - var(--page-width))/2) + var(--sidebar-width));
+  width: calc(var(--page-width) * 0.1);
+  height: 5.2dvh;
+  min-height: 26px;
+  border: 1px solid #e78724;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(#ffbd53, #f5ab36);
+  color: #fff;
+  font:
+    bold clamp(14px, 4.6cqw, 26px)/1 Arial,
+    sans-serif;
+  padding: 0;
+  transition: left 0.24s;
+}
+.mobile-site.menu-closed .toolbar {
+  transform: translateX(-110%);
+  visibility: hidden;
+}
+.mobile-site.menu-closed .collapse {
+  left: max(0px, calc((100vw - var(--page-width)) / 2));
+}
+.palette {
+  position: fixed;
+  z-index: 12;
+  left: max(0px, calc((100vw - var(--page-width)) / 2));
+  bottom: var(--peek-height);
+  width: var(--page-width);
+  height: var(--palette-height);
+  background: var(--gold);
+  border-top: 2px solid #e89a36;
+  box-shadow: inset 0 2px 4px #fff8;
+}
+.palette-tab {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  background: var(--gold);
+  border: 1px solid #e78b31;
+  border-bottom: none;
+  border-radius: 0 6cqw 0 0;
+  padding: 0.5dvh 4cqw 0.15dvh 3cqw;
+  color: #df751f;
+  font:
+    bold 3.35cqw/1.3 "Courier New",
+    monospace;
+}
+.palette-row {
+  display: flex;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1.55dvh 5.7cqw 0 4.2cqw;
+  gap: 8cqw;
+}
+.color-preview {
+  width: 16cqw;
+  height: min(8.7dvh, 16cqw);
+  flex: none;
+  position: relative;
+  background: #a7a7a7;
+  box-shadow: inset 3px 3px 5px #5559;
+}
+.color-preview span {
+  width: 51%;
+  height: 51%;
+  position: absolute;
+  border: 4px solid #ddd;
+  box-shadow: 1px 2px 3px #4449;
+}
+.secondary-color {
+  background: #000;
+  right: 12%;
+  bottom: 10%;
+}
+.primary-color {
+  background: #fff;
+  left: 10%;
+  top: 10%;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.8cqw;
+  flex: 1;
+  min-width: 0;
+}
+.swatches button {
+  height: min(8.7dvh, 16cqw);
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  background: var(--swatch);
+  box-shadow: inset 3px 4px 5px #0005;
+}
+.swatches button[aria-pressed="true"] {
+  outline: 2px solid #333;
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .toolbar,
+  .collapse {
+    transition: none;
+  }
+}
+
+/* Sarahs egen farvebar fra Figma (T5). Indsættes nederst i index.css. */
+:root {
+  --peek-height: 0px;
+  --palette-height: calc(var(--page-width) * 0.368159204);
+}
+.palette {
+  bottom: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent url("../images/sarah-forside-v2/farvebar.png") center / 100% 100% no-repeat;
+}
+/* Grafikken indeholder allerede titelfanen, farverne og ansigterne. */
+.palette-tab {
+  display: none;
+}
+.palette-row {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+}
+.color-preview {
+  position: absolute;
+  left: 5.6%;
+  top: 40.2%;
+  width: 13.8%;
+  height: 38%;
+  background: transparent;
+  box-shadow: none;
+}
+.color-preview span {
+  display: none;
+}
+/* Vis den valgte farve inde i den forreste firkant efter et klik. */
+.color-preview .primary-color[style] {
+  display: block;
+  left: 18%;
+  top: 13%;
+  width: 41%;
+  height: 43%;
+  border: 0;
+  border-radius: 12%;
+  box-shadow: none;
+}
+/* Gennemsigtige klikfelter ligger oven på de syv originale pixelansigter. */
+.swatches {
+  position: absolute;
+  left: 25%;
+  right: 5.1%;
+  top: 37.5%;
+  height: 40.6%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3.75%;
+}
+.swatches button {
+  height: 100%;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+
+/* Sarahs nye originale menugrafik, med uændret billedformat. */
+:root {
+  --menu-height: calc(100dvh - var(--palette-height));
+  --sidebar-width: calc(var(--menu-height) * 149 / 1502);
+}
+.toolbar {
+  background: none;
+  border: 0;
+  display: block;
+}
+.toolbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--menu-height) * 226 / 1502);
+  height: 100%;
+  pointer-events: none;
+  background: url("../images/sarah-forside-v2/menubar.webp") left top / 100% 100% no-repeat;
+}
+.brand {
+  position: absolute;
+  top: 1%;
+  left: 0;
+  width: 100%;
+  height: 7.5%;
+  padding: 0;
+}
+.brand img {
+  display: none;
+}
+.nav-buttons {
+  position: absolute;
+  top: calc(212 / 1502 * 100%);
+  left: calc(30 / 149 * 100%);
+  width: calc(92 / 149 * 100%);
+  height: calc(526 / 1502 * 100%);
+  margin: 0;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: calc(3 / 526 * 100%);
+}
+.nav-buttons a,
+.nav-buttons a:hover {
+  display: block;
+  min-height: 0;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 6px;
+}
+.nav-buttons span,
+.long-panel {
+  display: none;
+}
+.collapse {
+  top: calc(var(--menu-height) * 70 / 1502);
+  width: calc(var(--menu-height) * 77 / 1502);
+  height: calc(var(--menu-height) * 74 / 1502);
+  min-height: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.collapse span {
+  visibility: hidden;
+}
+.mobile-site.menu-closed .collapse {
+  background: linear-gradient(#ffbd53, #f5ab36);
+  border: 1px solid #e78724;
+}
+.mobile-site.menu-closed .collapse span {
+  visibility: visible;
+}
+/* Gør sidens sidste afsnit tilgængeligt over den faste bundbar. */
+.mobile-site {
+  padding-bottom: var(--palette-height);
+}
+
+/* Genskab skrifttypen i de graa tekstbokse fra Figma. */
+@font-face {
+  font-family: "DotGothic16 Local";
+  src:
+    local("DotGothic16 Regular"),
+    local("DotGothic16"),
+    url("../fonts/DotGothic16-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.copy {
+  font-family: "DotGothic16 Local", "DotGothic16", monospace;
+  font-weight: 400;
+}
+
+/* Booking-popover: vises oven på siden, uden at ændre layoutet. */
+.booking-card {
+  position: fixed;
+  inset: 0 0 var(--palette-height) 0;
+  margin: auto;
+  width: min(calc(var(--page-width) * 0.72), 360px);
+  height: fit-content;
+  aspect-ratio: 490 / 308;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.booking-card::backdrop {
+  background: transparent;
+  background: rgb(0 0 0 / 55%);
+  pointer-events: none;
+}
+.booking-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.booking-link {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+}
+.booking-link {
+  left: 26.5%;
+  top: 47.8%;
+  width: 46%;
+  height: 15%;
+}
+
+.booking-link:hover {
+  background: #ffffff20;
+}
+.booking-close {
+  position: absolute;
+  left: 83.3%;
+  top: 3.1%;
+  width: 12.5%;
+  height: 19%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.booking-close:hover {
+  background: #ffffff18;
+}
+.booking-close:focus-visible {
+  outline: 2px solid #5b2a00;
+  outline-offset: 2px;
+}
+
+/* Kun flammerne animeres; resten af bookinggrafikken står stille. */
+.booking-fire-motion {
+  position: absolute;
+  left: 1.632653%;
+  top: 62.337662%;
+  width: 94.693878%;
+  height: 21.428571%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-fire-motion {
+    display: none;
+  }
+}
+
+/* Original Monospac821 BT Bold – kun de gule billedoverskrifter. */
+@font-face {
+  font-family: "RB Original Heading";
+  src:
+    local("Monospace 821 Bold BT"),
+    local("Monospace821BT-Bold"),
+    local("Monospac821 BT Bold"),
+    url("../fonts/MONOSPACE821BOLDBT.TTF") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+.window h1,
+.window h2 {
+  font-family: "RB Original Heading", "Monospac821 BT", "Monospace 821 BT", Menlo, "DejaVu Sans Mono", monospace;
+  font-weight: 700;
+}
+
+/* Responsiv PC- og tabletvisning. Mobiludgaven nedenfor 700 px er uændret. */
+@media (min-width: 700px) {
+  :root {
+    --page-width: 100%;
+    --palette-width: 390px;
+    --palette-height: calc(var(--palette-width) * 0.368159204);
+  }
+  .mobile-site {
+    width: 100%;
+  }
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+    align-content: start;
+    column-gap: clamp(20px, 3vw, 60px);
+    row-gap: 12px;
+    min-height: calc(100dvh - var(--palette-height));
+    padding: 18px 24px 40px calc(var(--sidebar-width) * 1.52 + 24px);
+    background-size: auto 108%;
+  }
+  .story {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 0.8;
+    container-type: inline-size;
+    scroll-margin-top: 20px;
+  }
+  .intro {
+    --copy-x: 2cqw;
+    --copy-w: 54cqw;
+    --copy-y: 25cqw;
+  }
+  .shop {
+    --frame-x: 3cqw;
+    --copy-x: 47cqw;
+    --copy-w: 51cqw;
+    --copy-y: 28.5cqw;
+  }
+  .events {
+    --frame-x: 56cqw;
+    --copy-x: 2cqw;
+    --copy-w: 52cqw;
+  }
+  .about {
+    --frame-x: 7cqw;
+    --copy-x: 48cqw;
+    --copy-w: 50cqw;
+  }
+  .contact {
+    --copy-x: 2cqw;
+    --copy-w: 55cqw;
+  }
+  .copy {
+    font-size: clamp(12px, 2.65cqw, 20px);
+  }
+  .intro .copy,
+  .shop .copy,
+  .about .copy {
+    padding: 3cqw;
+  }
+  .toolbar {
+    left: 0;
+  }
+  .collapse {
+    left: var(--sidebar-width);
+  }
+  .mobile-site.menu-closed .collapse {
+    left: 0;
+  }
+  .palette {
+    left: 0;
+    width: var(--palette-width);
+  }
+  .booking-card {
+    width: min(360px, 72vw);
+  }
+}
+@media (min-width: 1050px) {
+  .content {
+    grid-template-columns: repeat(2, minmax(0, 720px));
+  }
+  .contact {
+    grid-column: 1 / -1;
+    width: min(100%, 720px);
+    justify-self: center;
+  }
+}
+
+/* Gule navnefelter fra Sarahs originale grafik. */
+.nav-buttons {
+  overflow: visible;
+}
+.nav-buttons a {
+  position: relative;
+  overflow: visible;
+}
+.nav-buttons a span {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: calc(100% - 3px);
+  top: 50%;
+  width: 246.74%;
+  aspect-ratio: 227 / 68;
+  background: var(--nav-label) center / 100% 100% no-repeat;
+  font-size: 0;
+  color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-7px, -50%);
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    visibility 0.16s;
+}
+.nav-buttons a:hover,
+.nav-buttons a:focus-visible {
+  filter: none;
+}
+.nav-buttons a:hover span,
+.nav-buttons a:focus-visible span,
+.nav-buttons a.touch-label span {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-buttons a span {
+    transition: none;
+  }
+}
+.nav-buttons a:nth-child(1) {
+  --nav-label: url("../images/sarah-forside-v2/menu-forside.png");
+}
+.nav-buttons a:nth-child(2) {
+  --nav-label: url("../images/sarah-forside-v2/menu-butik.png");
+}
+.nav-buttons a:nth-child(3) {
+  --nav-label: url("../images/sarah-forside-v2/menu-events.png");
+}
+.nav-buttons a:nth-child(4) {
+  --nav-label: url("../images/sarah-forside-v2/menu-om-os.png");
+}
+.nav-buttons a:nth-child(5) {
+  --nav-label: url("../images/sarah-forside-v2/menu-galleri.png");
+}
+.nav-buttons a:nth-child(6) {
+  --nav-label: url("../images/sarah-forside-v2/menu-kontakt.png");
+}
+
+/* Midlertidigt (Ronja, 16. dec): farvebaren er udkommenteret i index.html,
+   så der skal ikke være plads til den i bunden. */
+:root {
+  --palette-height: 0px;
+}
+
+/* Ronja (16. dec): forsiden står i den samme ramme som de andre sider.
+   Vinduestoppen og Frisør-baren ligger i nav.css. */
+body {
+  background: var(--color-baggrund);
+  background-attachment: fixed;
+}
+/* Forsiden fylder hele rammen, ligesom de andre sider (Sarahs layout skalerer med cqw) */
+.mobile-site {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ramme-b);
+  margin-inline: auto;
+  border-inline: var(--ramme-kant) solid var(--color-nav-kant);
+  margin-top: calc(-1 * var(--titel-h));
+  padding-top: var(--titel-h);
+}
+
+/* Ronja: baggrunden står stille, når man scroller, ligesom på de andre sider.
+   Baggrunden ligger i et fast lag bag indholdet i stedet for på .content */
+.content {
+  background: none;
+}
+.mobile-site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: var(--ramme-b);
+  margin-inline: auto;
+  background: url("../img/idylicBG.webp") center top / cover no-repeat; /* samme billede som på de andre sider */
+}

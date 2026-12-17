@@ -11,12 +11,11 @@
   display: block;
   position: fixed;
   bottom: 0px;
-  left: max(0px, calc((100% - 850px) / 2));
+  left: calc(max(0px, (100% - 850px) / 2) - 2px);
   width: 1293.5px;
   height: 150px;
   margin-inline: auto;
   pointer-events: auto;
-
   opacity: 1;
   transition: opacity 200ms ease;
   clip-path: inset(0 calc(100% - 850px) 0 0);
@@ -26,7 +25,6 @@
 .mobile-bar {
   display: block;
   position: fixed;
-
   bottom: 0px;
   left: 0;
   width: 5248.5;
@@ -37,6 +35,11 @@
   opacity: 0;
   transition: opacity 100ms ease;
   z-index: 6;
+}
+
+.desk-bar,
+.mobile-bar {
+  transform: translateX(-2px);
 }
 
 @media screen and (max-width: 530px) {
@@ -101,18 +104,21 @@
   }
 }
 
-[popovertarget] {
+/* Kun sidebar-menuen (ændret af Ronja, så andre popovers ikke får sidebar-stilen) */
+.top-bar [popovertarget] {
   top: 0;
   border-radius: 0 5px 5px 0;
   border: 1px solid var(--RBStroke, #f16c23);
   background: linear-gradient(180deg, rgba(245, 245, 111, 0.75) 0%, rgba(244, 176, 55, 0.75) 14.9%, rgba(240, 240, 95, 0.75) 100%), #f16c23;
 }
 
-[popover] {
+#side-menu {
   position: fixed;
   top: 0px;
-  bottom: 150px;
-  left: max(0px, calc((100% - 850px) / 2));
+  bottom: (var(--bar-h), 600px);
+  overflow-x: visible;
+  overflow-y: clip;
+  left: calc(max(0px, (100% - 850px) / 2) - 2px);
   right: auto;
   width: 65px;
 
@@ -121,23 +127,46 @@
 
   height: auto;
   box-sizing: border-box;
-  overflow: visible;
+
   border-radius: 0 5px 0 0;
   border: 1px solid var(--RBStroke, #f16c23);
   background: var(--WinxpBarLong, linear-gradient(180deg, #eeee4a 49.04%, #f07c27 100%));
   isolation: isolate;
 }
 
-[popover] button {
-  top: 0;
+#side-menu button,
+#side-menu .filler {
+  max-height: calc(100vh - 600px);
+  overflow: hidden;
+}
+
+#side-menu .filler {
   display: block;
   position: relative;
   z-index: 2;
-
   width: 45px;
-  height: 45px;
+  min-height: 0;
+  height: min(500px, calc(100vh - 600px));
+
+  margin: 48px auto;
+
+  box-sizing: border-box;
+  border-radius: 3px;
+  border: 1px solid var(--RBStroke, #f16c23);
+  background: var(--winxp, linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%));
+  box-shadow: 3px 4px 3px 0 rgba(0, 0, 0, 0.25) inset;
+}
+
+#side-menu button {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 45px;
+  height: min(45px, calc(100vh - 600px));
+
   padding: 0;
   margin: 8px auto;
+  box-sizing: border-box;
 
   border-radius: 5px;
   border: 1px solid var(--RBStroke, #f16c23);
@@ -161,6 +190,7 @@
   width: 100%;
   margin: 8px 0;
   opacity: 85%;
+  overflow: visible;
 }
 
 .menu-item p {
@@ -222,10 +252,9 @@
 
   button {
     position: absolute;
-    left: 0;
+    left: 100%;
     top: 25px;
     height: 30px;
-
     padding: 0;
     margin: 0;
 
@@ -252,14 +281,6 @@
   }
 }
 
-.top-bar button {
-  transition: transform 100ms ease;
-}
-
-body:has(#side-menu:popover-open) .top-bar button {
-  transform: translateX(65px);
-}
-
 body:has(#side-menu:popover-open) .top-bar button img {
   content: url("../img/minimizeicon.svg");
 }
@@ -284,15 +305,4 @@ body:has(#side-menu:popover-open) .top-bar button img {
 .menu-btn {
   display: block;
   margin: 0;
-}
-
-.filler {
-  border-radius: 5px;
-  border: 1px solid var(--RBStroke, #f16c23);
-  background: var(--winxp, linear-gradient(180deg, #f5f56f 0%, #f4b037 14.9%, #f0f05f 100%));
-  position: fixed;
-  top: 0;
-  bottom: 150px;
-  left: 0;
-  right: auto;
 }
